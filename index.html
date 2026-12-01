@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Maquiagem e design de sobrancelhas em Uberlândia. Agende seu horário com a Marcela Santos.">
+<meta property="og:title" content="Marcela Santos · Maquiagem & Sobrancelhas">
+<meta property="og:description" content="Agende seu horário: escolha o serviço, o dia e o horário e mande o pedido pelo WhatsApp.">
+<meta property="og:image" content="https://marcelaogra-lgtm.github.io/belezaja/icons/ms-512.png">
+<link rel="icon" href="icons/ms-32.png">
+<link rel="apple-touch-icon" href="icons/ms-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8e5a62">
+<title>Marcela Santos · Maquiagem & Sobrancelhas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e elegante, como ser recebida no estúdio
+   IDEA: o cartão de visita da maquiadora que vira agenda: rosa seco, serifa delicada, rosé-gold
+   PICTURE: a lista de serviços já aberta, com o dia e o horário logo abaixo
+   COLOUR+TYPE: rosa seco #8e5a62 e #b8787f, blush #f4e4e2, fundo #fbf6f5; Cormorant Garamond nos títulos, Jost no texto
+   LAYOUT: coluna única de celular; no computador a mesma coluna centrada sobre o fundo blush */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{--bg:#fbf6f5;--line:#ecdcda;--ink:#3b2a2e;--mut:#8f777c;--rose:#b8787f;--deep:#8e5a62;--deeper:#6f4249;--blush:#f4e4e2;
+--rg:linear-gradient(135deg,#c99095 0%,#a76b73 45%,#7e4c54 100%);--sh:0 1px 2px rgba(110,60,68,.06),0 10px 30px rgba(110,60,68,.09)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;top:-30vh;right:-30vw;width:90vw;height:90vh;background:radial-gradient(closest-side,rgba(232,196,190,.55),transparent 72%),radial-gradient(closest-side at 70% 65%,rgba(214,180,138,.2),transparent 70%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100vh;background:rgba(255,255,255,.55);box-shadow:0 0 60px rgba(110,60,68,.08)}
+header{background:linear-gradient(170deg,#9a6670 0%,#8e5a62 45%,#6f4249 100%);color:#fff;padding:28px 22px 46px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 15% 0%,rgba(255,255,255,.18),transparent 60%);pointer-events:none}
+.logo{font:600 44px/1 'Cormorant Garamond',Georgia,serif;margin:0;letter-spacing:.01em}
+.tag{opacity:.85;letter-spacing:.06em;font-size:14px;margin-top:4px}
+main{background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;z-index:2;padding:24px 18px 40px}
+h1{font:600 34px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--deeper);margin:0}
+.lead{color:var(--mut);margin:4px 0 22px}
+h2{font:600 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--deeper);margin:26px 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 small{font:500 13px Jost,sans-serif;color:var(--mut)}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blush);color:var(--deep);font:600 14px Jost,sans-serif;flex:none;transform:translateY(-3px)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.cats button,.days button,.times button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:99px;min-height:40px;padding:0 16px;white-space:nowrap;font-weight:500}
+.cats .on,.days .on,.times .on{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:0 6px 16px rgba(142,90,98,.28)}
+.srv{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh);text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.card.on{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose),var(--sh)}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--blush);display:grid;place-items:center;color:var(--deep)}
+.card b{display:block;font-weight:600;line-height:1.25}
+.card small{color:var(--mut);font-size:13.5px}
+.pr{font:600 21px/1 'Cormorant Garamond',serif;color:var(--deeper);white-space:nowrap;text-align:right}
+.pr small{display:block;font:500 12px Jost,sans-serif;color:var(--mut);margin-top:4px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory}
+.days button{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;min-height:64px;border-radius:16px;padding:6px 8px;line-height:1.15;scroll-snap-align:start}
+.days button small{font-size:12px;color:var(--mut)}.days .on small{color:rgba(255,255,255,.85)}
+.days button b{font:600 22px/1 'Cormorant Garamond',serif}
+.days button:disabled,.times button:disabled{opacity:.35;cursor:not-allowed;background:transparent}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.times button{border-radius:12px;padding:0;font-variant-numeric:tabular-nums}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+label{display:block;margin-bottom:12px}label span{display:block;font-size:13.5px;color:var(--mut);margin-bottom:5px;font-weight:500}
+input,textarea{font:inherit;font-size:16px;color:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(184,120,127,.18)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.resumo{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);margin-top:6px}
+.resumo div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.resumo div:last-child{border:0}.resumo span{color:var(--mut)}.resumo b{text-align:right;font-weight:600}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:16px;background:var(--rg);color:#fff;font:600 17px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(142,90,98,.32),inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer}
+.go[aria-disabled=true]{opacity:.45;pointer-events:none;box-shadow:none}
+.fine{color:var(--mut);font-size:13.5px;text-align:center;margin-top:10px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 36px;border-top:1px solid var(--line);margin-top:30px}
+footer a{color:var(--deep);font-weight:600}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mbtn{position:relative;z-index:2;font:500 13.5px Jost,sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;min-height:38px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.adm-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.adm-bar button,.pub{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;min-height:42px;padding:0 14px;color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--mut);margin:4px 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+.ty-t{background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
+.ty-m{background:#c9a07f!important;border-color:#c9a07f!important;color:#fff!important}
+.ty-s{background:#efe3f0!important;border-color:#9c8aa5!important;color:#5d4a66!important}
+.times .tg{display:block;font-size:10.5px;line-height:1;opacity:.9;margin-top:2px}
+.atimes button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.days button .bd{font-size:11px;color:var(--deep);font-weight:600}.days .on .bd{color:#fff}
+.pub{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:16px;background:var(--rg);color:#fff;font-weight:600;font-size:17px;box-shadow:0 10px 26px rgba(142,90,98,.32)}
+.pub:disabled{opacity:.45;box-shadow:none;cursor:default}
+.sinal{background:#fff7f4;border:1px solid #f0d9d2;border-radius:18px;padding:14px 16px;margin-top:12px;font-size:14.5px;line-height:1.5}
+.sinal b{color:var(--deeper)}.sinal .pix{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.sinal .pix code{font:600 15px Jost,sans-serif;background:#fff;border:1px dashed var(--rose);border-radius:10px;padding:8px 12px}
+.sinal .pix button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;padding:0 14px;color:var(--deep)}
+.aceite{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:14.5px;color:var(--ink)}.aceite input{width:22px;min-height:22px;height:22px;margin:1px 0 0;accent-color:var(--deep);flex:none}.aceite span{margin:0;color:var(--ink);font-size:14.5px}
+.cfgE{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.cfgE .row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;margin-bottom:6px}.cfgE input{min-height:42px}
+.note{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px;color:var(--mut);text-align:center}
+.note a{color:var(--deep);font-weight:600}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--deeper);color:#fff;padding:11px 20px;border-radius:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}#toast.on{opacity:1}
+.srvEd{display:grid;gap:8px}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"n n x" "c c c" "d p p";gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.sv>input{grid-area:n}.sv>select{grid-area:c;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 10px;color:inherit}
+.sv>label:nth-of-type(1){grid-area:d}.sv>label:nth-of-type(2){grid-area:p}.sv>button{grid-area:x;font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:#b23a48;min-height:44px;padding:0}
+.mini{display:flex;align-items:center;gap:6px;margin:0}.mini span{margin:0;font-size:13px}
+.wafab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 14px;border-radius:99px;background:#1fa463;color:#fff;font:600 15px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(31,164,99,.38)}
+.wafab svg{flex:none}.wafab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{padding-bottom:96px!important}
+footer .wl{color:#1f7a4d;font-weight:600}
+
+/* ---- página de bio ---- */
+.bio{position:relative;min-height:100vh;padding:18px 20px 34px;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bio.lt{color:#5e3840}
+.bload{margin:auto;animation:bp 1.2s ease-in-out infinite}@keyframes bp{50%{transform:scale(.8);opacity:.6}}
+.bio::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 18%,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
+.btop{position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px}
+.bchip{font:500 13.5px Jost,sans-serif;color:inherit;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.bio.lt .bchip{background:rgba(255,255,255,.6);border-color:rgba(142,90,98,.25)}
+.bph{position:relative;z-index:1;margin-top:18px;width:136px;height:136px;border-radius:50%;padding:4px;background:linear-gradient(140deg,#fff,#f1c6b6 55%,#c9a07f);box-shadow:0 14px 34px rgba(60,20,30,.28)}
+.bph img,.bph span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#f4e4e2;color:#8e5a62;font:600 50px/1 'Cormorant Garamond',serif}
+.bph svg{position:absolute;right:-16px;top:-6px;filter:drop-shadow(0 2px 6px rgba(60,20,30,.25))}
+.bnm{position:relative;z-index:1;font:600 44px/1 'Cormorant Garamond',Georgia,serif;margin:20px 0 0;color:inherit;letter-spacing:.005em}
+.bsub{position:relative;z-index:1;margin:8px 0 0;font-size:14.5px;letter-spacing:.08em;opacity:.9}
+.bfr{position:relative;z-index:1;margin:14px auto 0;max-width:34ch;font-size:15.5px;line-height:1.5;opacity:.92}
+.blinks{position:relative;z-index:1;width:100%;max-width:420px;display:grid;gap:12px;margin-top:28px}
+.blinks a,.blinks button{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:60px;padding:8px 14px 8px 8px;border-radius:18px;border:0;background:rgba(255,255,255,.95);color:#5e3840;text-decoration:none;font:500 16px Jost,sans-serif;text-align:left;box-shadow:0 8px 22px rgba(60,20,30,.14);cursor:pointer;transition:transform .15s}
+.blinks a:active,.blinks button:active{transform:scale(.98)}
+.blinks .bi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#f4e4e2;color:#8e5a62}
+.blinks small{display:block;font-size:13px;color:#8f777c;font-weight:400;line-height:1.3}
+.blinks .bmain{min-height:68px;font-weight:600;font-size:17.5px;color:#6f4249;box-shadow:0 0 0 2px rgba(255,255,255,.6),0 14px 30px rgba(60,20,30,.22)}
+.blinks .bmain .bi{background:var(--rg);color:#fff}
+.blinks .chev{color:#b8787f}
+.bby{position:relative;z-index:1;margin-top:auto;padding-top:34px;font-size:12.5px;opacity:.8;display:flex;align-items:center;gap:7px}
+.bby b{font-family:Poppins,Jost,sans-serif;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:6px;font:500 14.5px Jost,sans-serif;color:var(--deep);background:none;border:0;padding:0;margin:0 0 14px;cursor:pointer;min-height:36px}
+body[data-v=bio] header,body[data-v=bio] main,body[data-v=bio] .wafab,body[data-v=bio] footer{display:none}
+body:not([data-v=bio]) #bio{display:none}
+.bio{background:linear-gradient(170deg,#c08a92 0%,#9a6670 40%,#74444d 100%)}
+.dona{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut);font:500 13px Jost,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+.times .busy{opacity:.45;text-decoration:line-through}
+.bioEd label{margin-bottom:10px}.themes{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}.themes button{width:52px;height:52px;border-radius:14px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}.themes .on{box-shadow:0 0 0 3px var(--deep)}
+.phEd{display:flex;align-items:center;gap:14px;margin-bottom:12px}.phEd .bph{margin:0;width:84px;height:84px;flex:none}.phEd .bph span{font-size:30px}.phEd .bph svg{display:none}
+.phEd label{margin:0}.phEd input[type=file]{min-height:auto;padding:8px;font-size:14px}
+@media(min-width:600px){.wrap{margin:24px auto;border-radius:30px;overflow:hidden;min-height:auto}.bio{min-height:860px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-v="bio">
+<div class="wrap">
+<section id="bio" class="bio"><div class="bload" aria-label="Carregando"><svg width="46" height="46" viewBox="0 0 48 48" fill="#fff" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z"/></svg></div></section>
+<header><div><p class="logo">Marcela Santos</p><p class="tag">Maquiagem &amp; Sobrancelhas</p></div><button class="mbtn" id="modeBtn" hidden>Meus horários</button></header>
+<main>
+ <section id="adm" hidden>
+  <div class="cats" id="aTabs"><button data-tab="h" class="on">Horários livres</button><button data-tab="v">Serviços e valores</button><button data-tab="b">Página de bio</button></div>
+  <div id="tabH">
+  <h1>Meus horários livres</h1>
+  <p class="lead">Toque num horário para liberar. Cada toque troca o tipo: todos os serviços, só maquiagem, só sobrancelha, fechado. As clientes só veem o que você publicar.</p>
+  <div class="legend"><span><i class="ty-t"></i>Todos os serviços</span><span><i class="ty-m"></i>Só maquiagem</span><span><i class="ty-s" style="border:1px solid #9c8aa5"></i>Só sobrancelha (encaixe)</span></div>
+  <div class="days" id="aDays"></div>
+  <h2 id="aTit"></h2>
+  <div class="times atimes" id="aTimes"></div>
+  <div class="adm-bar"><button data-fill="t">Abrir dia todo</button><button data-fill="m">Dia todo só maquiagem</button><button data-fill="">Fechar dia</button></div>
+  </div>
+  <div id="tabV" hidden>
+   <h1>Entrada e Pix</h1>
+   <p class="lead">Valor da entrada (sinal) que a cliente paga por Pix para confirmar. Use 0 para não pedir entrada.</p>
+   <div class="cfgE" id="aCfg"></div>
+   <h1>Serviços e valores</h1>
+   <p class="lead">Altere nome, categoria, duração e preço. Preço 0 aparece como "Sob consulta". Depois é só publicar.</p>
+   <div id="aSrv" class="srvEd"></div>
+   <div class="adm-bar"><button id="addSrv">+ Adicionar serviço</button></div>
+  </div>
+  <div id="tabB" hidden class="bioEd">
+   <h1>Página de bio</h1>
+   <p class="lead">É a primeira tela que a cliente vê: sua foto, seu nome e os botões para agendar, chamar no WhatsApp, ver o Instagram e chegar até você. Ótima para a bio do Instagram.</p>
+   <div class="phEd"><div class="bph" id="eFoto"></div><div><label><span>Sua foto</span><input type="file" id="eFile" accept="image/*"></label><button type="button" class="pub" id="eRm" style="min-height:38px;width:auto;margin:8px 0 0;padding:0 14px;background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none;font-size:14px">Tirar foto</button></div></div>
+   <label><span>Nome</span><input data-bio="nome"></label>
+   <label><span>Texto abaixo do nome</span><input data-bio="sub"></label>
+   <label><span>Frase de apresentação</span><textarea data-bio="frase" rows="2"></textarea></label>
+   <label><span>Instagram (sem @)</span><input data-bio="insta"></label>
+   <label><span>Endereço (abre no Google Maps)</span><input data-bio="end"></label>
+   <span style="display:block;font-size:13.5px;color:var(--mut);font-weight:500;margin-bottom:5px">Cor de fundo</span><div class="themes" id="eTema"></div>
+   <label><span>Link da página (o que você divulga)</span><input data-bio="link"></label>
+  </div>
+  <p class="hint" id="aSum"></p>
+  <button class="pub" id="pub" disabled>Publicar alterações</button>
+  <p class="fine">Depois de publicar, a página das clientes atualiza na hora. Quando confirmar um pedido no WhatsApp, volte aqui e feche aquele horário.</p>
+ </section>
+ <div id="cli">
+ <button type="button" class="back" id="toBio">← Voltar para o início</button>
+ <h1>Olá! Que bom te ver por aqui.</h1>
+ <p class="lead">Escolha o serviço, o dia e o horário livre e me mande o pedido pelo WhatsApp. O agendamento é confirmado depois do sinal via Pix. Os horários aparecem a partir do dia seguinte.</p>
+ <h2><span class="n">1</span>Serviço</h2>
+ <div class="cats" id="cats"></div>
+ <div class="srv" id="srv"></div>
+ <section id="sDia" hidden><h2><span class="n">2</span>Dia</h2><div class="days" id="days"></div><p class="hint" id="dHint"></p></section>
+ <section id="sHora" hidden><h2><span class="n">3</span>Horário <small id="durL"></small></h2><div class="times" id="times"></div><p class="hint">Estes são os horários livres que separei. A confirmação final é pelo WhatsApp.</p></section>
+ <section id="sDados" hidden><h2><span class="n">4</span>Seus dados</h2>
+  <label><span>Seu nome</span><input id="nome" autocomplete="name" placeholder="Como posso te chamar?"></label>
+  <label><span>Observação (opcional)</span><textarea id="obs" rows="2" placeholder="Ex.: horário do evento, alergias, referência de make"></textarea></label>
+  <div class="resumo" id="res"></div>
+  <div id="sinal"></div>
+  <a class="go" id="go" target="_blank" rel="noopener" aria-disabled="true">Pedir horário pelo WhatsApp</a>
+  <p class="fine" id="fine">Ao tocar, o WhatsApp abre com a mensagem pronta. É só enviar.</p>
+ </section>
+ </div>
+</main>
+<div id="toast" role="status"></div>
+<a class="wafab" href="https://wa.me/5534996841164?text=Ol%C3%A1%2C%20Marcela!%20Vim%20pela%20sua%20p%C3%A1gina%20de%20agendamento." target="_blank" rel="noopener" aria-label="Falar com a Marcela no WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="12" cy="11.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/></svg>WhatsApp</a>
+<footer>
+ <p><b>Endereço</b><br>Avenida Francisco Ribeiro, 1815, Segismundo Pereira<br>Uberlândia, MG, 38408-186</p>
+ <p style="margin-top:10px">WhatsApp <a class="wl" href="https://wa.me/5534996841164?text=Ol%C3%A1%2C%20Marcela!%20Vim%20pela%20sua%20p%C3%A1gina%20de%20agendamento." target="_blank" rel="noopener">(34) 99684-1164</a></p>
+ <p style="margin-top:10px">Instagram <a href="https://www.instagram.com/marcela_makeup__/" target="_blank" rel="noopener">@marcela_makeup__</a></p>
+ <p style="margin-top:14px;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px">Agendamento por <span style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#8e5a62"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#ffffff"/></svg></span><b style="font-family:Poppins,Jost,sans-serif;font-weight:600;color:#6f4249">Beleza<span style="color:#b8787f">Já</span></b></p>
+</footer>
+</div>
+<button type="button" class="dona" id="donaBtn">Área da Marcela</button>
+<script src="config.js"></script>
+<script type="module">
+// Firebase (Google): carregado direto do Google
+const V='13.4.0',B='https://www.gstatic.com/firebasejs/'+V+'/';
+try{const[a,f,u]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js'),import(B+'firebase-auth.js')]);
+ window.FBX={initializeApp:a.initializeApp,initializeFirestore:f.initializeFirestore,persistentLocalCache:f.persistentLocalCache,persistentMultipleTabManager:f.persistentMultipleTabManager,memoryLocalCache:f.memoryLocalCache,doc:f.doc,setDoc:f.setDoc,updateDoc:f.updateDoc,deleteField:f.deleteField,onSnapshot:f.onSnapshot,getDoc:f.getDoc,FieldPath:f.FieldPath,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signInWithRedirect:u.signInWithRedirect,getRedirectResult:u.getRedirectResult,onAuthStateChanged:u.onAuthStateChanged,signOut:u.signOut}}
+catch(e){window.FBX_ERR=e}
+window.dispatchEvent(new Event('fbx'));
+</script>
+<script type="application/json" id="slots">{"s":{}}</script>
+<script>
+{
+const WHATS='5534996841164'; // número com DDI e DDD, só números. Ex.: 5534999999999
+const ABRE=['09:00','19:00']; // usado só no botão "Abrir dia todo"
+const SRV0=[
+ {c:'Sobrancelhas',n:'Design de sobrancelhas',d:30,p:40},
+ {c:'Sobrancelhas',n:'Design Personalizado',d:60,p:60},
+ {c:'Sobrancelhas',n:'Design Estratégico',d:60,p:75},
+ {c:'Sobrancelhas',n:'Design + Henna ou Coloração',d:60,p:70},
+ {c:'Sobrancelhas',n:'Design personalizado + Henna ou Coloração + Buço',d:90,p:70},
+ {c:'Sobrancelhas',n:'Design de sobrancelhas + buço',d:70,p:75},
+ {c:'Sobrancelhas',n:'Somente aplicação de Henna ou Coloração',d:20,p:20},
+ {c:'Sobrancelhas',n:'Epilação de buço',d:10,p:15},
+ {c:'Sobrancelhas',n:'Epilação facial',d:60,p:70},
+ {c:'Maquiagem',n:'Maquiagem social',d:60,p:210},
+ {c:'Maquiagem',n:'Maquiagem express',d:60,p:130},
+ {c:'Maquiagem',n:'Maquiagem + Cabelo',d:90,p:210},
+ {c:'Maquiagem',n:'Maquiagem artística',d:150,p:260},
+ {c:'Maquiagem',n:'Make infantil',d:30,p:50},
+ {c:'Maquiagem',n:'Noiva',d:480,p:0},
+ {c:'Maquiagem',n:'Teste noiva',d:240,p:0},
+ {c:'Cursos',n:'Auto maquiagem',d:210,p:249.9},
+ {c:'Cursos',n:'Curso auto make',d:270,p:250}];
+const ICON={Sobrancelhas:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10c4-4 12-5 18-1"/><path d="M5 15c2-2 5-3 7-3s5 1 7 3"/><circle cx="12" cy="15.5" r="1.6"/></svg>',
+ Maquiagem:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11l-3.5 3.5a2 2 0 0 0 0 3L6 20a2 2 0 0 0 3 0l2.5-2.5"/></svg>',
+ Cursos:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};const toHM=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const dur=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DOWL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const st={cat:'Sobrancelhas',s:null,d:null,t:null};
+const cats=()=>CATS.filter(c=>SRV.some(s=>s.c===c));
+const DATA=(()=>{try{const o=JSON.parse(document.getElementById('slots').textContent);o.s=o.s||{};return o}catch(e){return{s:{}}}})();
+if(!Array.isArray(DATA.srv)||!DATA.srv.length)DATA.srv=SRV0.map(x=>Object.assign({},x));
+const SRV=DATA.srv;
+const PAY=Object.assign({pix:'34996841164',pixNome:'Marcela Santos',ent:{Sobrancelhas:20,Maquiagem:40,Cursos:50}},DATA.cfg||{});PAY.ent=Object.assign({Sobrancelhas:20,Maquiagem:40,Cursos:50},PAY.ent||{});
+const CATS=['Sobrancelhas','Maquiagem','Cursos'];
+const catOk=(ty,c)=>ty==='t'||(ty==='m'&&c!=='Sobrancelhas')||(ty==='s'&&c==='Sobrancelhas');
+const nowLim=()=>{const n=new Date();return{h:ymd(n),m:n.getHours()*60+n.getMinutes()+30}};
+const busyOf=d=>((DATA.ocupado||{})[d]||[]).map(x=>String(x).split('-').map(Number));
+const isBusy=(d,t,du)=>{const m=toMin(t),e=m+(+du||30);return busyOf(d).some(([i,f])=>m<f&&e>i)};
+function free(d,c,du){const o=DATA.s[d]||{},L=nowLim();if(d<=L.h)return[];return Object.keys(o).filter(t=>catOk(o[t],c)&&!isBusy(d,t,du)).sort()} // só a partir de amanhã
+const nextDays=n=>{const out=[],t=new Date();for(let i=0;i<n;i++)out.push(ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i)));return out};
+const dOf=k=>new Date(k+'T00:00');
+function render(){
+ if(!cats().includes(st.cat))st.cat=cats()[0];
+ $('#cats').innerHTML=cats().map(c=>`<button data-c="${esc(c)}" class="${st.cat===c?'on':''}">${esc(c)}</button>`).join('');
+ $('#srv').innerHTML=SRV.map((s,i)=>s.c!==st.cat?'':`<button class="card${st.s===i?' on':''}" data-s="${i}"><span class="ic">${ICON[s.c]||''}</span><span><b>${esc(s.n)}</b><small>${dur(s.d)}</small></span><span class="pr">${s.p?brl(s.p):'Sob consulta'}</span></button>`).join('');
+ $('#sDia').hidden=st.s===null;
+ if(st.s!==null){const c=SRV[st.s].c,ds=nextDays(45).filter(k=>free(k,c,SRV[st.s].d).length);if(st.d&&!ds.includes(st.d)){st.d=null;st.t=null}
+  $('#days').innerHTML=ds.length?ds.map(k=>{const d=dOf(k);return`<button data-d="${k}" class="${st.d===k?'on':''}" aria-label="${DOWL[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${pad(d.getMonth()+1)}</small></button>`}).join(''):'';
+  $('#dHint').innerHTML=ds.length?'':`<span class="note" style="display:block">No momento não tenho horário livre para este serviço. <a href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Marcela! Gostaria de saber se você tem horário para '+SRV[st.s].n+'.')}" target="_blank" rel="noopener">Me chame no WhatsApp</a> que eu vejo a possibilidade de um encaixe.</span>`}
+ $('#sHora').hidden=!st.d;
+ if(st.d){const s=SRV[st.s];$('#durL').textContent='duração '+dur(s.d);const sl=free(st.d,s.c,s.d);if(st.t&&!sl.includes(st.t))st.t=null;
+  $('#times').innerHTML=sl.map(t=>`<button data-t="${t}" class="${st.t===t?'on':''}">${t}</button>`).join('')}
+ $('#sDados').hidden=!st.t;if(st.t)resumo()}
+const entOf=s=>Math.max(0,+PAY.ent[s.c]||0);
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}const el=document.getElementById('toast');if(el){el.textContent=msg;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2400)}}
+function resumo(){const s=SRV[st.s],d=dOf(st.d);const dt=`${DOW[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+ const p=+s.p||0,en=entOf(s),rest=p?Math.max(0,p-en):0;
+ $('#res').innerHTML=`<div><span>Serviço</span><b>${esc(s.n)}</b></div><div><span>Dia</span><b>${dt}</b></div><div><span>Horário</span><b>${st.t}</b></div><div><span>Valor</span><b>${p?brl(p):'Sob consulta'}</b></div>${en?`<div><span>Sinal via Pix</span><b>${brl(en)}</b></div><div><span>Restante</span><b>no dia do atendimento</b></div>`:''}`;
+ const sb=$('#sinal');
+ if(en){if(!sb.dataset.k||sb.dataset.k!==st.s+'|'+en){sb.dataset.k=st.s+'|'+en;
+  sb.innerHTML=`<div class="sinal">Para confirmar seu agendamento, peço um <b>sinal de ${brl(en)} via Pix</b> (não reembolsável), e o restante é pago no dia do atendimento via Pix, dinheiro ou cartão de débito ou crédito (com taxa).
+  <div class="pix"><code>Pix: ${esc(PAY.pix)} · ${esc(PAY.pixNome)}</code><button type="button" id="cpPix">Copiar chave Pix</button></div>
+  <p style="margin:10px 0 0;font-size:14px">💖 <b>Seu horário fica garantido assim que eu receber o comprovante do sinal.</b> Até lá ele fica só reservado e, sem o sinal, volta a ficar disponível para outras clientes. É só mandar o comprovante na mesma conversa do pedido.</p></div>
+  <label class="aceite"><input type="checkbox" id="aceite"><span>Li e concordo: o sinal de ${brl(en)} não é reembolsável e meu horário só fica garantido depois dele.</span></label>`;
+  $('#cpPix').onclick=()=>copyTxt(PAY.pix,'Chave Pix copiada');$('#aceite').onchange=resumo}}
+ else{sb.innerHTML='';sb.dataset.k=''}
+ const nome=$('#nome').value.trim(),obs=$('#obs').value.trim(),go=$('#go'),ac=!en||($('#aceite')&&$('#aceite').checked);
+ const txt=`Olá, Marcela! Gostaria de agendar:\n\n✨ Serviço: ${s.n}${p?' ('+brl(p)+')':''}\n📅 Dia: ${dt}\n🕐 Horário: ${st.t}\n👤 Nome: ${nome||'-'}${obs?'\n📝 Obs.: '+obs:''}${en?`\n\n💰 Sinal: ${brl(en)} via Pix (envio o comprovante aqui)\n💳 Restante: no dia do atendimento\n✅ Estou ciente de que o sinal não é reembolsável e de que o horário só fica garantido após o sinal.`:''}\n\nPedido feito pela página de agendamento.`;
+ const ok=!!WHATS&&nome.length>=2&&ac;go.setAttribute('aria-disabled',ok?'false':'true');
+ if(WHATS)go.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);else go.removeAttribute('href');
+ $('#fine').textContent=!WHATS?'O número de WhatsApp ainda não foi configurado.':nome.length<2?'Digite seu nome para enviar o pedido.':!ac?'Marque que leu sobre o sinal para enviar o pedido.':'Ao tocar, o WhatsApp abre com a mensagem pronta. Envie e mande o comprovante do Pix para garantir seu horário.'}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]'),d=e.target.closest('[data-d]'),t=e.target.closest('[data-t]');
+ if(c){st.cat=c.dataset.c;render()}
+ if(s&&!s.closest('#adm')){st.s=+s.dataset.s;st.t=null;render();$('#sDia').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(d&&!d.closest('#adm')){st.d=d.dataset.d;st.t=null;render();$('#sHora').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(t&&!t.closest('#adm')){st.t=t.dataset.t;render();$('#sDados').scrollIntoView({behavior:'smooth',block:'start'})}});
+['nome','obs'].forEach(id=>$('#'+id).addEventListener('input',resumo));
+/* ---- modo Marcela ---- */
+const TY={t:'Todos',m:'Maquiagem',s:'Sobrancelha'},NX={'':'t',t:'m',m:'s',s:''};
+const ad={d:ymd(new Date()),dirty:false,dona:false,on:false};
+let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
+function aRender(){const ds=nextDays(46).slice(1);if(ad.d<=ymd(new Date()))ad.d=ds[0];
+ $('#aDays').innerHTML=ds.map(k=>{const d=dOf(k),n=Object.keys(DATA.s[k]||{}).length;return`<button data-ad="${k}" class="${ad.d===k?'on':''}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><span class="bd">${n?n+' livre'+(n>1?'s':''):'&nbsp;'}</span></button>`}).join('');
+ const d=dOf(ad.d);$('#aTit').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ const o=DATA.s[ad.d]||{},L=nowLim();let h='';for(let m=420;m<=1260;m+=30){const t=toHM(m),ty=o[t]||'',past=ad.d<L.h||(ad.d===L.h&&m<L.m-30);
+  const bz=isBusy(ad.d,t,30);h+=`<button data-at="${t}" class="${ty?'ty-'+ty:''}${bz?' busy':''}"${past?' disabled':''}>${t}${bz?'<span class="tg">marcado</span>':ty?`<span class="tg">${TY[ty]}</span>`:''}</button>`}
+ $('#aTimes').innerHTML=h;
+ const tot=Object.entries(DATA.s).filter(([k])=>k>=L.h).reduce((n,[,v])=>n+Object.keys(v).length,0);
+ $('#aSum').textContent=`${tot} horário${tot===1?'':'s'} livre${tot===1?'':'s'} nos próximos dias${ad.dirty?'. Há alterações ainda não publicadas':''}.`;
+ vRender();
+ $('#pub').disabled=!ad.dirty}
+function cfgRender(){const b=$('#aCfg');if(b.contains(document.activeElement))return;b.innerHTML=CATS.map(c=>`<div class="row"><span>Entrada para ${c}</span><input data-ent="${c}" type="number" min="0" step="0.01" inputmode="decimal" value="${+PAY.ent[c]||0}" aria-label="Entrada ${c}"></div>`).join('')+`<div class="row"><span>Chave Pix</span><input data-pay="pix" value="${esc(PAY.pix)}" style="grid-column:2"></div><div class="row"><span>Nome no Pix</span><input data-pay="pixNome" value="${esc(PAY.pixNome)}"></div>`}
+function vRender(){cfgRender();const box=$('#aSrv');if(box.contains(document.activeElement))return;
+ box.innerHTML=SRV.map((x,i)=>`<div class="sv"><input data-i="${i}" data-k="n" value="${esc(x.n)}" aria-label="Nome do serviço"><select data-i="${i}" data-k="c" aria-label="Categoria">${CATS.map(c=>`<option${c===x.c?' selected':''}>${c}</option>`).join('')}</select><label class="mini"><span>Min</span><input data-i="${i}" data-k="d" type="number" min="5" step="5" value="${x.d}"></label><label class="mini"><span>R$</span><input data-i="${i}" data-k="p" type="number" min="0" step="0.01" inputmode="decimal" value="${x.p}"></label><button data-del="${i}" aria-label="Remover ${esc(x.n)}">×</button></div>`).join('')}
+$('#aCfg').addEventListener('input',e=>{const el=e.target;if(el.dataset.ent)PAY.ent[el.dataset.ent]=+el.value||0;else if(el.dataset.pay)PAY[el.dataset.pay]=el.value.trim();ad.dirty=true;$('#pub').disabled=false;$('#aSum').textContent='Há alterações ainda não publicadas.'});
+$('#aSrv').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,k=el.dataset.k;if(!SRV[i]||!k)return;SRV[i][k]=k==='d'||k==='p'?(+el.value||0):el.value;ad.dirty=true;$('#pub').disabled=false;$('#aSum').textContent='Há alterações ainda não publicadas.'});
+$('#aSrv').addEventListener('change',e=>{if(e.target.dataset.k==='c'){SRV[+e.target.dataset.i].c=e.target.value;ad.dirty=true;$('#pub').disabled=false}});
+$('#aSrv').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.c){SRV.splice(+b.dataset.del,1);ad.dirty=true;document.activeElement.blur();aRender()}else{b.dataset.c=1;b.textContent='Remover?';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='×'}},3000)}});
+$('#addSrv').onclick=()=>{SRV.push({c:'Maquiagem',n:'',d:60,p:0});ad.dirty=true;aRender();const ins=$('#aSrv').querySelectorAll('input[data-k=n]');ins[ins.length-1].focus()};
+$('#aTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('#aTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#tabH').hidden=b.dataset.tab!=='h';$('#tabV').hidden=b.dataset.tab!=='v';$('#tabB').hidden=b.dataset.tab!=='b';if(b.dataset.tab==='b')bioEdRender();if(document.activeElement)document.activeElement.blur();vRender()});
+function setMode(on){ad.on=on;if(on)document.body.dataset.v='agendar';$('#adm').hidden=!on;$('#cli').hidden=on;$('#modeBtn').textContent=on?'Ver como cliente':'Meus horários';try{sessionStorage.setItem('bjAdm',on?'1':'')}catch(e){}
+ if(on)aRender();else{st.s=null;st.d=null;st.t=null;render()}window.scrollTo(0,0)}
+
+/* ---- página de bio ---- */
+const TEMAS={rosa:{n:'Rosa seco',bg:'linear-gradient(170deg,#c08a92 0%,#9a6670 40%,#74444d 100%)'},rose:{n:'Rosé claro',bg:'linear-gradient(170deg,#f8e9e5 0%,#ecc9c4 55%,#d6a5a4 100%)',lt:1},nude:{n:'Nude',bg:'linear-gradient(170deg,#f7eee6 0%,#e9d2bf 55%,#cfab8f 100%)',lt:1},vinho:{n:'Vinho',bg:'linear-gradient(170deg,#8c4d5a 0%,#64323e 55%,#43212a 100%)'}};
+const BIO=Object.assign({foto:'',nome:'Marcela Santos',sub:'Maquiagem & Sobrancelhas',frase:'Maquiagem e design de sobrancelhas em Uberlândia, num espaço pensado para o seu conforto e bem-estar.',insta:'marcela_makeup__',end:'Avenida Francisco Ribeiro, 1815, Segismundo Pereira, Uberlândia, MG, 38408-186',tema:'rosa',link:''},DATA.bio||{});
+const siteUrl=()=>BIO.link||(window.BJ&&BJ.site)||location.href.split(/[?#]/)[0];
+const SPK='<path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z"/>';
+const BI={cal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none"/></svg>',
+ wa:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.9 1.8 3.7 3.8 4.4l1.2-1 1.6.8-.5 1.4c-3.2.2-6.6-3-6.6-6.3l1.4-.5.8 1.6z" fill="currentColor" stroke="none"/></svg>',
+ ig:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+ pin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ sh:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg>',
+ ch:'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>'};
+const ini=n=>String(n||'').trim().split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'✦';
+const fotoHtml=()=>(BIO.foto?`<img src="${esc(BIO.foto)}" alt="Foto de ${esc(BIO.nome)}">`:`<span aria-hidden="true">${esc(ini(BIO.nome))}</span>`)+`<svg width="40" height="40" viewBox="0 0 48 48" fill="#f1c6b6" aria-hidden="true">${SPK}</svg>`;
+const telFmt=w=>{const d=w.replace(/^55/,'');return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d};
+function bioRender(){const T=TEMAS[BIO.tema]||TEMAS.rosa,b=$('#bio');b.style.background=T.bg;b.classList.toggle('lt',!!T.lt);
+ const ig=String(BIO.insta||'').replace(/^@/,'').trim(),en=String(BIO.end||'').trim();
+ b.innerHTML=`<div class="btop">${ad.dona?'<button type="button" class="bchip" id="bioEdit">Editar minha página</button>':'<span></span>'}<button type="button" class="bchip" id="bioShare">${BI.sh}Compartilhar</button></div>
+ <div class="bph">${fotoHtml()}</div>
+ <h1 class="bnm">${esc(BIO.nome)}</h1>${BIO.sub?`<p class="bsub">${esc(BIO.sub)}</p>`:''}${BIO.frase?`<p class="bfr">${esc(BIO.frase)}</p>`:''}
+ <nav class="blinks" aria-label="Links">
+  <button type="button" class="bmain" id="toAg"><span class="bi">${BI.cal}</span><span>Agendar horário<small>Escolha serviço, dia e horário</small></span>${BI.ch}</button>
+  ${WHATS?`<a href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, '+String(BIO.nome).split(' ')[0]+'! Vim pela sua página.')}" target="_blank" rel="noopener"><span class="bi">${BI.wa}</span><span>WhatsApp<small>${esc(telFmt(WHATS))}</small></span>${BI.ch}</a>`:''}
+  ${ig?`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener"><span class="bi">${BI.ig}</span><span>Instagram<small>@${esc(ig)}</small></span>${BI.ch}</a>`:''}
+  ${en?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(en)}" target="_blank" rel="noopener"><span class="bi">${BI.pin}</span><span>Como chegar<small>${esc(en)}</small></span>${BI.ch}</a>`:''}
+ </nav>
+ <p class="bby">Agendamento por <span style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:${T.lt?'#8e5a62':'#fff'}"><svg width="14" height="14" viewBox="0 0 48 48" fill="${T.lt?'#fff':'#8e5a62'}" aria-hidden="true">${SPK}</svg></span><b>Beleza<span style="color:${T.lt?'#b8787f':'#f1c6b6'}">Já</span></b></p>`}
+function goView(v){document.body.dataset.v=v;if(v==='bio')bioRender();window.scrollTo(0,0)}
+$('#bio').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='toAg')goView('agendar');
+ if(t.id==='bioEdit'){goView('agendar');setMode(true);$('#aTabs').querySelector('[data-tab=b]').click()}
+ if(t.id==='bioShare'){const url=siteUrl(),txt=`Agende seu horário com ${BIO.nome} 💖`;
+  if(navigator.share){try{await navigator.share({title:BIO.nome,text:txt,url});return}catch(err){if(err&&err.name==='AbortError')return}}
+  copyTxt(url,'Link copiado: é só colar na bio ou mandar para a cliente')}});
+$('#toBio').onclick=()=>goView('bio');
+function bioEdRender(){const box=$('#tabB');const ae=document.activeElement;if(box.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=='file')return;
+ $('#eFoto').innerHTML=fotoHtml();$('#eRm').hidden=!BIO.foto;
+ box.querySelectorAll('[data-bio]').forEach(el=>{el.value=BIO[el.dataset.bio]||''});
+ $('#eTema').innerHTML=Object.entries(TEMAS).map(([k,t])=>`<button type="button" data-tema="${k}" class="${BIO.tema===k?'on':''}" style="background:${t.bg}" aria-label="${t.n}" title="${t.n}"></button>`).join('')}
+const bioDirty=()=>{ad.dirty=true;$('#pub').disabled=false;$('#aSum').textContent='Há alterações ainda não publicadas.'};
+$('#tabB').addEventListener('input',e=>{const k=e.target.dataset.bio;if(!k)return;BIO[k]=e.target.value;bioDirty()});
+$('#tabB').addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(b){BIO.tema=b.dataset.tema;bioDirty();bioEdRender()}});
+$('#eRm').onclick=()=>{BIO.foto='';bioDirty();bioEdRender()};
+$('#eFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const url=URL.createObjectURL(f);const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+ const S=360,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(im.naturalWidth,im.naturalHeight),x=(im.naturalWidth-k)/2,y=(im.naturalHeight-k)/2.6;
+ c.getContext('2d').drawImage(im,x,Math.max(0,y),k,k,0,0,S,S);URL.revokeObjectURL(url);BIO.foto=c.toDataURL('image/jpeg',.84);bioDirty();bioEdRender();toast('Foto pronta. Toque em Publicar alterações.')}catch(err){toast('Não consegui abrir essa foto')}e.target.value=''};
+$('#modeBtn').onclick=()=>setMode(!ad.on);
+$('#adm').addEventListener('click',e=>{const dd=e.target.closest('[data-ad]'),tt=e.target.closest('[data-at]'),f=e.target.closest('[data-fill]');
+ if(dd){ad.d=dd.dataset.ad;aRender()}
+ if(tt&&!tt.disabled){const o=DATA.s[ad.d]||(DATA.s[ad.d]={}),t=tt.dataset.at,n=NX[o[t]||''];if(n)o[t]=n;else delete o[t];if(!Object.keys(o).length)delete DATA.s[ad.d];ad.dirty=true;aRender()}
+ if(f){const ty=f.dataset.fill;if(!ty)delete DATA.s[ad.d];else{const o={};for(let m=toMin(ABRE[0]);m<toMin(ABRE[1]);m+=30)o[toHM(m)]=ty;DATA.s[ad.d]=o}ad.dirty=true;aRender()}});
+$('#pub').onclick=async()=>{const b=$('#pub');if(!FB.db||!FB.user)return toast('Entre com seu e-mail para publicar');b.disabled=true;b.textContent='Publicando…';
+ for(let i=SRV.length-1;i>=0;i--)if(!String(SRV[i].n||'').trim())SRV.splice(i,1);
+ const L=nowLim();for(const k of Object.keys(DATA.s))if(k<L.h)delete DATA.s[k];
+ try{await FB.F.setDoc(FB.F.doc(FB.db,'publico','pagina'),JSON.parse(JSON.stringify({s:DATA.s,srv:SRV,cfg:PAY,bio:BIO})),{mergeFields:['s','srv','cfg','bio']});ad.dirty=false;toast('Alterações publicadas')}
+ catch(e){toast(e&&e.code==='permission-denied'?'Este e-mail não tem permissão para publicar':'Não foi possível publicar agora')}
+ b.textContent='Publicar alterações';aRender()};
+/* ---- Firebase: dados publicados e login da Marcela ---- */
+const FB={F:window.FBX,db:null,auth:null,user:null};
+const isDona=u=>!!u&&((window.BJ&&BJ.donos)||[]).map(x=>String(x).toLowerCase().trim()).includes(String(u.email||'').toLowerCase());
+function aplicar(d){if(!d)return;if(d.s)DATA.s=d.s;if(d.ocupado)DATA.ocupado=d.ocupado;if(Array.isArray(d.srv)&&d.srv.length)SRV.splice(0,SRV.length,...d.srv);
+ if(d.cfg){Object.assign(PAY,d.cfg);PAY.ent=Object.assign({Sobrancelhas:20,Maquiagem:40,Cursos:50},d.cfg.ent||{})}if(d.bio)Object.assign(BIO,d.bio)}
+async function entrarDona(){if(!FB.auth)return toast('A página ainda não está ligada ao banco de dados');const pv=new FB.F.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});
+ try{await FB.F.signInWithPopup(FB.auth,pv)}catch(e){const c=e&&e.code||'';if(/popup-blocked|operation-not-supported|web-storage/.test(c))return FB.F.signInWithRedirect(FB.auth,pv);if(!/popup-closed|cancelled/.test(c))toast('Não foi possível entrar agora')}}
+const QS=new URLSearchParams(location.search),EDITAR=QS.has('editar');
+let iniciou=false,querEditar=false;
+$('#donaBtn').onclick=()=>{if(ad.dona){goView('agendar');setMode(true)}else{querEditar=true;entrarDona()}};
+function iniciar(){if(iniciou)return;iniciou=true;render();if(EDITAR&&ad.dona){setMode(true);return}if(/agendar/.test(location.hash))goView('agendar');else bioRender()}
+const esperaFB=()=>window.FBX||window.FBX_ERR?Promise.resolve():new Promise(r=>{window.addEventListener('fbx',r,{once:true});setTimeout(r,12000)});
+(async()=>{const cfg=window.BJ&&BJ.firebase;if(cfg)await esperaFB();FB.F=window.FBX;if(!cfg||!FB.F){iniciar();return}
+ try{const fa=FB.F.initializeApp(cfg);FB.db=FB.F.initializeFirestore(fa,{localCache:FB.F.memoryLocalCache()});FB.auth=FB.F.getAuth(fa);FB.F.getRedirectResult(FB.auth).catch(()=>{})}catch(e){iniciar();return}
+ const tm=setTimeout(iniciar,5000);
+ try{const sn=await FB.F.getDoc(FB.F.doc(FB.db,'publico','pagina'));if(sn.exists())aplicar(sn.data())}catch(e){}
+ clearTimeout(tm);
+ let primeiro=true;FB.F.onAuthStateChanged(FB.auth,u=>{FB.user=u;ad.dona=isDona(u);$('#modeBtn').hidden=!ad.dona;$('#donaBtn').textContent=ad.dona?'Editar horários e página':'Área da Marcela';
+  if(primeiro){primeiro=false;if(EDITAR&&!u){iniciar();toast('Entre com o seu e-mail para editar');setTimeout(()=>{const d=document.querySelector('.dona');d&&d.focus()},300);return}iniciar();return}
+  if(ad.dona&&(EDITAR||querEditar)&&!ad.on){querEditar=false;setMode(true)}else if(document.body.dataset.v==='bio')bioRender();else if(u&&!ad.dona)toast('Este e-mail não tem acesso para editar')});
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "BelezaJá · agenda e gestão",
+  "short_name": "BelezaJá",
+  "description": "Agenda e gestão da Marcela Santos Makeup",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8e5a62",
+  "theme_color": "#8e5a62",
+  "icons": [
+    {"src": "../icons/bj-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../icons/bj-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "../icons/bj-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

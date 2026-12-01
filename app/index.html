@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BelezaJá</title>
+<link rel="icon" href="../icons/bj-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/bj-180.png">
+<meta name="theme-color" content="#8e5a62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BelezaJá">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante e premium, estúdio de maquiagem com acabamento de joalheria; calmo para o uso diário
+   IDEA: a penteadeira da maquiadora: rosa seco, pó compacto, rosé-gold e luz suave de espelho
+   PICTURE: a grade da agenda em cartão branco, sobre fundo blush, com o menu em rosa seco profundo
+   COLOUR+TYPE: rosa seco #8e5a62 e #b8787f, blush #f4e4e2, fundo #fbf6f5, rosé-gold no destaque; Cormorant Garamond nos títulos, Jost no texto
+   LAYOUT: faixa lateral rosa seco com a marca; área clara com brilho de espelho no canto; no celular o menu vira faixa rolável no topo */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{--bg:#fbf6f5;--card:#fff;--soft:#f6ebea;--blush:#f4e4e2;--line:#ecdcda;--ink:#3b2a2e;--mut:#8f777c;
+--rose:#b8787f;--deep:#8e5a62;--deeper:#6f4249;--gold:#c9a07f;
+--rg:linear-gradient(135deg,#c99095 0%,#a76b73 45%,#7e4c54 100%);--onrg:#fff;
+--sh:0 1px 2px rgba(110,60,68,.06),0 10px 30px rgba(110,60,68,.09);--ok:#4f8a6b;--off:#f7efee;--warnbg:#fbeee3;--warn:#7a4a22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;top:-30vh;right:-20vw;width:80vw;height:85vh;background:radial-gradient(closest-side,rgba(232,196,190,.55),transparent 72%),radial-gradient(closest-side at 70% 65%,rgba(214,180,138,.22),transparent 70%);pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:linear-gradient(170deg,#9a6670 0%,#8e5a62 40%,#6f4249 100%);color:#fff;padding:26px 14px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:26px;z-index:20;box-shadow:inset -1px 0 0 rgba(255,255,255,.12),8px 0 30px rgba(110,60,68,.12)}
+aside::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 40% at 20% 0%,rgba(255,255,255,.16),transparent 60%);pointer-events:none}
+.brand{display:flex;gap:12px;align-items:center;padding:0 6px;position:relative}
+.mono{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.brand b{display:block;font:600 24px/1 Poppins,Jost,sans-serif;letter-spacing:-.02em}
+.brand small{display:block;opacity:.8;font-size:12px;letter-spacing:.04em;margin-top:3px}
+nav{display:flex;flex-direction:column;gap:1px;position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.nsec{display:block;font-size:11.5px;letter-spacing:.05em;opacity:.65;padding:10px 12px 3px;border-top:1px solid rgba(255,255,255,.14);margin-top:6px}
+.faq summary{cursor:pointer;font-weight:600;color:var(--deeper)}.faq details{margin-bottom:10px}
+nav a{display:flex;align-items:center;gap:11px;padding:8px 12px;border-radius:12px;color:rgba(255,255,255,.78);text-decoration:none;font-weight:500;letter-spacing:.01em}
+nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45;flex:none}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a.on{color:var(--deeper);background:#fff;box-shadow:0 6px 18px rgba(60,20,28,.22);font-weight:600}
+nav a.on::before{background:var(--rose);opacity:1}
+#modo{margin-top:auto;font-size:12.5px;opacity:.85;padding:0 8px;display:flex;gap:8px;align-items:center;position:relative}
+#modo::before{content:"";width:7px;height:7px;border-radius:50%;background:#bfe6cf;box-shadow:0 0 8px #bfe6cf;flex:none}
+main{padding:28px clamp(14px,2.6vw,38px) 70px}
+h1{font:600 clamp(30px,3.4vw,42px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.005em;margin:0;color:var(--deeper);text-wrap:balance}
+h2{font:600 23px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 12px;color:var(--deeper)}
+h3{font-size:13.5px;margin:16px 0 6px;color:var(--mut);font-weight:500;letter-spacing:.02em}
+.mut{color:var(--mut)}p{margin:0}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.head p.mut{font-size:14px;letter-spacing:.03em;margin-bottom:2px}
+.head .acts{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;transition:border-color .15s,box-shadow .15s,filter .15s}
+button:hover,.btn:hover{border-color:var(--rose);box-shadow:0 4px 14px rgba(110,60,68,.10)}
+button:disabled{opacity:.4;cursor:default}
+.pri,.pri:hover{background:var(--rg);border:0;color:var(--onrg);font-weight:600;letter-spacing:.01em;box-shadow:0 8px 22px rgba(142,90,98,.32),inset 0 1px 0 rgba(255,255,255,.35)}.pri:hover{filter:brightness(1.05)}
+.ghost{background:transparent}.danger{color:#b23a48}
+.wa{background:#eaf6ef;border-color:#bfe1cc;color:#2f7a50}.wa:hover{border-color:#2f7a50}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(184,120,127,.18)}
+textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.f{display:block;margin-bottom:12px}.f>span{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:5px;letter-spacing:.02em}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}.chk input{width:20px;min-height:20px;height:20px;accent-color:var(--deep)}
+.g2,.g3,#fm{display:grid;gap:0 12px}.g2,#fm{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fm .full,#fm .mfoot,#fm .chk,#fm .xtra{grid-column:1/-1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar input[type=date]{width:auto}.bar select{width:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;padding:3px;gap:2px}.seg button{border:0;border-radius:9px;background:transparent;min-height:36px;box-shadow:none}
+.seg .on,.tabs .on{background:var(--deep)!important;color:#fff;border-color:var(--deep)}
+.days{display:flex;gap:4px;overflow-x:auto;padding:2px}
+.days button{flex-direction:column;gap:0;min-width:56px;padding:4px 8px;line-height:1.15;font-size:15px;font-weight:600;border-color:transparent;background:transparent}
+.days button small{font-size:11.5px;font-weight:500;color:var(--mut)}
+.days .hj:not(.on){background:var(--blush);color:var(--deep)}
+.days .on{background:var(--deep);color:#fff;box-shadow:0 6px 16px rgba(142,90,98,.3)}.days .on small{color:rgba(255,255,255,.8)}
+.sum{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 12px;color:var(--mut);font-size:14px}.sum b{color:var(--deeper);font-weight:600}
+.cal{display:grid;grid-template-columns:58px repeat(var(--n),minmax(150px,1fr));overflow:auto;max-height:calc(100vh - 240px);min-height:420px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.ch{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 10px;font:600 19px/1 'Cormorant Garamond',serif;color:var(--deeper);display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}
+.corner{left:0;z-index:5;padding:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(184,120,127,.15)}
+.tm{position:sticky;left:0;z-index:2;background:#fff;border-right:1px solid var(--line)}
+.tm div{font-size:12px;color:var(--mut);text-align:right;padding:1px 8px 0 0;font-variant-numeric:tabular-nums}
+.col{position:relative;border-left:1px solid var(--line)}
+.slot{border-bottom:1px dashed #f1e4e2;cursor:pointer}.slot:hover{background:#fcf3f2}
+.slot.off{background:repeating-linear-gradient(135deg,var(--off) 0 6px,transparent 6px 12px)}
+.ap{position:absolute;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:5px 9px;min-height:0;border:0;border-left:3px solid var(--pc);border-radius:10px;background:#f6e6e5;background:color-mix(in srgb,var(--pc) 15%,#fff);font-size:12.5px;line-height:1.3;overflow:hidden;white-space:normal;box-shadow:0 2px 8px rgba(110,60,68,.10);font-weight:500;color:var(--ink)}
+.ap:hover{background:color-mix(in srgb,var(--pc) 24%,#fff);border-color:var(--pc);box-shadow:0 6px 16px rgba(110,60,68,.16)}
+.ap b{display:block;font-size:11.5px;font-weight:600;color:var(--deep);color:color-mix(in srgb,var(--pc) 75%,#3b2a2e)}
+.ap span{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap i{font-style:normal;font-size:11px;font-weight:600;color:#a3523d}.ap i.ok{color:var(--ok)}
+.st-confirmado{background:color-mix(in srgb,var(--pc) 26%,#fff)}
+.st-concluido{filter:saturate(.5);opacity:.8}
+.st-faltou{opacity:.5;text-decoration:line-through}
+.st-cancelado{opacity:.35;text-decoration:line-through}
+.now{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,#8e5a62,#d6a08f);z-index:2;pointer-events:none}
+.now::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 3px rgba(142,90,98,.2)}
+.atOnly{display:contents}
+.avtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:-4px 0 10px}
+.avtop>*{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;gap:3px;min-height:64px;padding:8px 4px;border:0;border-radius:14px;background:transparent;color:var(--deep);font:600 14px Jost,sans-serif;text-decoration:none;box-shadow:none;cursor:pointer}
+.avtop>*:hover{background:var(--blush);box-shadow:none}.avtop .g{color:#1f7a4d}.avtop .rd{color:#b23a48}
+.avmsgs[hidden]{display:none}.avmsgs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:10px;background:#fbf4f3;border-radius:14px}.avmsgs .btn{min-height:38px;font-size:14px}
+.avl{border-top:1px solid #f3e7e5}
+.avr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 2px;border:0;border-bottom:1px solid #f3e7e5;border-radius:0;background:transparent;text-align:left;font:inherit;color:inherit;min-height:0;box-shadow:none;white-space:normal}
+button.avr:hover{background:#fcf6f5;box-shadow:none}
+.avi{color:var(--deep);display:grid;place-items:center}.avm b{display:block;font-weight:600}.avm small{display:block;color:var(--mut);font-size:13.5px}
+.avm .obsTxt{white-space:pre-wrap;color:var(--ink);font-size:14px}
+.ap .ob{display:block;font-size:11.5px;color:#7a4a52;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avm .tel{display:inline-block;color:var(--deep);font-weight:600;font-size:14px;text-decoration:none}
+.avc{color:var(--mut);font-size:22px;line-height:1}.avb{min-height:40px;width:40px;padding:0;border:0;background:transparent;color:var(--deep);box-shadow:none}
+.stc{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.stc button{min-height:34px;padding:0 10px;font-size:13px;font-weight:500;border-radius:99px}.stc .on{background:var(--deep);color:#fff;border-color:var(--deep)}.stc i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}.stn{display:flex;gap:8px;margin-top:10px}.stn input{flex:1;min-width:0}.stn button{flex:none}.pont{display:inline-flex;align-items:center;gap:6px;background:#fff4e6;color:#8a4b12;border:1px solid #f3d2a8;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:500}.st-atrasou{box-shadow:inset 4px 0 0 #e3bb3c}.st-aconfirmar{box-shadow:inset 4px 0 0 #45bfe6}
+.avbot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 2px 8px}.avbot>*{display:inline-flex;align-items:center;border:0;background:transparent;color:var(--deep);font:600 15px Jost,sans-serif;text-decoration:none;min-height:40px;padding:0 4px;box-shadow:none;cursor:pointer}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.qbar .btn{min-height:40px}
+.lbadge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--deep);color:#fff;font-size:12.5px}
+.lrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e7e5}.lrow:last-child{border:0}
+.lrow .acts2{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lrow .acts2 .btn,.lrow .acts2 button{min-height:38px;padding:0 12px}
+.lrow time{font:600 20px 'Cormorant Garamond',serif;color:var(--deeper)}
+@media(max-width:520px){.lrow{grid-template-columns:52px minmax(0,1fr)}.lrow .acts2{grid-column:1/-1;justify-content:flex-start}}.blOnly{display:none}.isBl .atOnly{display:none}.isBl .blOnly{display:block}
+.ap.bl{background:repeating-linear-gradient(135deg,#efe8ea 0 6px,#f7f2f3 6px 12px);border-left-color:#a89aa0;box-shadow:none}.ap.bl b{color:#7d6f75}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 14px 14px;box-shadow:var(--sh);max-width:760px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 2px}
+.mhd{font-size:13px;color:var(--mut);text-align:center;padding:2px 0 6px;font-weight:500}
+.mc2{display:grid;place-items:center;border:0;background:transparent;min-height:0;padding:6px 0;border-radius:14px;box-shadow:none}
+.mc2:hover{background:#fcf3f2;box-shadow:none}
+.ring{position:relative;width:56px;height:56px;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.rt{fill:#fff;stroke:#efe5e4;stroke-width:4.5}.rb{fill:none;stroke:var(--deep);stroke-width:4.5;stroke-linecap:round}.rg{fill:none;stroke:#b3a6ab;stroke-width:4.5}
+.ring b{position:relative;font:600 21px/1 'Cormorant Garamond',serif;color:var(--ink)}
+.mc2.hj .ring b{color:#b23a48;font-weight:700}.mc2.hj .rt{fill:#fbeeee}
+.mc2.out{opacity:.35}
+.ring i{position:absolute;top:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:6px;font:600 11.5px/19px Jost,sans-serif;font-style:normal;color:#fff;text-align:center}
+.ring .bgr{left:-6px;background:#9e9095}.ring .bcl{right:-6px;background:var(--deep)}
+.mleg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}.mleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}.mleg .lc{background:var(--deep)}.mleg .lg2{background:#9e9095}
+@media(max-width:520px){.ring{width:42px;height:42px}.ring b{font-size:17px}.ring i{min-width:16px;height:16px;font-size:10.5px;line-height:16px;padding:0 3px;top:-5px}.ring .bgr{left:-5px}.ring .bcl{right:-5px}.mcard{padding:12px 6px}}
+.tbl{width:100%;border-collapse:collapse}
+.wrapT{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--sh)}
+th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:500;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.03em;background:#fdf9f8}
+td{padding:12px 14px;border-bottom:1px solid #f3e7e5;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+tr[data-act]{cursor:pointer}tr[data-act]:hover td{background:#fcf4f3}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.num button,td.num .btn{min-height:36px;padding:0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.empty{padding:46px 20px;text-align:center;color:var(--mut);background:#fff;border:1px dashed #e3cfcc;border-radius:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--sh)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:var(--sh)}
+.kpi small{color:var(--mut);font-weight:500;font-size:13px;letter-spacing:.02em}
+.kpi b{display:block;font:600 clamp(24px,2.3vw,30px)/1.15 'Cormorant Garamond',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--deeper);font-variant-numeric:lining-nums tabular-nums}
+.kpi.hero{background:var(--rg);border-color:transparent;color:#fff;box-shadow:0 14px 34px rgba(142,90,98,.3),inset 0 1px 0 rgba(255,255,255,.35)}.kpi.hero small{color:rgba(255,255,255,.85)}.kpi.hero b{color:#fff}
+.cards2{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14.5px}
+.r .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtr{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.mtr i{display:block;height:100%;background:linear-gradient(90deg,#e3b8b0,#8e5a62);border-radius:99px}
+.yc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:190px;border-bottom:1px solid var(--line);margin-top:8px}
+.yc .m{display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%}
+.yc .m i{width:44%;max-width:16px;background:linear-gradient(#b8787f,#8e5a62);border-radius:5px 5px 0 0;min-height:1px}.yc .m i.d{background:linear-gradient(#e6cdb5,#c9a07f)}
+.ycl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut);text-align:center;padding-top:5px}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--deep)}.lg i.d{background:var(--gold)}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.msg{display:block;text-align:left;padding:16px 18px;white-space:normal;height:auto;border-radius:18px;box-shadow:var(--sh)}
+.msg b{font:600 20px/1.15 'Cormorant Garamond',serif;color:var(--deeper)}
+.msg p{margin-top:6px;color:var(--mut);font-weight:400;font-size:14px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;color:var(--mut);font-size:14px}
+.exp{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+#modal{position:fixed;inset:0;background:rgba(70,35,42,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:start center;padding:4vh 12px;overflow:auto;z-index:50}
+#modal[hidden]{display:none}
+.mbox{position:relative;background:#fff;border-radius:24px;width:min(660px,100%);box-shadow:0 30px 80px rgba(70,35,42,.28);overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:linear-gradient(170deg,#9a6670,#8e5a62 55%,#7a4a52);color:#fff}
+.mhead h2{margin:0;color:#fff;font-size:26px}.x{border:0;font-size:26px;width:44px;padding:0;background:transparent;color:#fff}.x:hover{box-shadow:none;background:rgba(255,255,255,.12)}
+.mbody{padding:18px 22px 22px}
+.mfoot{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.mfoot>span{flex:1}
+.ac{position:relative}
+.acl{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(110,60,68,.18);max-height:270px;overflow:auto}
+.acl button{display:flex;width:100%;justify-content:space-between;border:0;border-radius:0;border-bottom:1px solid #f3e7e5;font-weight:500;background:transparent;box-shadow:none}
+.acl button:hover{background:#fcf4f3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--blush);border-radius:99px;padding:3px 4px 3px 12px;font-size:14px;font-weight:500;color:var(--deeper)}
+.chip small{color:var(--mut)}.chip button{min-height:30px;width:30px;padding:0;border-radius:99px;border:0;background:transparent;box-shadow:none}
+.pay{display:grid;grid-template-columns:92px minmax(0,1fr) auto 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f3e7e5;font-size:14.5px}
+.pay button{min-height:34px;padding:0;border:0;background:transparent;box-shadow:none}
+.payadd{display:grid;grid-template-columns:1fr 1.5fr 1fr auto;gap:8px;margin:8px 0 14px}
+.saldo{align-self:center;font-size:15px}.okc{color:var(--ok)}
+.warn{background:var(--warnbg);color:var(--warn);padding:10px 12px;border-radius:12px;margin:8px 0;border:1px solid #f1d9c3}
+.warow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:4px 0 8px}
+.hist{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.hist div{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;padding:8px 10px;border-bottom:1px solid #f3e7e5;font-size:14px;cursor:pointer}
+.hist div:hover{background:#fcf4f3}
+.vars{display:flex;flex-wrap:wrap;gap:6px}.vars button{min-height:34px;font-size:13px;padding:0 10px}
+.prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;width:0;background:var(--rg)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--deeper);color:#fff;padding:11px 20px;border-radius:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;box-shadow:0 12px 34px rgba(70,35,42,.35)}
+#toast.on{opacity:1}
+
+
+.tabbar,#sheet{display:none}
+@media(max-width:760px){
+aside nav{display:none}aside{flex-direction:row;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+#main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(110,60,68,.08)}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:0;background:none;color:var(--mut);font:500 11.5px Jost,sans-serif;text-decoration:none;border-radius:14px;cursor:pointer;padding:0}
+.tabbar a.on{color:var(--deep)}.tabbar a.on svg{background:var(--blush);border-radius:10px;box-shadow:0 0 0 6px var(--blush)}
+#sheet:not([hidden]){display:block;position:fixed;inset:0;z-index:150;background:rgba(40,20,26,.4)}
+.sheetbox{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:8px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -16px 40px rgba(40,20,26,.25)}
+.sheethd{display:flex;justify-content:space-between;align-items:center;padding:10px 6px}.sheethd b{font:600 24px 'Cormorant Garamond',serif;color:var(--deeper)}.sheethd button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;color:var(--deep);cursor:pointer}
+#sheetNav{display:grid;gap:2px}#sheetNav a{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}#sheetNav a.on{background:var(--blush);color:var(--deeper);font-weight:600}#sheetNav .nsec{display:block;padding:14px 14px 4px;font-size:12.5px;color:var(--mut);letter-spacing:.04em}#sheetNav .nsec:empty{padding:6px 0;border-top:1px solid var(--line);margin:6px 14px 0}
+}
+#login{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:linear-gradient(165deg,#b07a83 0%,#8e5a62 45%,#5f3840 100%)}
+#login[hidden]{display:none}
+.lgbox{width:100%;max-width:380px;text-align:center;color:#fff}
+.lgic{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:0 18px 40px rgba(40,10,20,.3)}
+#login h1{font:600 46px/1 Poppins,Jost,sans-serif;letter-spacing:-.02em;margin:22px 0 0;color:#fff}#login h1 span{color:#f1c6b6}
+.lgsub{opacity:.85;margin:8px 0 0}.lgmsg{min-height:22px;margin:22px 0 0;font-size:14.5px;color:#ffe3dc}
+.lggo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:16px;background:#fff;color:#3b2a2e;font:600 16.5px Jost,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(40,10,20,.28)}
+.lgout{margin-top:14px;background:none;border:0;color:#fff;text-decoration:underline;font:500 14.5px Jost,sans-serif;cursor:pointer;min-height:40px}
+@supports(padding:max(0px)){body{padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:760px){
+.app{grid-template-columns:1fr}
+aside{height:auto;padding:10px 10px 8px;gap:8px;position:sticky;top:0}
+.brand small,#modo{display:none}.brand b{font-size:19px}.mono{width:34px;height:34px;border-radius:10px}.mono svg{width:24px;height:24px}
+nav{flex-direction:row;overflow-x:auto;gap:2px;flex:none;margin:0;padding:0}.nsec{display:none}nav a{white-space:nowrap;padding:8px 12px;flex:none}
+.cal{max-height:calc(100vh - 300px)}}
+@media(max-width:560px){.g2:not(.in),.g3,#fm{grid-template-columns:1fr}.payadd{grid-template-columns:1fr 1fr}
+table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><span class="mono"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#8e5a62"/><path d="M38 4 C38.6 8.4 40 9.8 44.4 10.4 C40 11 38.6 12.4 38 16.8 C37.4 12.4 36 11 31.6 10.4 C36 9.8 37.4 8.4 38 4 Z" fill="#c9a07f"/></svg></span><div><b>Beleza<span style="color:#f1c6b6">Já</span></b><small id="bEmp">Agenda e gestão</small></div></div>
+ <nav>
+  <a href="#agenda">Agenda</a><a href="#cobrancas">Cobranças</a><a href="#comandas">Comandas</a>
+  <span class="nsec"></span>
+  <a href="#mensagens">Mensagens prontas</a><a href="#clientes">Clientes &amp; Anamnese</a><a href="#servicos">Serviços &amp; Pacotes</a><a href="#estoque">Produtos &amp; Estoque</a><a href="#despesas">Despesas</a><a href="#profissionais">Profissionais &amp; Comissão</a><a href="#pagina">Sua Página &amp; Link</a>
+  <span class="nsec">Relatórios</span>
+  <a href="#performance">Performance</a><a href="#relatorios">Resumo Financeiro</a><a href="#melhores">Melhores Clientes</a>
+  <span class="nsec"></span>
+  <a href="#ajustes">Configurações</a><a href="#ajuda">Ajuda</a>
+ </nav>
+ <div id="modo">Carregando…</div>
+</aside>
+<main id="main"><p class="mut">Carregando a agenda…</p></main>
+</div>
+<div id="login" hidden><div class="lgbox"><span class="lgic"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#fff"/><path d="M38 4 C38.6 8.4 40 9.8 44.4 10.4 C40 11 38.6 12.4 38 16.8 C37.4 12.4 36 11 31.6 10.4 C36 9.8 37.4 8.4 38 4 Z" fill="#f1c6b6"/></svg></span>
+<h1>Beleza<span>Já</span></h1><p class="lgsub">Sua agenda e gestão</p><p id="lgMsg" class="lgmsg"></p>
+<button type="button" id="lgGo" class="lggo"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
+<button type="button" id="lgOut" class="lgout" hidden>Entrar com outra conta</button></div></div>
+<nav class="tabbar" aria-label="Atalhos">
+ <a href="#agenda"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
+ <a href="#clientes"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 5.2a3.3 3.3 0 0 1 0 6.6M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg><span>Clientes</span></a>
+ <a href="#cobrancas"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10.5h19M7 15h3"/></svg><span>Cobranças</span></a>
+ <a href="#mensagens"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg><span>Mensagens</span></a>
+ <button type="button" id="maisBtn"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>Mais</span></button>
+</nav>
+<div id="sheet" hidden><div class="sheetbox" role="dialog" aria-label="Menu"><div class="sheethd"><b>Menu</b><button type="button" id="sheetX" aria-label="Fechar">×</button></div><nav id="sheetNav"></nav></div></div>
+<div id="modal" hidden></div>
+<script src="../config.js"></script>
+<script type="module">
+// Firebase (Google): carregado direto do Google
+const V='13.4.0',B='https://www.gstatic.com/firebasejs/'+V+'/';
+try{const[a,f,u]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js'),import(B+'firebase-auth.js')]);
+ window.FBX={initializeApp:a.initializeApp,initializeFirestore:f.initializeFirestore,persistentLocalCache:f.persistentLocalCache,persistentMultipleTabManager:f.persistentMultipleTabManager,memoryLocalCache:f.memoryLocalCache,doc:f.doc,setDoc:f.setDoc,updateDoc:f.updateDoc,deleteField:f.deleteField,onSnapshot:f.onSnapshot,getDoc:f.getDoc,FieldPath:f.FieldPath,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signInWithRedirect:u.signInWithRedirect,getRedirectResult:u.getRedirectResult,onAuthStateChanged:u.onAuthStateChanged,signOut:u.signOut}}
+catch(e){window.FBX_ERR=e}
+window.dispatchEvent(new Event('fbx'));
+</script>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parseD=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const toMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return(h||0)*60+(m||0)};
+const toHM=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const fmtD=s=>s?String(s).split('-').reverse().join('/'):'';
+const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DOWL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MESF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const digits=s=>String(s||'').replace(/\D/g,'');
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const dur=m=>{m=+m||0;return m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min'};
+const byNome=(a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR');
+const colr=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#b8787f';
+const opt=(v,l,s)=>`<option value="${esc(v)}"${String(v)===String(s)?' selected':''}>${esc(l)}</option>`;
+const fld=(l,inner,w)=>`<label class="f${w?' full':''}"><span>${esc(l)}</span>${inner}</label>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const g=id=>{const e=document.getElementById(id);return e?e.value:''};
+const empty=t=>`<div class="empty">${t}</div>`;
+const FORMAS=['Dinheiro','PIX / Transferência','Cartão de Crédito','Cartão de Débito','Cheque','Cortesia'];
+const STATUS={agendado:'Agendado',aconfirmar:'À confirmar',confirmado:'Confirmado',atrasou:'Atrasou',concluido:'Finalizado',faltou:'Não compareceu',cancelado:'Cancelado'};
+const STCOR={agendado:'#cdbfc1',aconfirmar:'#45bfe6',confirmado:'#3d5fe0',atrasou:'#e3bb3c',concluido:'#5fbf3a',faltou:'#ee8a1e',cancelado:'#d33a43'};
+const STNOTA={atrasou:'Ex.: chegou 20 min atrasada',faltou:'Ex.: não avisou, não respondeu',cancelado:'Ex.: cancelou no dia, sinal retido'};
+const ABERTO=['agendado','aconfirmar','confirmado'];
+function autoBaixa(){if(CFG.autoBaixa===false)return;const now=new Date(),lim=addDays(today(),-60);
+ for(const a of [...D.agendamentos.values()]){if(a.tipo==='bloqueio'||!a.data||a.data<lim||!ABERTO.includes(a.status||'agendado'))continue;
+  const f=new Date(a.data+'T'+(a.fim||a.ini||'23:59')+':00');if(isNaN(f)||f>now)continue;put('agendamentos',Object.assign({},a,{status:'concluido',autoBaixa:true}))}}
+function pontual(cid){const l=arr('agendamentos').filter(a=>a.clienteId===cid&&a.tipo!=='bloqueio');return{faltou:l.filter(a=>a.status==='faltou').length,atrasou:l.filter(a=>a.status==='atrasou').length,cancelado:l.filter(a=>a.status==='cancelado').length}}
+function pontTxt(p){return[p.faltou?p.faltou+(p.faltou>1?' faltas':' falta'):'',p.atrasou?p.atrasou+(p.atrasou>1?' atrasos':' atraso'):'',p.cancelado?p.cancelado+(p.cancelado>1?' cancelamentos':' cancelamento'):''].filter(Boolean).join(' · ')}
+const PM=1.5;
+const pago=a=>(a.pagamentos||[]).reduce((s,p)=>s+(+p.v||0),0);
+const saldo=a=>Math.max(0,(+a.total||0)-pago(a));
+const ativo=a=>a.status!=='cancelado'&&a.status!=='faltou';
+const srvNames=a=>(a.servicos||[]).map(s=>s.nome).join(' + ');
+function waHref(tel,txt){let d=digits(tel);if(d.length<8)return'';if(d.length<=11)d='55'+d;return'https://wa.me/'+d+(txt?'?text='+encodeURIComponent(txt):'')}
+function fillMsg(t,a,nome){const first=String(nome||'').trim().split(/\s+/)[0]||'';const dt=a&&a.data?`${DOW[parseD(a.data).getDay()]}, ${fmtD(a.data)} às ${a.ini}`:'';
+ return String(t||'').replace(/#\{cliente\}/g,first).replace(/#\{nome_completo\}/g,nome||'').replace(/#\{data_horario\}/g,dt).replace(/#\{dia_semana\}/g,a&&a.data?DOWL[parseD(a.data).getDay()]:'').replace(/#\{data_extenso\}/g,a&&a.data?parseD(a.data).getDate()+' de '+MESF[parseD(a.data).getMonth()]:'').replace(/#\{data\}/g,a&&a.data?fmtD(a.data):'').replace(/#\{horario\}/g,a&&a.ini||'').replace(/#\{servico\}/g,a?srvNames(a):'').replace(/#\{valor\}/g,a?brl(a.total):'').replace(/#\{endereco\}/g,CFG.endereco||'').replace(/\[Nome do Cliente\]/g,first).replace(/\[Seu Nome ou Nome da Empresa\]/g,CFG.empresa||'')}
+let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast(msg)}
+function confirmBtn(el,fn,lbl){const o=el.textContent;el.onclick=()=>{if(el.dataset.c){fn()}else{el.dataset.c=1;el.textContent=lbl||'Confirmar exclusão?';setTimeout(()=>{el.dataset.c='';el.textContent=o},4000)}}}
+
+/* ---------- dados ---------- */
+const COLS=['clientes','servicos','agendamentos','despesas','mensagens','profissionais','comandas','pacotes','pacotesCli','produtos','movest'];
+const D={};COLS.forEach(c=>D[c]=new Map());
+const CFG_DEF={empresa:'Marcela Santos',endereco:'',telefone:'',intervalo:30,visIni:'08:00',visFim:'20:00',
+ exp:[0,1,1,1,1,1,1].map(on=>({on:!!on,i:'09:00',f:'19:00'})),taxaCred:0,taxaDeb:0,sumido:90,autoBaixa:true};
+let CFG=JSON.parse(JSON.stringify(CFG_DEF));
+let db=null,mode='carregando';
+const arr=c=>[...D[c].values()];
+function setMode(m){mode=m;$('#modo').textContent={nuvem:'Dados salvos na nuvem',local:'Modo local: só neste navegador',sinc:'Sincronizando…',lento:'Ainda conectando aos dados…'}[m]||'';sched()}
+function saveLocal(){try{const o={cfg:CFG};COLS.forEach(c=>o[c]=arr(c));localStorage.setItem('agendaMS',JSON.stringify(o))}catch(e){}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem('agendaMS')||'null');if(!o)return;CFG=Object.assign({},CFG_DEF,o.cfg);COLS.forEach(c=>(o[c]||[]).forEach(x=>D[c].set(x.id,x)))}catch(e){}}
+const errMsg=e=>e&&e.code==='permission-denied'?'Sem permissão: entre com o e-mail autorizado':e&&e.code==='resource-exhausted'?'Limite do plano gratuito atingido hoje':'Não foi possível salvar agora';
+let F=null,FD=null,FA=null,USER=null,listening=false;
+const BKN={clientes:8,agendamentos:16};const nb=c=>BKN[c]||2;
+const bOf=(c,id)=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h%nb(c)};
+const bRef=(c,b)=>F.doc(FD,'dados',c+'_'+b);
+const clean=o=>JSON.parse(JSON.stringify(o));
+async function put(c,o){o=clean(o);if(!o.id)o.id=uid();o.upd=Date.now();D[c].set(o.id,o);sched();
+ if(FD){try{await F.setDoc(bRef(c,bOf(c,o.id)),{i:{[o.id]:o}},{mergeFields:[new F.FieldPath('i',o.id)]})}catch(e){toast(errMsg(e))}}else saveLocal();pubSoon(c);return o}
+async function del(c,id){D[c].delete(id);sched();if(FD){try{await F.updateDoc(bRef(c,bOf(c,id)),new F.FieldPath('i',id),F.deleteField())}catch(e){toast('Não foi possível excluir')}}else saveLocal();pubSoon(c)}
+async function putCfg(o){CFG=Object.assign({},CFG_DEF,o);sched();if(FD){try{await F.setDoc(F.doc(FD,'dados','config'),{cfg:clean(CFG)})}catch(e){toast(errMsg(e))}}else saveLocal()}
+async function bulkPut(c,items,prog){items=items.map(o=>{o=clean(o);if(!o.id)o.id=uid();if(!o.upd)o.upd=Date.now();D[c].set(o.id,o);return o});sched();
+ if(!FD){saveLocal();prog&&prog(items.length,items.length);return}
+ const g=new Map();items.forEach(o=>{const b=bOf(c,o.id);if(!g.has(b))g.set(b,[]);g.get(b).push(o)});let done=0;
+ for(const[b,l]of g)for(let k=0;k<l.length;k+=250){const part=l.slice(k,k+250),data={};part.forEach(o=>data[o.id]=o);
+  for(let t=0;t<6;t++){try{await F.setDoc(bRef(c,b),{i:data},{mergeFields:part.map(o=>new F.FieldPath('i',o.id))});break}catch(e){if(t<5&&e&&(e.code==='resource-exhausted'||e.code==='unavailable'||e.code==='deadline-exceeded'))await sleep(900*(t+1));else throw e}}
+  done+=part.length;prog&&prog(done,items.length)}
+ pubSoon(c)}
+/* horários ocupados para a página das clientes (sem nomes, só intervalos) */
+let pbT=0,lastBusy='';
+function pubSoon(c){if(c!=='agendamentos'||!FD)return;clearTimeout(pbT);pbT=setTimeout(pubBusy,2500)}
+function pubBusy(){if(!FD||!USER)return;const t=today(),o={};
+ for(const a of D.agendamentos.values()){if(!a.data||a.data<t||a.status==='cancelado'||a.status==='faltou')continue;const i=toMin(a.ini),f=toMin(a.fim||a.ini);if(!(f>i))continue;(o[a.data]=o[a.data]||[]).push(i+'-'+f)}
+ const j=JSON.stringify(o);if(j===lastBusy)return;lastBusy=j;F.setDoc(F.doc(FD,'publico','pagina'),{ocupado:o},{mergeFields:['ocupado']}).catch(()=>{lastBusy=''})}
+const isDona=u=>!!u&&((window.BJ&&BJ.donos)||[]).map(x=>String(x).toLowerCase().trim()).includes(String(u.email||'').toLowerCase());
+function showLogin(msg,other){$('#login').hidden=false;$('#lgMsg').textContent=msg||'';$('#lgOut').hidden=!other}
+async function entrar(){const pv=new F.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});$('#lgMsg').textContent='Abrindo o Google…';
+ try{await F.signInWithPopup(FA,pv)}catch(e){const c=e&&e.code||'';if(/popup-blocked|operation-not-supported|web-storage/.test(c))return F.signInWithRedirect(FA,pv);$('#lgMsg').textContent=/popup-closed|cancelled/.test(c)?'':c.includes('unauthorized-domain')?'Este endereço ainda não foi liberado no Firebase (Domínios autorizados).':'Não foi possível entrar agora. Tente de novo.'}}
+function sair(){if(FA)F.signOut(FA).then(()=>location.reload())}
+function listen(){if(listening)return;listening=true;let pend=0;const t=setTimeout(()=>{if(pend>0)setMode('lento')},12000);
+ const done=()=>{if(--pend===0){clearTimeout(t);setMode('nuvem');if(view==='agenda')setTimeout(scrollNow,50);setTimeout(autoBaixa,800);setTimeout(pubBusy,2000)}};
+ COLS.forEach(c=>{for(let b=0;b<nb(c);b++){pend++;let first=true,known=new Set();
+  F.onSnapshot(bRef(c,b),{includeMetadataChanges:false},s=>{const m=(s.exists()&&s.data().i)||{};known.forEach(id=>{if(!(id in m))D[c].delete(id)});known=new Set(Object.keys(m));for(const id in m)D[c].set(id,Object.assign({},m[id],{id}));
+   if(first&&!s.metadata.fromCache){first=false;done()}sched()},e=>{if(first){first=false;done()}toast(errMsg(e))})}});
+ pend++;let fc=true;F.onSnapshot(F.doc(FD,'dados','config'),s=>{const d=s.exists()&&s.data();if(d&&d.cfg)CFG=Object.assign({},CFG_DEF,d.cfg);if(fc&&!s.metadata.fromCache){fc=false;done()}sched()},e=>{if(fc){fc=false;done()}})}
+setInterval(()=>{try{autoBaixa()}catch(e){}},5*60*1000);
+const esperaFB=()=>window.FBX||window.FBX_ERR?Promise.resolve():new Promise(r=>{window.addEventListener('fbx',r,{once:true});setTimeout(r,12000)});
+async function init(){
+ setMode('sinc');const cfg=window.BJ&&BJ.firebase;if(cfg)await esperaFB();
+ if(cfg&&!window.FBX){$('#main').innerHTML='<div class="card"><h2>Sem conexão</h2><p class="mut">Não consegui carregar o banco de dados. Confira a internet e recarregue a página.</p></div>';setMode('lento');return}
+ if(!cfg||!window.FBX){loadLocal();setMode('local');setTimeout(autoBaixa,800);return}
+ F=window.FBX;const fa=F.initializeApp(cfg);
+ try{FD=F.initializeFirestore(fa,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){FD=F.initializeFirestore(fa,{})}
+ FA=F.getAuth(fa);F.getRedirectResult(FA).catch(e=>{if(e&&e.code&&e.code.includes('unauthorized-domain'))showLogin('Este endereço ainda não foi liberado no Firebase (Domínios autorizados).')});
+ $('#lgGo').onclick=entrar;$('#lgOut').onclick=()=>F.signOut(FA).then(entrar);
+ F.onAuthStateChanged(FA,u=>{USER=u;if(!u)return showLogin('');if(!isDona(u))return showLogin(`O e-mail ${u.email} não tem acesso a esta agenda.`,true);$('#login').hidden=true;listen()});
+}
+
+/* ---------- estado de tela ---------- */
+let view=location.hash.slice(1)||'agenda';
+const A={date:today(),mode:'dia',prof:'todos',lo:480};
+const C={q:'',tab:'todos',page:0,mes:String(new Date().getMonth()+1),msg:{}};
+const D2={mes:today().slice(0,7),so:false};
+const R={per:'mes',de:today(),ate:today(),ano:today().slice(0,4)};
+const S2={cat:''};
+function profsAg(){const p=arr('profissionais').filter(p=>p.ativo!==false&&p.agenda!==false).sort((a,b)=>(+a.ordem||0)-(+b.ordem||0)||byNome(a,b));return p.length?p:[{id:'eu',nome:CFG.empresa||'Agenda',cor:'#b8787f'}]}
+const weekOf=d=>{const s=addDays(d,-parseD(d).getDay());return[0,1,2,3,4,5,6].map(i=>addDays(s,i))};
+function nextSlot(){const st=+CFG.intervalo||30;if(A.date===today()){const n=new Date();return toHM(Math.ceil((n.getHours()*60+n.getMinutes())/st)*st)}const e=CFG.exp[parseD(A.date).getDay()];return e&&e.on?e.i:'09:00'}
+function scrollNow(){const cal=$('.cal');if(!cal)return;const e=CFG.exp[parseD(A.date).getDay()]||{};const n=new Date();const m=A.date===today()?n.getHours()*60+n.getMinutes()-60:toMin(e.i||'09:00')-30;cal.scrollTop=Math.max(0,(m-A.lo)*PM)}
+function lanes(list){list=list.slice().sort((a,b)=>toMin(a.ini)-toMin(b.ini));let cl=[],end=-1;const out=[];
+ const flush=()=>{const n=Math.max(...cl.map(x=>x.l))+1;cl.forEach(x=>x.n=n)};
+ for(const a of list){const s=toMin(a.ini);if(s>=end&&cl.length){flush();cl=[]}
+  const used=new Set(cl.filter(x=>toMin(x.a.fim)>s).map(x=>x.l));let l=0;while(used.has(l))l++;const o={a,l,n:1};cl.push(o);out.push(o);end=Math.max(end,toMin(a.fim))}
+ if(cl.length)flush();return out}
+
+/* ---------- telas ---------- */
+const V={};
+V.agenda=()=>{if(A.mode==='mes')return V.mes();
+ const profs=profsAg(),d0=A.date,wk=weekOf(d0),t=today(),st=+CFG.intervalo||30;
+ const cols=A.mode==='dia'?profs.map(p=>({d:d0,p:p.id,l:p.nome,c:p.cor})):wk.map(d=>({d,p:A.prof,l:DOW[parseD(d).getDay()]+' '+fmtD(d).slice(0,5),c:null}));
+ const ap=arr('agendamentos'),known=new Set(profs.map(p=>p.id));
+ const inCol=c=>ap.filter(a=>a.data===c.d&&(c.p==='todos'||a.prof===c.p||(!known.has(a.prof)&&c.p===profs[0].id)));
+ let lo=toMin(CFG.visIni),hi=toMin(CFG.visFim);
+ cols.forEach(c=>inCol(c).forEach(a=>{lo=Math.min(lo,toMin(a.ini));hi=Math.max(hi,toMin(a.fim))}));
+ lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;A.lo=lo;
+ const slots=[];for(let m=lo;m<hi;m+=st)slots.push(m);const sh=st*PM;
+ const pc=id=>colr((profs.find(p=>p.id===id)||profs[0]).cor);
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ const col=c=>{const e=CFG.exp[parseD(c.d).getDay()]||{};
+  const sl=slots.map(m=>`<div class="slot${!e.on||m<toMin(e.i)||m>=toMin(e.f)?' off':''}" data-act="slot" data-t="${toHM(m)}" style="height:${sh}px"></div>`).join('');
+  const bl=lanes(inCol(c)).map(o=>{const a=o.a,s=toMin(a.ini),en=Math.max(toMin(a.fim),s+st/2),w=100/o.n,sd=saldo(a);
+   const isB=a.tipo==='bloqueio';
+   return`<button class="ap st-${esc(a.status||'agendado')}${isB?' bl':''}" data-act="ap" data-v="${esc(a.id)}" style="top:${(s-lo)*PM+1}px;height:${Math.max((en-s)*PM-3,22)}px;left:calc(${o.l*w}% + 3px);width:calc(${w}% - 6px);--pc:${pc(a.prof)}"><b>${esc(a.ini)}–${esc(a.fim)} · ${isB?'Bloqueio':esc(STATUS[a.status]||'Agendado')}${a.serie?' ↻':''}${a.lembrete&&!isB?' 🔔':''}</b>${esc(a.clienteNome||'Sem nome')}<span>${esc(srvNames(a))}</span>${a.obs?`<span class="ob">Obs: ${esc(a.obs)}</span>`:''}${+a.total>0?(sd>0.009?`<i>falta ${brl(sd)}</i>`:'<i class="ok">pago</i>'):''}</button>`}).join('');
+  const nl=c.d===t&&nm>=lo&&nm<hi?`<div class="now" style="top:${(nm-lo)*PM}px"></div>`:'';
+  return`<div class="col" data-d="${c.d}" data-p="${esc(c.p)}">${sl}${bl}${nl}</div>`};
+ const dayA=ap.filter(a=>a.data===d0&&ativo(a)&&a.tipo!=='bloqueio');
+ const longD=parseD(d0).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ return`<div class="head"><div><p class="mut">${d0===t?'Hoje':'Agenda'}</p><h1>${A.mode==='dia'?esc(longD.charAt(0).toUpperCase()+longD.slice(1)):'Semana de '+fmtD(wk[0]).slice(0,5)+' a '+fmtD(wk[6]).slice(0,5)}</h1></div>
+ <div class="acts"><button data-act="lembretes">🔔 Lembretes de amanhã${(()=>{const n=lemList(addDays(today(),1)).filter(a=>!a.lembrete).length;return n?` <b class="lbadge">${n}</b>`:''})()}</button><button class="pri" data-act="novo">+ Agendar</button></div></div>
+ <div class="bar"><div class="seg"><button data-act="mode" data-v="dia" class="${A.mode==='dia'?'on':''}">Dia</button><button data-act="mode" data-v="semana" class="${A.mode==='semana'?'on':''}">Semana</button><button data-act="mode" data-v="mes">Mês</button></div>
+ <button data-act="nav" data-v="-1" aria-label="Anterior">‹</button>
+ <div class="days">${wk.map(d=>`<button data-act="day" data-v="${d}" class="${d===d0&&A.mode==='dia'?'on':''} ${d===t?'hj':''}"><small>${DOW[parseD(d).getDay()]}</small>${fmtD(d).slice(0,5)}</button>`).join('')}</div>
+ <button data-act="nav" data-v="1" aria-label="Próximo">›</button>
+ <input type="date" id="agData" value="${d0}" aria-label="Ir para data"><button data-act="hoje">Hoje</button>
+ ${A.mode==='semana'?`<select id="agProf" aria-label="Profissional">${opt('todos','Todos os profissionais',A.prof)}${profs.map(p=>opt(p.id,p.nome,A.prof)).join('')}</select>`:''}</div>
+ ${A.mode==='dia'?`<div class="sum"><span><b>${dayA.length}</b> atendimento${dayA.length===1?'':'s'}</span><span>Previsto <b>${brl(dayA.reduce((s,a)=>s+(+a.total||0),0))}</b></span><span>Recebido <b>${brl(dayA.reduce((s,a)=>s+pago(a),0))}</b></span></div>`:''}
+ <div class="cal" style="--n:${cols.length}"><div class="ch corner"></div>${cols.map(c=>`<div class="ch">${c.c?`<span class="dot" style="background:${colr(c.c)}"></span>`:''}${esc(c.l)}</div>`).join('')}
+ <div class="tm">${slots.map(m=>`<div style="height:${sh}px">${toHM(m)}</div>`).join('')}</div>${cols.map(col).join('')}</div>
+ <p class="mut" style="font-size:13px;margin-top:8px">Clique num horário vazio para agendar. Áreas listradas ficam fora do expediente.</p>`};
+
+V.mes=()=>{const d0=parseD(A.date),y=d0.getFullYear(),m=d0.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0),t=today();
+ const days=[];for(let k=addDays(ymd(first),-first.getDay()),e=addDays(ymd(last),6-last.getDay());k<=e;k=addDays(k,1))days.push(k);
+ const profs=profsAg(),pc=id=>colr((profs.find(p=>p.id===id)||profs[0]).cor),mk=ymd(first).slice(0,7);
+ const ap=arr('agendamentos').filter(a=>ativo(a)&&(A.prof==='todos'||a.prof===A.prof));const by={};ap.forEach(a=>{(by[a.data]=by[a.data]||[]).push(a)});
+ const isB=a=>a.tipo==='bloqueio',inM=ap.filter(a=>String(a.data).startsWith(mk)&&!isB(a));
+ let top='',topN=0;Object.entries(by).forEach(([k,l])=>{const n=l.filter(a=>!isB(a)).length;if(k.startsWith(mk)&&n>topN){topN=n;top=k}});
+ const tit=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),C=2*Math.PI*20;
+ const mins=a=>Math.max(0,toMin(a.fim)-toMin(a.ini));
+ const cell=k=>{const l=by[k]||[],cl=l.filter(a=>!isB(a)),bl=l.filter(isB),e=CFG.exp[parseD(k).getDay()]||{};
+  const cap=e.on?Math.max(60,toMin(e.f)-toMin(e.i)):600,fb=Math.min(1,cl.reduce((s,a)=>s+mins(a),0)/cap),fg=Math.min(1-fb,bl.reduce((s,a)=>s+mins(a),0)/cap);
+  const ring=`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="rt"/>${fg>0?`<circle cx="24" cy="24" r="20" class="rg" stroke-dasharray="${(C*fg).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C*fb).toFixed(1)}" transform="rotate(-90 24 24)"/>`:''}${fb>0?`<circle cx="24" cy="24" r="20" class="rb" stroke-dasharray="${(C*fb).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 24 24)"/>`:''}</svg>`;
+  return`<button class="mc2${k.slice(0,7)!==mk?' out':''}${k===t?' hj':''}" data-act="day" data-v="${k}" aria-label="${fmtD(k)}: ${cl.length} atendimento${cl.length===1?'':'s'}, ${bl.length} bloqueio${bl.length===1?'':'s'}, ${Math.round((fb+fg)*100)}% ocupado"><span class="ring">${ring}<b>${parseD(k).getDate()}</b>${bl.length?`<i class="bgr">${bl.length}</i>`:''}${cl.length?`<i class="bcl">${cl.length}</i>`:''}</span></button>`};
+ const lista=()=>{const ks=Object.keys(by).filter(k=>k.startsWith(mk)).sort();if(!ks.length)return empty('Nenhum horário neste mês.');
+  return ks.map(k=>{const l=by[k].slice().sort((a,b)=>a.ini.localeCompare(b.ini)),d=parseD(k);
+   return`<h3 style="margin-top:18px">${esc(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="wrapT"><table class="tbl"><tbody>${l.map(a=>`<tr data-act="ap" data-v="${esc(a.id)}"><td class="num" style="width:110px">${esc(a.ini)}–${esc(a.fim)}</td><td><span class="dot" style="display:inline-block;margin-right:8px;background:${isB(a)?'#a89aa0':pc(a.prof)}"></span><b>${esc(a.clienteNome||'Sem nome')}</b>${isB(a)?' <small class="mut">bloqueio</small>':`<br><small class="mut">${esc(srvNames(a))}</small>`}</td><td class="num">${isB(a)?'':brl(a.total)}</td></tr>`).join('')}</tbody></table></div>`}).join('')};
+ return`<div class="head"><div><p class="mut">Visão mensal</p><h1>${esc(tit.charAt(0).toUpperCase()+tit.slice(1))}</h1></div><div class="acts"><button class="pri" data-act="novo">+ Agendar</button></div></div>
+ <div class="bar"><div class="seg"><button data-act="mode" data-v="dia">Dia</button><button data-act="mode" data-v="semana">Semana</button><button data-act="mode" data-v="mes" class="on">Mês</button></div>
+ <button data-act="nav" data-v="-1" aria-label="Mês anterior">‹</button><button data-act="nav" data-v="1" aria-label="Próximo mês">›</button><button data-act="hoje">Hoje</button>
+ <select id="agProf" aria-label="Profissional">${opt('todos','Todos os profissionais',A.prof)}${profs.map(p=>opt(p.id,p.nome,A.prof)).join('')}</select>
+ <div class="seg"><button data-act="mlist" data-v="0" class="${A.mlist?'':'on'}">Contador</button><button data-act="mlist" data-v="1" class="${A.mlist?'on':''}">Lista</button></div></div>
+ <div class="sum"><span><b>${inM.length}</b> atendimento${inM.length===1?'':'s'} no mês</span><span>Previsto <b>${brl(inM.reduce((s,a)=>s+(+a.total||0),0))}</b></span><span>Recebido <b>${brl(inM.reduce((s,a)=>s+pago(a),0))}</b></span>${top?`<span>Dia mais cheio <b>${fmtD(top).slice(0,5)} (${topN})</b></span>`:''}</div>
+ ${A.mlist?lista():`<div class="mcard"><div class="mgrid">${DOW.map(d=>`<div class="mhd">${d}</div>`).join('')}${days.map(cell).join('')}</div>
+ <div class="mleg"><span><i class="lc"></i>Atendimentos</span><span><i class="lg2"></i>Bloqueios e compromissos</span></div>
+ <p class="mut" style="font-size:13.5px;margin-top:6px">A borda do círculo mostra quanto do seu dia está ocupado: quanto mais cheia, mais ocupado. O número rosa é a quantidade de atendimentos e o cinza, de bloqueios. A ocupação é calculada pelo seu expediente, que você ajusta em <a href="#ajustes" style="color:var(--deep);font-weight:600">Ajustes</a>.</p></div>`}`};
+V.cobrancas=()=>{const t=today();const list=arr('agendamentos').filter(a=>ativo(a)&&a.data<=t&&saldo(a)>0.009).sort((a,b)=>b.data.localeCompare(a.data));
+ const tot=list.reduce((s,a)=>s+saldo(a),0);const gr=new Map();list.forEach(a=>{const k=a.clienteId||a.clienteNome;if(!gr.has(k))gr.set(k,[]);gr.get(k).push(a)});
+ return`<div class="head"><div><h1>Cobranças</h1><p class="mut">Atendimentos já feitos com valor em aberto.</p></div><div class="kpi hero"><small>Total a receber</small><b>${brl(tot)}</b></div></div>
+ ${list.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Cliente</th><th>Data</th><th>Horário</th><th>Serviço</th><th class="num">Preço</th><th class="num">Pago</th><th class="num">Falta</th><th></th></tr></thead><tbody>${[...gr.values()].map(gp=>gp.map((a,i)=>{const w=waHref(a.tel||(D.clientes.get(a.clienteId)||{}).tel,`Oi ${String(a.clienteNome||'').split(' ')[0]}, tudo bem? Passando para lembrar do valor em aberto de ${brl(saldo(a))} referente a ${srvNames(a)} do dia ${fmtD(a.data)}. Obrigada!`);
+ return`<tr><td>${i?'':`<b>${esc(a.clienteNome)}</b>${gp.length>1?`<br><small class="mut">Total devendo ${brl(gp.reduce((s,x)=>s+saldo(x),0))}</small>`:''}`}</td><td>${fmtD(a.data)}</td><td>${esc(a.ini)}–${esc(a.fim)}</td><td>${esc(srvNames(a))}</td><td class="num">${brl(a.total)}</td><td class="num">${brl(pago(a))}</td><td class="num"><b>${brl(saldo(a))}</b></td><td class="num"><button data-act="receber" data-v="${esc(a.id)}">Receber</button> ${w?`<a class="btn wa" href="${w}" target="_blank" rel="noopener">Cobrar</a>`:''}</td></tr>`}).join('')).join('')}</tbody></table></div>`:empty('Nada em aberto. Tudo recebido.')}`};
+
+function cliStats(){const m=new Map(),t=today();
+ for(const a of D.agendamentos.values()){if(!a.clienteId)continue;let s=m.get(a.clienteId);if(!s){s={n:0,last:'',lastA:null,next:'',pago:0};m.set(a.clienteId,s)}
+  s.pago+=pago(a);if(!ativo(a))continue;if(a.data<=t){s.n++;if(a.data>s.last){s.last=a.data;s.lastA=a}}else if(!s.next||a.data<s.next)s.next=a.data}return m}
+const nextA=cid=>arr('agendamentos').filter(a=>a.clienteId===cid&&ativo(a)&&a.data>=today()).sort((a,b)=>(a.data+a.ini).localeCompare(b.data+b.ini))[0]||null;
+const msgOpts=sel=>arr('mensagens').sort(byNome).map(m=>opt(m.id,m.nome,sel)).join('');
+V.clientes=()=>{const st=cliStats(),t=today();let l=arr('clientes');const q=norm(C.q),qd=digits(C.q);let extra='';
+ if(q)l=l.filter(c=>norm(c.nome).includes(q)||(qd.length>=3&&digits(c.tel).includes(qd)));
+ if(C.tab==='aniv'){l=l.filter(c=>c.nasc&&+String(c.nasc).slice(5,7)===+C.mes).sort((a,b)=>+a.nasc.slice(8,10)-+b.nasc.slice(8,10));
+  extra=`<select id="anivMes" style="width:auto" aria-label="Mês">${MES.map((m,i)=>opt(i+1,m,C.mes)).join('')}</select>`}
+ else if(C.tab==='ret'){l=l.map(c=>{const s=st.get(c.id);if(!s||!s.lastA||s.next)return null;const r=Math.max(0,...(s.lastA.servicos||[]).map(x=>+((D.servicos.get(x.id)||x).retorno)||0));if(!r)return null;const due=addDays(s.last,r);return due<=t?Object.assign({},c,{_due:due}):null}).filter(Boolean).sort((a,b)=>a._due<b._due?1:-1)}
+ else if(C.tab==='sum'){const lim=addDays(t,-(+CFG.sumido||90));l=l.filter(c=>{const s=st.get(c.id);return s&&s.last&&s.last<lim&&!s.next}).sort((a,b)=>st.get(a.id).last<st.get(b.id).last?1:-1)}
+ else l.sort(byNome);
+ const per=50,pages=Math.max(1,Math.ceil(l.length/per));if(C.page>=pages)C.page=pages-1;const pg=l.slice(C.page*per,C.page*per+per);
+ const defM={ret:'retorno',sum:'retorno',aniv:'anivers'}[C.tab];let selM=C.msg[C.tab];if(selM===undefined){const f=defM&&arr('mensagens').find(m=>norm(m.nome).includes(defM));selM=f?f.id:''}const M=D.mensagens.get(selM);
+ const tabs=[['todos','Todas'],['aniv','Aniversariantes'],['ret','Retornos'],['sum','Sumidas']];
+ const hint={ret:'Clientes cujo prazo de retorno do último serviço já venceu e que não têm horário marcado. Defina os dias de retorno em Serviços.',sum:`Clientes sem atendimento há mais de ${+CFG.sumido||90} dias e sem horário futuro.`}[C.tab]||'';
+ return`<div class="head"><div><h1>Clientes &amp; Anamnese</h1><p class="mut">${D.clientes.size.toLocaleString('pt-BR')} cadastradas</p></div><div class="acts"><button data-act="import">Importar</button><button data-act="export">Copiar lista</button><button class="pri" data-act="novocli">+ Cliente</button></div></div>
+ <div class="tabs">${tabs.map(([k,v])=>`<button data-act="ctab" data-v="${k}" class="${C.tab===k?'on':''}">${v}</button>`).join('')}${extra}</div>
+ <div class="bar"><input id="cliQ" type="search" placeholder="Buscar por nome ou telefone" value="${esc(C.q)}" style="max-width:420px"><select id="cliMsg" style="max-width:300px" aria-label="Mensagem pronta para o botão WhatsApp">${opt('','WhatsApp sem mensagem pronta',selM)}${msgOpts(selM)}</select></div>
+ ${M?`<p class="mut" style="margin:-4px 0 10px;font-size:14px">O botão WhatsApp de cada cliente abre com a mensagem <b>${esc(M.nome)}</b> e o nome dela já preenchido.</p>`:''}
+ ${hint?`<p class="mut" style="margin-bottom:10px;font-size:14px">${hint}</p>`:''}
+ ${pg.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Nome</th><th>Telefone</th><th>Nascimento</th><th>Último atendimento</th><th class="num">Visitas</th><th></th></tr></thead><tbody>${pg.map(c=>{const s=st.get(c.id)||{};const w=waHref(c.tel,M?fillMsg(M.texto,nextA(c.id),c.nome):'');
+ return`<tr data-act="cli" data-v="${esc(c.id)}"><td><b>${esc(c.nome)}</b>${c._due?`<br><small class="mut">Retorno desde ${fmtD(c._due)}</small>`:''}</td><td>${esc(c.tel||'')}</td><td>${c.nasc?esc(fmtD(c.nasc).replace('/1900','')):''}</td><td>${s.last?fmtD(s.last):''}${s.next?`<br><small class="mut">Próximo ${fmtD(s.next)}</small>`:''}</td><td class="num">${s.n||''}</td><td class="num">${w?`<a class="btn wa" href="${w}" target="_blank" rel="noopener">WhatsApp</a>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="pager"><span>${C.page*per+1}–${Math.min(l.length,C.page*per+per)} de ${l.length.toLocaleString('pt-BR')}</span><button data-act="cpg" data-v="-1"${C.page?'':' disabled'}>‹</button><button data-act="cpg" data-v="1"${C.page<pages-1?'':' disabled'}>›</button></div>`
+ :empty(D.clientes.size?'Nenhuma cliente encontrada.':'Nenhuma cliente ainda. Use <b>Importar</b> para trazer a lista exportada do MinhaAgenda, ou <b>+ Cliente</b>.')}`};
+
+V.servicos=()=>{if(S2.tab==='pac')return V.pacotes();const all=arr('servicos'),cats=[...new Set(all.map(s=>s.cat).filter(Boolean))].sort();const l=all.filter(s=>!S2.cat||s.cat===S2.cat).sort(byNome);
+ return`<div class="head"><div><h1>Serviços &amp; Pacotes</h1><p class="mut">${all.length} serviços</p></div><div class="acts"><button class="pri" data-act="novosrv">+ Serviço</button></div></div>${srvTabs()}
+ <div class="bar"><select id="srvCat" style="max-width:260px" aria-label="Categoria">${opt('','Todas as categorias',S2.cat)}${cats.map(c=>opt(c,c,S2.cat)).join('')}</select></div>
+ ${l.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Nome</th><th>Categoria</th><th>Duração</th><th class="num">Preço</th><th class="num">Custo</th><th class="num">Retorno</th></tr></thead><tbody>${l.map(s=>`<tr data-act="srv" data-v="${esc(s.id)}"><td><b>${esc(s.nome)}</b></td><td>${esc(s.cat||'')}</td><td>${dur(s.dur)}</td><td class="num">${brl(s.preco)}</td><td class="num">${s.custo?brl(s.custo):''}</td><td class="num">${+s.retorno?s.retorno+' dias':''}</td></tr>`).join('')}</tbody></table></div>`:empty('Nenhum serviço cadastrado.')}`};
+
+V.mensagens=()=>{const l=arr('mensagens').sort(byNome);
+ return`<div class="head"><div><h1>Mensagens prontas</h1><p class="mut">Use no agendamento para enviar pelo WhatsApp. Variáveis: #{cliente}, #{data_horario}, #{servico}, #{valor}, #{endereco}.</p></div><div class="acts"><button class="pri" data-act="novamsg">+ Mensagem</button></div></div>
+ ${l.length?`<div class="msgs">${l.map(m=>`<button class="msg" data-act="msg" data-v="${esc(m.id)}"><b>${esc(m.nome)}</b><p>${esc(m.texto)}</p></button>`).join('')}</div>`:empty('Nenhuma mensagem ainda.')}`};
+
+V.despesas=()=>{const l=arr('despesas').filter(x=>(!D2.mes||String(x.data||'').startsWith(D2.mes))&&(!D2.so||!x.paga)).sort((a,b)=>String(b.data).localeCompare(String(a.data)));const tot=l.reduce((s,x)=>s+(+x.valor||0),0);
+ return`<div class="head"><div><h1>Despesas</h1></div><div class="acts"><button class="pri" data-act="novadesp">+ Despesa</button></div></div>
+ <div class="bar"><input type="month" id="dMes" value="${D2.mes}" aria-label="Mês" style="width:auto"><div class="seg"><button data-act="dso" data-v="0" class="${D2.so?'':'on'}">Todas</button><button data-act="dso" data-v="1" class="${D2.so?'on':''}">Só não pagas</button></div><span class="sum" style="margin:0">Total <b>${brl(tot)}</b></span></div>
+ ${l.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Nome</th><th>Categoria</th><th>Data</th><th class="num">Valor</th><th class="num">Situação</th></tr></thead><tbody>${l.map(x=>`<tr data-act="desp" data-v="${esc(x.id)}"><td><b>${esc(x.nome)}</b></td><td>${esc(x.cat||'')}</td><td>${fmtD(x.data)}</td><td class="num">${brl(x.valor)}</td><td class="num"><button data-act="dpaga" data-v="${esc(x.id)}">${x.paga?'Paga':'Marcar paga'}</button></td></tr>`).join('')}</tbody></table></div>`:empty('Nenhuma despesa neste mês.')}`};
+
+function periodo(){const t=today(),d=parseD(t);
+ if(R.per==='hoje')return[t,t];if(R.per==='semana'){const s=addDays(t,-d.getDay());return[s,addDays(s,6)]}
+ if(R.per==='mes')return[t.slice(0,8)+'01',ymd(new Date(d.getFullYear(),d.getMonth()+1,0))];
+ if(R.per==='ano')return[t.slice(0,4)+'-01-01',t.slice(0,4)+'-12-31'];return[R.de||t,R.ate||t]}
+const rows=(l,fmt)=>{const mx=Math.max(1,...l.map(x=>x[1]));return l.length?l.map(([a,v,s])=>`<div class="r"><span class="lb">${esc(a)}</span><span class="mtr"><i style="width:${Math.max(1,v/mx*100).toFixed(1)}%"></i></span><span class="num">${fmt?fmt(v):brl(v)}${s?` <small class="mut">${s}</small>`:''}</span></div>`).join(''):'<p class="mut">Sem dados no período.</p>'};
+V.relatorios=()=>{const[de,ate]=periodo(),t=today(),inR=d=>d&&d>=de&&d<=ate,ap=arr('agendamentos');
+ const pays=allPays();const pr=pays.filter(p=>inR(p.d));
+ const byF=FORMAS.map(f=>[f,pr.filter(p=>p.f===f).reduce((s,p)=>s+p.v,0)]);const bruto=byF.filter(x=>x[0]!=='Cortesia').reduce((s,x)=>s+x[1],0);
+ const taxa=(byF[2][1]*(+CFG.taxaCred||0)+byF[3][1]*(+CFG.taxaDeb||0))/100;const desp=arr('despesas').filter(x=>inR(x.data)).reduce((s,x)=>s+(+x.valor||0),0);
+ const liq=bruto-taxa,lucro=liq-desp;const at=ap.filter(a=>ativo(a)&&a.tipo!=='bloqueio'&&inR(a.data)&&a.data<=t);const fat=at.reduce((s,a)=>s+(+a.total||0),0);
+ const aRec=ap.filter(a=>ativo(a)&&a.data<=t).reduce((s,a)=>s+saldo(a),0);
+ const Y=R.ano,rec=[],dsp=[];for(let m=1;m<=12;m++){const k=Y+'-'+pad(m);rec.push(pays.filter(p=>p.f!=='Cortesia'&&String(p.d||'').startsWith(k)).reduce((s,p)=>s+p.v,0));dsp.push(arr('despesas').filter(x=>String(x.data||'').startsWith(k)).reduce((s,x)=>s+(+x.valor||0),0))}
+ const mx=Math.max(1,...rec,...dsp),wr=rec.map((v,i)=>[v,i]).filter(x=>x[0]>0);const best=wr.length?wr.reduce((a,b)=>b[0]>a[0]?b:a):null,worst=wr.length?wr.reduce((a,b)=>b[0]<a[0]?b:a):null;const avg=wr.length?wr.reduce((s,x)=>s+x[0],0)/wr.length:0;
+ const years=[...new Set([t.slice(0,4),...ap.map(a=>String(a.data||'').slice(0,4)),...arr('despesas').map(x=>String(x.data||'').slice(0,4))].filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+ const sv=new Map();at.forEach(a=>(a.servicos||[]).forEach(s=>{const o=sv.get(s.nome)||[s.nome,0,0];o[1]+=+s.preco||0;o[2]++;sv.set(s.nome,o)}));
+ const cm=new Map();pr.filter(p=>p.f!=='Cortesia').forEach(p=>{const k=p.a.clienteNome||'Sem nome';cm.set(k,(cm.get(k)||0)+p.v)});
+ const pf=arr('profissionais').map(p=>{const l=at.filter(a=>a.prof===p.id);const v=l.reduce((s,a)=>s+(+a.total||0),0);return[p.nome,v,`${l.length} atend.${+p.comissao?' · comissão '+brl(v*p.comissao/100):''}`]}).filter(x=>x[1]>0);
+ const pers=[['hoje','Hoje'],['semana','Semana'],['mes','Mês'],['ano','Ano'],['custom','Período']];
+ return`<div class="head"><div><p class="mut">Relatórios · de ${fmtD(de)} a ${fmtD(ate)}</p><h1>Resumo Financeiro</h1></div></div>
+ <div class="bar"><div class="seg">${pers.map(([k,v])=>`<button data-act="rper" data-v="${k}" class="${R.per===k?'on':''}">${v}</button>`).join('')}</div>${R.per==='custom'?`<input type="date" id="rDe" value="${R.de}" aria-label="De"><input type="date" id="rAte" value="${R.ate}" aria-label="Até">`:''}</div>
+ <div class="kpis"><div class="kpi hero"><small>Lucro</small><b>${brl(lucro)}</b></div><div class="kpi"><small>Receita recebida</small><b>${brl(bruto)}</b></div><div class="kpi"><small>Despesas</small><b>${brl(desp)}</b></div><div class="kpi"><small>Atendimentos</small><b>${at.length}</b></div><div class="kpi"><small>Ticket médio</small><b>${brl(at.length?fat/at.length:0)}</b></div><div class="kpi"><small>A receber (total)</small><b>${brl(aRec)}</b></div></div>
+ <div class="cards2"><div class="card"><h2>Por forma de pagamento</h2>${rows(byF.filter(x=>x[1]>0).map(([f,v])=>[f,v,f==='Cortesia'?'fora da receita':bruto?(v/bruto*100).toFixed(1).replace('.',',')+'%':'']))}${taxa?`<p class="mut" style="margin-top:8px;font-size:14px">Taxas de cartão: ${brl(taxa)} · Líquido: <b>${brl(liq)}</b></p>`:''}</div>
+ <div class="card"><h2>Receita x despesa</h2><div class="bar" style="margin:0"><select id="rAno" style="width:auto" aria-label="Ano">${years.map(y=>opt(y,y,Y)).join('')}</select><div class="lg"><span><i></i>Receita</span><span><i class="d"></i>Despesa</span></div></div>
+ <div class="yc">${rec.map((v,i)=>`<div class="m" title="${MES[i]}: receita ${brl(v)} · despesa ${brl(dsp[i])}"><i style="height:${(v/mx*100).toFixed(1)}%"></i><i class="d" style="height:${(dsp[i]/mx*100).toFixed(1)}%"></i></div>`).join('')}</div><div class="ycl">${MES.map(m=>`<span>${m}</span>`).join('')}</div>
+ <div class="sum" style="margin-top:10px"><span>Melhor mês <b>${best?MES[best[1]]+' · '+brl(best[0]):'—'}</b></span><span>Pior mês <b>${worst?MES[worst[1]]+' · '+brl(worst[0]):'—'}</b></span><span>Média <b>${brl(avg)}</b></span></div></div>
+ <div class="card"><h2>Serviços mais vendidos</h2>${rows([...sv.values()].sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>[x[0],x[1],x[2]+'×']))}</div>
+ <div class="card"><h2>Melhores clientes</h2>${rows([...cm.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10))}</div>
+ ${pf.length>1?`<div class="card"><h2>Por profissional</h2>${rows(pf)}</div>`:''}</div>`};
+
+V.profissionais=()=>{const l=arr('profissionais').sort((a,b)=>(+a.ordem||0)-(+b.ordem||0)||byNome(a,b));
+ return`<div class="head"><div><h1>Profissionais &amp; Comissão</h1><p class="mut">Cada profissional com agenda vira uma coluna na visão do dia.</p></div><div class="acts"><button class="pri" data-act="novoprof">+ Profissional</button></div></div>
+ ${l.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Nome</th><th class="num">Comissão</th><th>Tem agenda</th><th>Ativo</th></tr></thead><tbody>${l.map(p=>`<tr data-act="prof" data-v="${esc(p.id)}"><td><span class="dot" style="display:inline-block;margin-right:8px;background:${colr(p.cor)}"></span><b>${esc(p.nome)}</b></td><td class="num">${+p.comissao?p.comissao+'%':''}</td><td>${p.agenda===false?'Não':'Sim'}</td><td>${p.ativo===false?'Não':'Sim'}</td></tr>`).join('')}</tbody></table></div>`:empty('Nenhum profissional. A agenda usa uma coluna única até você cadastrar.')}${comissoesHtml()}`};
+
+V.ajustes=()=>{const c=CFG;return`<div class="head"><div><h1>Configurações</h1><p class="mut">${mode==='local'?'Atenção: modo local, os dados ficam só neste navegador.':'Seus dados ficam salvos na nuvem e aparecem em qualquer aparelho onde você abrir esta agenda.'}</p></div></div>
+ <form id="cfgF" class="card"><h2>Empresa</h2><div class="g2">${fld('Nome da empresa',`<input id="c_empresa" value="${esc(c.empresa)}">`)}${fld('Telefone',`<input id="c_telefone" type="tel" value="${esc(c.telefone)}">`)}</div>${fld('Endereço (entra em #{endereco} nas mensagens)',`<input id="c_endereco" value="${esc(c.endereco)}">`)}
+ <h2 style="margin-top:8px">Agenda</h2><div class="g3">${fld('Intervalo da grade',`<select id="c_intervalo">${[10,15,20,30,60].map(v=>opt(v,v+' min',c.intervalo)).join('')}</select>`)}${fld('Mostrar a partir de',`<input type="time" id="c_visIni" value="${esc(c.visIni)}">`)}${fld('Mostrar até',`<input type="time" id="c_visFim" value="${esc(c.visFim)}">`)}</div>
+ <h3>Expediente</h3>${c.exp.map((e,i)=>`<div class="exp"><label class="chk"><input type="checkbox" id="e_on${i}"${e.on?' checked':''}> ${DOWL[i]}</label><input type="time" id="e_i${i}" value="${esc(e.i)}" aria-label="Início ${DOWL[i]}"><input type="time" id="e_f${i}" value="${esc(e.f)}" aria-label="Fim ${DOWL[i]}"></div>`).join('')}
+ <h2 style="margin-top:14px">Financeiro</h2><div class="g3">${fld('Taxa cartão de crédito (%)',`<input type="number" step="0.01" min="0" id="c_taxaCred" value="${esc(c.taxaCred)}">`)}${fld('Taxa cartão de débito (%)',`<input type="number" step="0.01" min="0" id="c_taxaDeb" value="${esc(c.taxaDeb)}">`)}${fld('Cliente sumida após (dias)',`<input type="number" min="1" id="c_sumido" value="${esc(c.sumido)}">`)}</div>
+ <h2 style="margin-top:14px">Baixa dos atendimentos</h2><label class="chk"><input type="checkbox" id="c_autoBaixa"${c.autoBaixa!==false?' checked':''}> Dar baixa sozinho: quando o horário passa, o atendimento vira <b>Finalizado</b>. Faltas e atrasos você marca no atendimento.</label>
+ <div class="mfoot"><span></span><button class="pri">Salvar ajustes</button></div></form>
+ <div class="card"><h2>Sua conta</h2><p class="mut">${USER?`Conectada como <b>${esc(USER.email)}</b>.`:'Modo local (sem login).'}</p><div class="mfoot"><span></span>${USER?'<button data-act="sair">Sair desta conta</button>':''}</div></div>
+ <div class="card"><h2>Backup</h2><p class="mut">Copie todos os dados (clientes, agenda, serviços, despesas…) para guardar num arquivo, ou restaure um backup.</p><div class="mfoot"><button data-act="bkcopy">Copiar backup</button><button data-act="bkrest">Restaurar backup</button></div></div>`};
+
+/* ---------- render ---------- */
+let rq=0,lastView='';function sched(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()})}
+function render(){const ae=document.activeElement,id=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'',ss=ae&&ae.selectionStart;
+ const cal=$('.cal'),keep=cal&&lastView===view?[cal.scrollTop,cal.scrollLeft]:null;
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));
+ $('#bEmp').textContent=CFG.empresa||'Agenda e gestão';
+ $('#main').innerHTML=(V[view]||V.agenda)();
+ const nc=$('.cal');if(nc){if(keep){nc.scrollTop=keep[0];nc.scrollLeft=keep[1]}else scrollNow()}
+ lastView=view;if(id){const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(ss,ss)}catch(e){}}}}
+
+/* ---------- modais ---------- */
+function modal(title,body,mount){const m=$('#modal');m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mhead"><h2>${esc(title)}</h2><button class="x ghost" data-close aria-label="Fechar">×</button></div><div class="mbody">${body}</div></div>`;m.hidden=false;
+ m.onclick=e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal()};mount&&mount(m.querySelector('.mbox'));const f=m.querySelector('input:not([type=hidden]),select,textarea');if(f&&matchMedia('(min-width:700px)').matches)f.focus()}
+function closeModal(){const m=$('#modal');m.hidden=true;m.innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+function formModal(title,fields,o,col,extra,mount){const isNew=!o.id;
+ modal(title,`<form id="fm">${fields.map(f=>{const v=o[f.k]??f.def??'',id='f_'+f.k;
+  if(f.t==='sel')return fld(f.l,`<select id="${id}">${f.opts.map(x=>Array.isArray(x)?opt(x[0],x[1],v):opt(x,x,v)).join('')}</select>`,f.w);
+  if(f.t==='area')return fld(f.l,`<textarea id="${id}" rows="${f.rows||3}">${esc(v)}</textarea>`,1);
+  if(f.t==='chk')return`<label class="chk"><input type="checkbox" id="${id}"${v===true?' checked':''}> ${esc(f.l)}</label>`;
+  return fld(f.l,`<input id="${id}" type="${f.t||'text'}" value="${esc(v)}"${f.step?` step="${f.step}" inputmode="decimal"`:''}${f.list?` list="${f.list}"`:''}>`,f.w)}).join('')}
+  ${extra?`<div class="xtra">${extra}</div>`:''}<div class="mfoot">${isNew?'':'<button type="button" class="ghost danger" id="fDel">Excluir</button>'}<span></span><button type="button" class="ghost" data-close>Cancelar</button><button class="pri">Salvar</button></div></form>`,box=>{
+  box.querySelector('#fm').onsubmit=async e=>{e.preventDefault();const n=Object.assign({},o);for(const f of fields){const el=box.querySelector('#f_'+f.k);n[f.k]=f.t==='chk'?el.checked:f.t==='number'?(el.value===''?'':+el.value):el.value.trim()}
+   if(!n[fields[0].k]){toast('Preencha: '+fields[0].l);return}delete n._due;closeModal();await put(col,n);toast('Salvo')};
+  const b=box.querySelector('#fDel');if(b)confirmBtn(b,async()=>{closeModal();await del(col,o.id);toast('Excluído')});mount&&mount(box)})}
+
+function openAppt(a0){const isNew=!a0.id,x=JSON.parse(JSON.stringify(a0));x.servicos=x.servicos||[];x.pagamentos=x.pagamentos||[];x.status=x.status||'agendado';
+ const profs=profsAg();if(!x.prof||x.prof==='todos'||!profs.some(p=>p.id===x.prof))x.prof=profs[0].id;
+ x.data=x.data||A.date;x.ini=x.ini||'09:00';x.fim=x.fim||toHM(toMin(x.ini)+60);let autoFim=isNew,autoTot=isNew&&!x.total,warned=false,prevIni=x.ini;
+ const cli=x.clienteId&&D.clientes.get(x.clienteId),srvs=arr('servicos').sort(byNome),msgs=arr('mensagens').sort(byNome);
+ const isBl=x.tipo==='bloqueio';
+ modal(isNew?'Novo agendamento':(isBl?'Bloqueio':'Agendamento'),`<div class="seg" style="margin-bottom:14px"><button type="button" data-tp="at" class="${isBl?'':'on'}">Atendimento</button><button type="button" data-tp="bl" class="${isBl?'on':''}">Bloqueio / compromisso</button></div>
+  <div class="atOnly"><div class="qbar"><a id="aLem" class="btn" target="_blank" rel="noopener">🔔 Lembrete${x.lembrete?' <small class="mut">enviado '+fmtD(x.lembrete).slice(0,5)+'</small>':''}</a></div></div>
+  <div class="blOnly">${fld('Descrição',`<input id="aDesc" value="${esc(isBl?x.clienteNome:'')}" placeholder="Ex.: Treino, almoço, folga, curso">`)}</div>
+  <div class="g2"><div class="atOnly"><div class="f"><span>Cliente</span><div class="ac"><input id="aCli" value="${esc(x.clienteNome||'')}" autocomplete="off" placeholder="Buscar nome ou telefone"><div class="acl" id="aAcl" hidden></div></div></div>
+  ${fld('Telefone (WhatsApp)',`<input id="aTel" type="tel" value="${esc(x.tel||(cli&&cli.tel)||'')}">`)}</div>
+  ${fld('Profissional',`<select id="aProf">${profs.map(p=>opt(p.id,p.nome,x.prof)).join('')}</select>`)}<div class="atOnly">${fld('Situação',`<select id="aSt">${Object.entries(STATUS).map(([k,v])=>opt(k,v,x.status)).join('')}</select>`)}</div>
+  ${fld('Data',`<input id="aData" type="date" value="${esc(x.data)}">`)}<div class="g2 in">${fld('Início',`<input id="aIni" type="time" step="300" value="${esc(x.ini)}">`)}${fld('Fim',`<input id="aFim" type="time" step="300" value="${esc(x.fim)}">`)}</div></div>
+  ${isNew?`<div class="g2">${fld('Repetir',`<select id="aRep">${opt('','Não repetir')}${opt('w','Toda semana')}${opt('2w','A cada 2 semanas')}${opt('4w','A cada 4 semanas')}${opt('m','Todo mês (mesmo dia)')}</select>`)}${fld('Quantas vezes',`<input id="aRepN" type="number" min="2" max="52" value="8" inputmode="numeric">`)}</div><p class="mut" id="aRepInfo" style="font-size:13.5px;margin:-4px 0 12px" hidden></p>`
+  :(x.serie?`<p class="mut" style="font-size:13.5px;margin:-2px 0 10px">↻ Este horário faz parte de uma repetição.</p><label class="chk" style="margin-bottom:10px"><input type="checkbox" id="aSerieAll"> Aplicar as mudanças também às próximas repetições</label>`:'')}
+  <div class="atOnly">${fld('Serviços',`<select id="aSrv"><option value="">+ adicionar serviço…</option>${srvs.map(s=>`<option value="${esc(s.id)}">${esc(s.nome)} · ${dur(s.dur)} · ${brl(s.preco)}</option>`).join('')}</select>`)}<div class="chips" id="aChips"></div>
+  <div class="g2">${fld('Valor total (R$)',`<input id="aTot" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(x.total??'')}">`)}<div class="saldo" id="aSaldo"></div></div>
+  <h3>Pagamentos</h3><div id="aPays"></div>
+  <div class="payadd"><input id="pV" type="number" step="0.01" min="0" inputmode="decimal" aria-label="Valor recebido"><select id="pF" aria-label="Forma">${FORMAS.map(f=>opt(f,f,'PIX / Transferência')).join('')}</select><input id="pD" type="date" value="${today()}" aria-label="Data do pagamento"><button type="button" id="pAdd">Lançar</button></div><a id="aRec" class="btn" target="_blank" rel="noopener" style="margin:-4px 0 14px;width:100%">🧾 Enviar recibo no WhatsApp</a></div>
+  ${fld('Observações',`<textarea id="aObs" rows="2">${esc(x.obs||'')}</textarea>`)}
+  ${msgs.length?`<div class="atOnly"><h3>Enviar mensagem</h3><div class="warow"><select id="aMsg" aria-label="Mensagem pronta">${msgs.map(m=>opt(m.id,m.nome)).join('')}</select><a id="aWa" class="btn wa" target="_blank" rel="noopener">WhatsApp</a></div></div>`:''}
+  <p class="warn" id="aWarn" hidden></p>
+  <div class="mfoot">${isNew?'':'<button class="ghost danger" id="aDel">Excluir</button>'}${!isNew&&x.serie?'<button class="ghost danger" id="aDelS">Excluir esta e as próximas</button>':''}<span></span><button class="ghost" data-close>Cancelar</button><button class="pri" id="aSave">Salvar</button></div>`,box=>{
+  const q=s=>box.querySelector(s),warn=t=>{const w=q('#aWarn');w.textContent=t;w.hidden=!t};
+  box.classList.toggle('isBl',isBl);
+  {const lm=box.querySelector('#aLem');if(lm)lm.addEventListener('click',()=>{if(!lm.href)return;x.lembrete=today();const sv=x.id&&D.agendamentos.get(x.id);if(sv)put('agendamentos',Object.assign({},sv,{lembrete:today()}))})}box.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const bl=b.dataset.tp==='bl';x.tipo=bl?'bloqueio':undefined;box.classList.toggle('isBl',bl);box.querySelectorAll('[data-tp]').forEach(o=>o.classList.toggle('on',o===b));box.querySelector('.mhead h2').textContent=bl?'Bloqueio':(isNew?'Novo agendamento':'Agendamento')});
+  const upWa=()=>{const l=q('#aWa');if(!l)return;const m=D.mensagens.get(g('aMsg'));const tmp=Object.assign({},x,{data:g('aData'),ini:g('aIni'),fim:g('aFim'),total:+g('aTot')||0});const h=waHref(g('aTel'),m?fillMsg(m.texto,tmp,g('aCli')):'');if(h)l.href=h;else l.removeAttribute('href');l.style.opacity=h?1:.5};
+  const paint=()=>{q('#aChips').innerHTML=x.servicos.map((s,i)=>`<span class="chip">${esc(s.nome)} <small>${brl(s.preco)}</small><button type="button" data-rm="${i}" aria-label="Remover">×</button></span>`).join('')||'<small class="mut">Nenhum serviço</small>';
+   const sd=x.servicos.reduce((t,s)=>t+(+s.dur||0),0);if(autoFim&&sd)q('#aFim').value=toHM(toMin(g('aIni'))+sd);
+   if(autoTot)q('#aTot').value=x.servicos.reduce((t,s)=>t+(+s.preco||0),0).toFixed(2);
+   const tot=+g('aTot')||0,pg=x.pagamentos.reduce((s,p)=>s+(+p.v||0),0);
+   q('#aPays').innerHTML=x.pagamentos.map((p,i)=>`<div class="pay"><span>${fmtD(p.d)}</span><span>${esc(p.f)}</span><b>${brl(p.v)}</b><button type="button" data-rmp="${i}" aria-label="Remover pagamento">×</button></div>`).join('')||'<small class="mut">Nenhum pagamento lançado</small>';
+   q('#aSaldo').innerHTML=tot?(tot-pg>0.009?`Falta receber <b>${brl(tot-pg)}</b>`:'<b class="okc">Pago</b>'):'';q('#pV').placeholder=tot-pg>0.009?(tot-pg).toFixed(2):'Valor';upWa();
+   const lm=q('#aLem');if(lm){const tmp=Object.assign({},x,{data:g('aData'),ini:g('aIni'),total:tot});const h=waHref(g('aTel'),lembreteTxt(tmp,g('aCli').trim()));if(h)lm.href=h;else lm.removeAttribute('href');lm.style.opacity=h?1:.45;lm.title=h?'':'Informe o telefone da cliente'}
+   const rc=q('#aRec');if(rc){const tmp=Object.assign({},x,{clienteNome:g('aCli').trim(),data:g('aData'),ini:g('aIni'),total:tot});const h=waHref(g('aTel'),reciboTxt(tmp));if(h&&tot)rc.href=h;else rc.removeAttribute('href');rc.style.opacity=h&&tot?1:.45;rc.title=!h?'Informe o telefone da cliente':!tot?'Adicione serviços ou o valor':''}};
+  paint();
+  q('#aSrv').onchange=e=>{const s=D.servicos.get(e.target.value);e.target.value='';if(!s)return;x.servicos.push({id:s.id,nome:s.nome,preco:+s.preco||0,dur:+s.dur||0});autoFim=autoTot=true;paint()};
+  box.addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),rp=e.target.closest('[data-rmp]'),c=e.target.closest('[data-cid]');
+   if(r){x.servicos.splice(+r.dataset.rm,1);autoFim=autoTot=true;paint()}if(rp){x.pagamentos.splice(+rp.dataset.rmp,1);paint()}
+   if(c){const k=D.clientes.get(c.dataset.cid);if(k){x.clienteId=k.id;q('#aCli').value=k.nome;q('#aTel').value=k.tel||''}q('#aAcl').hidden=true;upWa()}});
+  q('#aFim').oninput=()=>{autoFim=false};q('#aTot').oninput=()=>{autoTot=false;paint()};
+  q('#aIni').onchange=()=>{const n=g('aIni');if(!autoFim){q('#aFim').value=toHM(toMin(g('aFim'))+toMin(n)-toMin(prevIni))}prevIni=n;paint()};
+  ['aTel','aData','aMsg'].forEach(i=>{const el=q('#'+i);el&&el.addEventListener('input',upWa)});q('#aTel').addEventListener('input',paint);q('#aCli').addEventListener('change',paint);
+  q('#aCli').oninput=e=>{x.clienteId=null;const v=norm(e.target.value),vd=digits(e.target.value),l=q('#aAcl');if(v.length<2){l.hidden=true;return}
+   const m=arr('clientes').filter(c=>norm(c.nome).includes(v)||(vd.length>=4&&digits(c.tel).includes(vd))).sort((a,b)=>(norm(a.nome).startsWith(v)?0:1)-(norm(b.nome).startsWith(v)?0:1)||byNome(a,b)).slice(0,8);
+   l.innerHTML=m.map(c=>`<button type="button" data-cid="${esc(c.id)}"><span>${esc(c.nome)}</span><small class="mut">${esc(c.tel||'')}</small></button>`).join('')||'<p class="mut" style="padding:10px">Nova cliente: será cadastrada ao salvar</p>';l.hidden=false;upWa()};
+  q('#aCli').onblur=()=>setTimeout(()=>{const l=q('#aAcl');if(l)l.hidden=true},200);
+  q('#pAdd').onclick=()=>{const tot=+g('aTot')||0,pg=x.pagamentos.reduce((s,p)=>s+(+p.v||0),0);const v=+g('pV')||Math.max(0,tot-pg);if(!(v>0)){toast('Informe o valor recebido');return}x.pagamentos.push({v:+v.toFixed(2),f:g('pF'),d:g('pD')||today()});q('#pV').value='';paint()};
+  const dl=q('#aDel');if(dl)confirmBtn(dl,async()=>{closeModal();await del('agendamentos',x.id);toast('Agendamento excluído')});
+  const ds=q('#aDelS');if(ds)confirmBtn(ds,async()=>{const l=arr('agendamentos').filter(o=>o.serie===x.serie&&o.data>=x.data);closeModal();for(const o of l)await del('agendamentos',o.id);toast(l.length+' horários excluídos')},'Confirmar exclusão das próximas?');
+  const ri=q('#aRepInfo'),rupd=()=>{if(!ri)return;const r=g('aRep'),n=Math.min(52,Math.max(2,Math.round(+g('aRepN')||2)));ri.hidden=!r;if(r){const ds_=serieDatas(g('aData'),r,n);ri.textContent=`Serão criados ${n} horários, de ${fmtD(ds_[0])} até ${fmtD(ds_[ds_.length-1])}.`}};
+  if(ri){q('#aRep').onchange=rupd;q('#aRepN').oninput=rupd;q('#aData').addEventListener('change',rupd)}
+  q('#aSave').onclick=async()=>{const bl=x.tipo==='bloqueio',nome=(bl?g('aDesc'):g('aCli')).trim(),tel=g('aTel').trim(),data=g('aData'),ini=g('aIni'),fim=g('aFim'),prof=g('aProf');
+   if(!nome)return warn(bl?'Escreva uma descrição para o bloqueio.':'Informe o nome da cliente.');if(!data||!ini||!fim)return warn('Informe data, início e fim.');if(toMin(fim)<=toMin(ini))return warn('O fim precisa ser depois do início.');
+   const cl=arr('agendamentos').find(o=>o.id!==x.id&&o.prof===prof&&o.data===data&&ativo(o)&&toMin(o.ini)<toMin(fim)&&toMin(o.fim)>toMin(ini));
+   if(cl&&!warned){warned=true;return warn(`Conflito com ${cl.clienteNome} (${cl.ini}–${cl.fim}). Clique em Salvar de novo para manter mesmo assim.`)}
+   if(bl){Object.assign(x,{tipo:'bloqueio',clienteId:null,clienteNome:nome,tel:'',servicos:[],pagamentos:[],total:0,prof,status:'agendado',data,ini,fim,obs:g('aObs').trim()});const so=serieOpts(isNew);closeModal();return salvarSerie(x,so,'Bloqueio salvo')}
+   delete x.tipo;let cid=x.clienteId;if(!cid){const ex=arr('clientes').find(c=>norm(c.nome)===norm(nome)||(digits(tel).length>=8&&digits(c.tel)===digits(tel)));cid=ex?ex.id:(await put('clientes',{nome,tel})).id}
+   else{const c=D.clientes.get(cid);if(c&&tel&&digits(c.tel)!==digits(tel))put('clientes',Object.assign({},c,{tel}))}
+   Object.assign(x,{clienteId:cid,clienteNome:nome,tel,prof,status:g('aSt'),data,ini,fim,total:+(+g('aTot')||0).toFixed(2),obs:g('aObs').trim()});
+   const so=serieOpts(isNew);closeModal();await salvarSerie(x,so,'Agendamento salvo')}})}
+function serieOpts(isNew){const all=document.getElementById('aSerieAll');return{r:isNew?g('aRep'):'',n:Math.min(52,Math.max(2,Math.round(+g('aRepN')||2))),applyAll:!!(all&&all.checked)}}
+function serieDatas(d0,r,n){const out=[],b=parseD(d0);for(let i=0;i<n;i++){out.push(r==='m'?ymd(new Date(b.getFullYear(),b.getMonth()+i,b.getDate())):addDays(d0,(r==='w'?7:r==='2w'?14:28)*i))}return out}
+async function salvarSerie(x,so,msg){const{r,n,applyAll}=so;
+ if(r){x.serie=uid();const l=serieDatas(x.data,r,n).map((d,i)=>{const c=JSON.parse(JSON.stringify(x));c.id=uid();c.data=d;if(i){c.pagamentos=[];c.status='agendado'}return c});
+  const conf=l.filter(c=>arr('agendamentos').some(o=>o.prof===c.prof&&o.data===c.data&&ativo(o)&&toMin(o.ini)<toMin(c.fim)&&toMin(o.fim)>toMin(c.ini))).length;
+  try{await bulkPut('agendamentos',l)}catch(e){toast(errMsg(e));return}toast(`${l.length} horários criados${conf?` (${conf} caem em horário já ocupado)`:''}`);return}
+ await put('agendamentos',x);
+ if(applyAll&&x.serie){const nx=arr('agendamentos').filter(o=>o.serie===x.serie&&o.id!==x.id&&o.data>x.data).map(o=>Object.assign({},o,{ini:x.ini,fim:x.fim,prof:x.prof,tipo:x.tipo,clienteId:x.clienteId,clienteNome:x.clienteNome,tel:x.tel,servicos:x.servicos,total:x.total,obs:x.obs}));if(nx.length)await bulkPut('agendamentos',nx);return toast(`${msg} e ${nx.length} próximas atualizadas`)}
+ toast(msg)}
+
+function openReceber(a,back){modal('Receber',`<p style="margin-bottom:12px"><b>${esc(a.clienteNome)}</b> · ${fmtD(a.data)} · ${esc(srvNames(a))}<br><span class="mut">Falta ${brl(saldo(a))}</span></p>
+ <div class="g2">${fld('Valor (R$)',`<input id="rV" type="number" step="0.01" min="0" inputmode="decimal" value="${saldo(a).toFixed(2)}">`)}${fld('Forma',`<select id="rF">${FORMAS.map(f=>opt(f,f,'PIX / Transferência')).join('')}</select>`)}${fld('Data',`<input id="rD" type="date" value="${today()}">`)}</div>
+ <div class="mfoot"><span></span><button class="ghost" data-close>Cancelar</button><button class="pri" id="rOk">Lançar pagamento</button></div>`,box=>{
+ box.querySelector('#rOk').onclick=async()=>{const v=+g('rV');if(!(v>0))return toast('Informe o valor');const n=JSON.parse(JSON.stringify(a));n.pagamentos=(n.pagamentos||[]).concat({v:+v.toFixed(2),f:g('rF'),d:g('rD')||today()});closeModal();await put('agendamentos',n);toast('Pagamento lançado');if(back)back()}})}
+
+function openCliente(c){c=c||{};const hist=c.id?arr('agendamentos').filter(a=>a.clienteId===c.id).sort((a,b)=>b.data.localeCompare(a.data)):[];const w=waHref(c.tel);
+ const tp=hist.reduce((s,a)=>s+pago(a),0)+(c.id?arr('comandas').filter(k=>k.clienteId===c.id).reduce((s,k)=>s+cPago(k),0):0),dv=hist.filter(a=>ativo(a)&&a.data<=today()).reduce((s,a)=>s+saldo(a),0);
+ formModal(c.id?'Cliente':'Nova cliente',[{k:'nome',l:'Nome'},{k:'tel',l:'Telefone',t:'tel'},{k:'nasc',l:'Nascimento',t:'date'},{k:'email',l:'E-mail',t:'email'},{k:'end',l:'Endereço',w:1},{k:'obs',l:'Observações / referência',t:'area',rows:2},{k:'anamnese',l:'Ficha de anamnese (alergias, pele, cuidados)',t:'area',rows:3}],c,'clientes',
+ c.id?`<div class="mfoot" style="margin:0 0 10px"><button type="button" id="cAg">Agendar</button><span></span><small class="mut">Total pago ${brl(tp)}${dv?` · deve ${brl(dv)}`:''}</small></div>
+ ${w?`<h3>Mandar mensagem no WhatsApp</h3><div class="warow"><select id="cMsg" aria-label="Mensagem pronta">${opt('','Só abrir a conversa')}${msgOpts('')}</select><a id="cWa" class="btn wa" href="${w}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}
+ ${(()=>{const pk=c.id?arr('pacotesCli').filter(p=>p.clienteId===c.id):[];return pk.length?`<h3>Pacotes</h3>${pk.map(p=>`<div class="card" style="padding:12px 14px;margin-bottom:8px"><b>${esc(p.nome)}</b> <small class="mut">comprado em ${fmtD(p.data)}${p.validade?' · válido até '+fmtD(p.validade):''}</small>${(p.sessoes||[]).map((x,i)=>`<div class="pay" style="grid-template-columns:minmax(0,1fr) auto auto"><span>${esc(x.nome)}</span><span>${Math.max(0,num(x.total)-num(x.usadas))} de ${num(x.total)} restantes</span>${num(x.usadas)<num(x.total)?`<button type="button" data-usepk="${esc(p.id)}|${i}" style="min-height:34px">Usar 1</button>`:'<small class="mut">concluído</small>'}</div>`).join('')}</div>`).join('')}`:''})()}
+ ${(()=>{const pt=c.id?pontTxt(pontual(c.id)):'';return pt?`<h3>Faltas e atrasos</h3><p><span class="pont">⚠ ${esc(pt)}</span></p>`:''})()}<h3>Histórico (${hist.length})</h3>${hist.length?`<div class="hist">${hist.map(a=>`<div data-ha="${esc(a.id)}"><span>${fmtD(a.data)}</span><span>${esc(srvNames(a)||'—')} <small class="mut"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 2px;background:${STCOR[a.status||'agendado']}"></i>${esc(STATUS[a.status||'agendado']||'')}</small>${a.stNota?`<br><small style="color:#8a4b12">${esc(STATUS[a.status]||'')}: ${esc(a.stNota)}</small>`:''}${a.obs?`<br><small style="color:#7a4a52;font-style:italic">Obs: ${esc(a.obs)}</small>`:''}</span><b>${brl(a.total)}</b></div>`).join('')}</div>`:'<p class="mut">Sem atendimentos ainda.</p>'}`:'',
+ box=>{const sm=box.querySelector('#cMsg');if(sm)sm.onchange=()=>{const m=D.mensagens.get(sm.value);box.querySelector('#cWa').href=waHref(c.tel,m?fillMsg(m.texto,nextA(c.id),c.nome):'')};
+  const b=box.querySelector('#cAg');if(b)b.onclick=()=>{closeModal();openAppt({clienteId:c.id,clienteNome:c.nome,tel:c.tel,data:A.date,ini:nextSlot()})};
+  box.querySelectorAll('[data-usepk]').forEach(b=>b.onclick=async()=>{const[id,i]=b.dataset.usepk.split('|'),p=D.pacotesCli.get(id);if(!p)return;const n=JSON.parse(JSON.stringify(p));n.sessoes[+i].usadas=num(n.sessoes[+i].usadas)+1;await put('pacotesCli',n);const r=n.sessoes[+i];b.closest('.pay').children[1].textContent=Math.max(0,r.total-r.usadas)+' de '+r.total+' restantes';if(r.usadas>=r.total)b.outerHTML='<small class="mut">concluído</small>';toast('Sessão registrada')});
+  box.querySelectorAll('[data-ha]').forEach(el=>el.onclick=()=>{const a=D.agendamentos.get(el.dataset.ha);closeModal();a&&openAppt(a)})})}
+function openServico(s){const cats=[...new Set(arr('servicos').map(x=>x.cat).filter(Boolean))].sort();
+ formModal(s.id?'Serviço':'Novo serviço',[{k:'nome',l:'Nome',w:1},{k:'cat',l:'Categoria',list:'catL'},{k:'dur',l:'Duração (minutos)',t:'number',def:60},{k:'preco',l:'Preço (R$)',t:'number',step:'0.01'},{k:'custo',l:'Custo do serviço (R$)',t:'number',step:'0.01'},{k:'retorno',l:'Retorno em (dias, 0 = sem retorno)',t:'number'}],s,'servicos',`<datalist id="catL">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`)}
+function openDesp(x){const cats=[...new Set(arr('despesas').map(d=>d.cat).filter(Boolean))].sort();
+ formModal(x.id?'Despesa':'Nova despesa',[{k:'nome',l:'Descrição',w:1},{k:'valor',l:'Valor (R$)',t:'number',step:'0.01'},{k:'data',l:'Data',t:'date',def:today()},{k:'cat',l:'Categoria',list:'dcL'},{k:'paga',l:'Já está paga',t:'chk',def:true}],x,'despesas',`<datalist id="dcL">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`)}
+function openProf(p){formModal(p.id?'Profissional':'Novo profissional',[{k:'nome',l:'Nome',w:1},{k:'cor',l:'Cor na agenda',t:'color',def:'#b8787f'},{k:'comissao',l:'Comissão (%)',t:'number',step:'0.1'},{k:'ordem',l:'Ordem da coluna',t:'number',def:1},{k:'agenda',l:'Tem agenda',t:'chk',def:true},{k:'ativo',l:'Ativo',t:'chk',def:true}],p,'profissionais')}
+function openMsg(m){const vars=['#{cliente}','#{nome_completo}','#{data_horario}','#{data}','#{horario}','#{servico}','#{valor}','#{endereco}'];
+ formModal(m.id?'Mensagem':'Nova mensagem',[{k:'nome',l:'Nome',w:1},{k:'texto',l:'Texto',t:'area',rows:8}],m,'mensagens',`<h3>Inserir variável</h3><div class="vars">${vars.map(v=>`<button type="button" data-var="${v}">${v}</button>`).join('')}</div>`,box=>{
+  box.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>{const t=box.querySelector('#f_texto'),s=t.selectionStart??t.value.length;t.value=t.value.slice(0,s)+b.dataset.var+t.value.slice(t.selectionEnd??s);t.focus();t.selectionStart=t.selectionEnd=s+b.dataset.var.length})})}
+
+/* ---------- importação ---------- */
+function parseCSV(t){t=t.replace(/^﻿/,'');const f0=t.split(/\r?\n/)[0];const sep=[';',',','\t'].sort((a,b)=>f0.split(b).length-f0.split(a).length)[0];const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+ if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(c=>String(c).trim()))}
+function nDate(s){s=String(s||'').trim();let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?/);if(m){let y=m[3]||'1900';if(y.length===2)y=(+y>+String(new Date().getFullYear()).slice(2)?'19':'20')+y;return y+'-'+pad(m[2])+'-'+pad(m[1])}m=s.match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:''}
+function loadXLSX(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>r(window.XLSX);s.onerror=j;document.head.appendChild(s)})}
+function openImport(){let items=[];modal('Importar clientes',`<p class="mut" style="margin-bottom:10px">No MinhaAgenda, vá em Clientes → <b>Exportar</b> e envie o arquivo aqui (CSV ou Excel). Clientes com o mesmo telefone ou nome já cadastrados são ignoradas.</p>
+ <input type="file" id="iF" accept=".csv,.txt,.xlsx,.xls"><div id="iP" style="margin-top:12px"></div><div class="mfoot"><span></span><button class="ghost" data-close>Fechar</button><button class="pri" id="iGo" disabled>Importar</button></div>`,box=>{
+ const P=box.querySelector('#iP'),go=box.querySelector('#iGo');
+ box.querySelector('#iF').onchange=async e=>{const f=e.target.files[0];if(!f)return;P.textContent='Lendo arquivo…';let rows;
+  try{if(/\.xlsx?$/i.test(f.name)){const X=await loadXLSX();const wb=X.read(await f.arrayBuffer());rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''})}
+   else{const buf=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if(t.includes(String.fromCharCode(65533)))t=new TextDecoder('iso-8859-1').decode(buf);rows=parseCSV(t)}}catch(err){P.textContent='Não consegui ler esse arquivo.';return}
+  let hi=rows.slice(0,5).findIndex(r=>r.some(c=>norm(c).includes('nome')));const H=hi>=0?rows[hi].map(norm):[];
+  const ix=k=>H.findIndex(h=>k.some(w=>h.includes(w)));const cN=hi>=0?ix(['nome']):0,cT=hi>=0?ix(['telefone','celular','fone','whats']):1,cB=ix(['nasc','aniver']),cE=ix(['endere']),cO=ix(['obs','refer']),cM=ix(['email','e-mail']);
+  const seenT=new Set(arr('clientes').map(c=>digits(c.tel)).filter(d=>d.length>=8)),seenN=new Set(arr('clientes').map(c=>norm(c.nome)));let dup=0;items=[];
+  rows.slice(hi+1).forEach(r=>{const nome=String(r[cN]||'').trim();if(!nome)return;const tel=cT>=0?String(r[cT]||'').split(/[,\/|]/)[0].trim():'';const d=digits(tel);
+   if(d.length>=8?seenT.has(d):seenN.has(norm(nome))){dup++;return}if(d.length>=8)seenT.add(d);seenN.add(norm(nome));
+   items.push({id:uid(),nome,tel,nasc:cB>=0?nDate(r[cB]):'',end:cE>=0?String(r[cE]||'').trim():'',obs:cO>=0?String(r[cO]||'').trim():'',email:cM>=0?String(r[cM]||'').trim():''})});
+  P.innerHTML=`<p><b>${items.length.toLocaleString('pt-BR')}</b> clientes novas encontradas${dup?` · ${dup} já existentes serão ignoradas`:''}.</p>${items.length?`<p class="mut" style="font-size:14px">Exemplo: ${esc(items[0].nome)} ${esc(items[0].tel)}</p>`:''}`;go.disabled=!items.length};
+ go.onclick=async()=>{go.disabled=true;P.insertAdjacentHTML('beforeend','<div class="prog"><i></i></div><p class="mut" id="iS"></p>');const bar=P.querySelector('.prog i'),s=P.querySelector('#iS');
+  try{await bulkPut('clientes',items,(d,n)=>{bar.style.width=(d/n*100)+'%';s.textContent=`${d} de ${n} importadas`});s.textContent=`Pronto: ${items.length} clientes importadas.`;toast('Importação concluída')}catch(e){s.textContent='Parou no meio: '+errMsg(e)}}})}
+function openRestore(){modal('Restaurar backup',`<p class="mut" style="margin-bottom:10px">Cole aqui o texto do backup (copiado em "Copiar backup"). Registros com o mesmo código são substituídos.</p><textarea id="bkT" rows="8"></textarea><p id="bkS" class="mut"></p>
+ <div class="mfoot"><span></span><button class="ghost" data-close>Cancelar</button><button class="pri" id="bkGo">Restaurar</button></div>`,box=>{const b=box.querySelector('#bkGo');confirmBtn(b,async()=>{let o;try{o=JSON.parse(g('bkT'))}catch(e){return toast('Texto inválido')}b.disabled=true;const s=box.querySelector('#bkS');
+ try{for(const c of COLS)if(Array.isArray(o[c])&&o[c].length){s.textContent='Restaurando '+c+'…';await bulkPut(c,o[c].filter(x=>x&&typeof x==='object'),(d,n)=>{s.textContent=`${c}: ${d}/${n}`})}if(o.cfg)await putCfg(o.cfg);s.textContent='Backup restaurado.';toast('Backup restaurado')}catch(e){s.textContent=errMsg(e)}},'Confirmar restauração?')})}
+
+/* ---------- eventos ---------- */
+const H={mode:v=>{A.mode=v;render()},nav:v=>{if(A.mode==='mes'){const d=parseD(A.date);A.date=ymd(new Date(d.getFullYear(),d.getMonth()+ +v,1))}else A.date=addDays(A.date,(A.mode==='dia'?1:7)*+v);render()},day:v=>{A.date=v;A.mode='dia';render()},hoje:()=>{A.date=today();lastView='';render()},mlist:v=>{A.mlist=v==='1';render()},
+ novo:()=>openAppt({data:A.date,ini:nextSlot(),prof:A.mode==='semana'?A.prof:undefined}),
+ slot:(v,b)=>{const c=b.closest('.col');openAppt({data:c.dataset.d,ini:b.dataset.t,prof:c.dataset.p})},ap:v=>{if(D.agendamentos.has(v))openApptView(v)},
+ receber:v=>{const a=D.agendamentos.get(v);a&&openReceber(a)},ctab:v=>{C.tab=v;C.page=0;render()},cpg:v=>{C.page+=+v;render();window.scrollTo(0,0)},
+ cli:v=>openCliente(D.clientes.get(v)),novocli:()=>openCliente({}),import:openImport,
+ export:()=>{const rs=[['Nome','Telefone','Nascimento','Email','Endereço','Observações']].concat(arr('clientes').sort(byNome).map(c=>[c.nome,c.tel,fmtD(c.nasc).replace('/1900',''),c.email,c.end,c.obs]));copy(rs.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n'),'Lista copiada: cole numa planilha')},
+ srv:v=>openServico(D.servicos.get(v)),novosrv:()=>openServico({}),msg:v=>openMsg(D.mensagens.get(v)),novamsg:()=>openMsg({}),
+ desp:v=>openDesp(D.despesas.get(v)),novadesp:()=>openDesp({}),dso:v=>{D2.so=v==='1';render()},dpaga:v=>{const x=D.despesas.get(v);x&&put('despesas',Object.assign({},x,{paga:!x.paga}))},
+ prof:v=>openProf(D.profissionais.get(v)),novoprof:()=>openProf({}),rper:v=>{R.per=v;render()},
+ bkcopy:()=>{const o={cfg:CFG,data:today()};COLS.forEach(c=>o[c]=arr(c));copy(JSON.stringify(o),'Backup copiado: cole num arquivo de texto e guarde')},bkrest:openRestore,sair};
+$('#main').addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=H[b.dataset.act];if(f){e.stopPropagation();f(b.dataset.v,b,e)}});
+$('#main').addEventListener('input',e=>{if(e.target.id==='cliQ'){C.q=e.target.value;C.page=0;sched()}});
+$('#main').addEventListener('change',e=>{const t=e.target,v=t.value;switch(t.id){case'agData':if(v){A.date=v;render()}break;case'agProf':A.prof=v;render();break;case'anivMes':C.mes=v;render();break;case'cliMsg':C.msg[C.tab]=v;render();break;case'dMes':D2.mes=v;render();break;case'rDe':R.de=v;render();break;case'rAte':R.ate=v;render();break;case'rAno':R.ano=v;render();break;case'srvCat':S2.cat=v;render();break}});
+$('#main').addEventListener('submit',e=>{if(e.target.id!=='cfgF')return;e.preventDefault();const n=Object.assign({},CFG);['empresa','telefone','endereco','visIni','visFim'].forEach(k=>n[k]=g('c_'+k).trim());
+ ['intervalo','taxaCred','taxaDeb','sumido'].forEach(k=>n[k]=+g('c_'+k)||0);n.autoBaixa=document.getElementById('c_autoBaixa').checked;n.exp=[0,1,2,3,4,5,6].map(i=>({on:document.getElementById('e_on'+i).checked,i:g('e_i'+i)||'09:00',f:g('e_f'+i)||'19:00'}));
+ if(toMin(n.visFim)<=toMin(n.visIni))return toast('O horário final precisa ser depois do inicial');putCfg(n);toast('Ajustes salvos')});
+/* ---------- novas telas: comandas, pacotes, estoque, comissões, performance, melhores clientes, página, ajuda ---------- */
+const LEM_PADRAO='Oi #{cliente}, tudo bem?\nEste é um lembrete para o seu atendimento, dia (#{dia_semana}) #{data_extenso} às #{horario}.\nProcedimento: #{servico}\nPosso confirmar? ✨🌹';
+function lembreteTxt(a,nome){const m=arr('mensagens').find(x=>norm(x.nome)==='lembrete');return fillMsg(m?m.texto:LEM_PADRAO,a,nome||a.clienteNome)}
+const lemList=d=>arr('agendamentos').filter(a=>a.data===d&&ativo(a)&&a.tipo!=='bloqueio').sort((a,b)=>String(a.ini).localeCompare(String(b.ini)));
+function openLembretes(d0){let d=d0||addDays(today(),1);
+ const body=()=>{const l=lemList(d),pend=l.filter(a=>!a.lembrete).length,dl=parseD(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  return`<div class="bar" style="margin-bottom:6px"><button type="button" data-ld="-1" aria-label="Dia anterior">‹</button><input type="date" id="lD" value="${d}" style="width:auto"><button type="button" data-ld="1" aria-label="Próximo dia">›</button></div>
+  <p class="mut" style="margin-bottom:8px">${esc(dl.charAt(0).toUpperCase()+dl.slice(1))} · ${l.length} atendimento${l.length===1?'':'s'}${l.length?` · ${pend?pend+' sem lembrete':'todos lembrados ✓'}`:''}</p>
+  ${l.length?l.map(a=>{const c=a.clienteId&&D.clientes.get(a.clienteId),tel=a.tel||(c&&c.tel)||'',h=waHref(tel,lembreteTxt(a));
+   return`<div class="lrow"><time>${esc(a.ini)}</time><div><b>${esc(a.clienteNome||'Sem nome')}</b><br><small class="mut">${esc(srvNames(a)||'')}${a.status==='confirmado'?' · <span class="okc">confirmado</span>':''}${a.lembrete?' · 🔔 lembrete enviado':''}</small>${a.obs?`<br><small style="color:#7a4a52;font-style:italic">Obs: ${esc(a.obs)}</small>`:''}${h?'':'<br><small style="color:#b23a48">sem telefone</small>'}</div>
+   <div class="acts2">${h?`<a class="btn ${a.lembrete?'':'wa'}" href="${h}" target="_blank" rel="noopener" data-lem="${esc(a.id)}">${a.lembrete?'Reenviar':'🔔 Enviar lembrete'}</a>`:''}${a.status!=='confirmado'?`<button type="button" data-cf="${esc(a.id)}">Confirmado ✓</button>`:''}</div></div>`}).join(''):'<p class="mut" style="padding:20px 0;text-align:center">Nenhum atendimento neste dia.</p>'}
+  <p class="mut" style="font-size:13.5px;margin-top:12px">Toque em "Enviar lembrete" para abrir o WhatsApp da cliente com a mensagem pronta. Quando ela responder, toque em "Confirmado ✓". O texto do lembrete pode ser mudado em Mensagens prontas, na mensagem "Lembrete".</p>
+  <div class="mfoot"><span></span><button class="pri" data-close>Fechar</button></div>`};
+ modal('Lembretes',`<div id="lemBox">${body()}</div>`,box=>{const B=box.querySelector('#lemBox'),re=()=>{B.innerHTML=body()};
+  B.addEventListener('click',async e=>{const l=e.target.closest('[data-lem]'),c=e.target.closest('[data-cf]'),n=e.target.closest('[data-ld]');
+   if(l){const a=D.agendamentos.get(l.dataset.lem);if(a){await put('agendamentos',Object.assign({},a,{lembrete:today()}));setTimeout(re,300)}}
+   if(c){const a=D.agendamentos.get(c.dataset.cf);if(a){await put('agendamentos',Object.assign({},a,{status:'confirmado'}));re();toast('Marcado como confirmado')}}
+   if(n){d=addDays(d,+n.dataset.ld);re()}});
+  B.addEventListener('change',e=>{if(e.target.id==='lD'&&e.target.value){d=e.target.value;re()}})})}
+const IC=(p)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICO={wa:IC('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/>'),bell:IC('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'),
+ edit:IC('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),del:IC('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>'),
+ clock:IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),user:IC('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+ brush:IC('<path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11l-3.5 3.5a2 2 0 0 0 0 3L6 20a2 2 0 0 0 3 0l2.5-2.5"/>'),money:IC('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),
+ note:IC('<path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/>'),tag:IC('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/>'),ficha:IC('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')};
+function openApptView(id){let delC=false,waOpen=false,obsEd=false;
+ const view=()=>{const a=D.agendamentos.get(id);if(!a)return'<p class="mut">Este horário foi excluído.</p><button class="pri" data-close style="width:100%">Fechar</button>';
+  const c=a.clienteId&&D.clientes.get(a.clienteId),tel=a.tel||(c&&c.tel)||'',isB=a.tipo==='bloqueio',d=parseD(a.data),wa=waHref(tel);
+  const dl=`${DOWL[d.getDay()]}, ${d.getDate()} de ${MESF[d.getMonth()]} de ${d.getFullYear()}`,pg=pago(a),sd=saldo(a),fs=[...new Set((a.pagamentos||[]).map(p=>p.f))].join(', ');
+  const row=(ic,mid,right,act)=>act?`<button type="button" class="avr" data-av="${act}"><span class="avi">${ic}</span><span class="avm">${mid}</span><span class="avc">${right||'›'}</span></button>`:`<div class="avr"><span class="avi">${ic}</span><span class="avm">${mid}</span><span class="avc">${right||''}</span></div>`;
+  return`<div class="avtop">${!isB&&wa?`<button type="button" class="g" data-av="wa">${ICO.wa}<span>Whats</span></button><a class="g" href="${waHref(tel,lembreteTxt(a))}" target="_blank" rel="noopener" data-av="lem">${ICO.bell}<span>Lembrete${a.lembrete?' ✓':''}</span></a>`:''}<button type="button" data-av="edit">${ICO.edit}<span>Editar</span></button><button type="button" class="rd" data-av="del">${ICO.del}<span>${delC?'Confirmar?':'Deletar'}</span></button></div>
+  ${!isB&&wa?`<div class="avmsgs"${waOpen?'':' hidden'}><a class="btn wa" href="${wa}" target="_blank" rel="noopener">Só abrir a conversa</a>${arr('mensagens').sort(byNome).map(m=>`<a class="btn" href="${waHref(tel,fillMsg(m.texto,a,a.clienteNome))}" target="_blank" rel="noopener">${esc(m.nome)}</a>`).join('')}</div>`:''}
+  <div class="avl">${row(ICO.clock,`<b>${esc(a.ini)} - ${esc(a.fim)}${a.serie?' ↻':''}</b><small>${esc(dl)}</small>`,'','edit')}
+  ${isB?row(ICO.note,`<b>${esc(a.clienteNome||'Bloqueio')}</b><small>Bloqueio / compromisso</small>`,'','edit'):
+  row(ICO.user,`<b>${esc(a.clienteNome||'Sem nome')}</b>${tel?`<a class="tel" href="tel:+55${digits(tel)}">${esc(tel)}</a>`:'<small>sem telefone</small>'}`,c?`<button type="button" class="avb" data-av="cli" aria-label="Ficha da cliente">${ICO.ficha}</button>`:'')
+  +row(ICO.brush,`<b>${esc(srvNames(a)||'Sem serviço')}</b><small>${brl(a.total)}</small>`,'','edit')
+  +row(ICO.money,`<b>Forma de pagamento</b><small>${pg?`${esc(fs)}: ${brl(pg)}${sd>0.009?' · falta '+brl(sd):' · pago ✓'}`:'Nenhum pagamento lançado'}</small>`,'','pay')}
+  ${obsEd?`<div class="avr" style="align-items:start"><span class="avi" style="padding-top:4px">${ICO.note}</span><span class="avm"><b>Observação</b><textarea id="avObs" rows="4" style="margin-top:6px" placeholder="Ex.: referência de make, alergia, horário do evento, valor combinado">${esc(a.obs||'')}</textarea><span style="display:flex;gap:8px;margin-top:8px"><button type="button" data-av="obsok" class="pri">Salvar observação</button><button type="button" data-av="obsx" class="ghost">Cancelar</button></span></span><span></span></div>`
+  :row(ICO.note,`<b>Observação</b><small class="obsTxt">${a.obs?esc(a.obs):'Toque para escrever uma observação'}</small>`,ICO.edit,'obs')}
+  ${(()=>{const cc=a.clienteId&&D.clientes.get(a.clienteId);const pt=cc?pontTxt(pontual(cc.id)):'';return !isB&&cc&&(cc.obs||cc.anamnese||pt)?`<div class="avr"><span class="avi">${ICO.ficha}</span><span class="avm"><b>Sobre a cliente</b>${pt?`<span><span class="pont">⚠ ${esc(pt)}</span></span>`:''}${cc.obs||cc.anamnese?`<small class="obsTxt">${esc([cc.obs,cc.anamnese].filter(Boolean).join('\n'))}</small>`:''}</span><span></span></div>`:''})()}
+  ${isB?'':`<div class="avr"><span class="avi">${ICO.tag}</span><span class="avm"><b>Situação</b>${a.status==='concluido'&&a.autoBaixa?'<small>Baixa automática: o horário já passou. Se ela faltou ou atrasou, é só trocar aqui.</small>':''}<span class="stc">${Object.entries(STATUS).map(([k,v])=>`<button type="button" data-st="${k}" class="${(a.status||'agendado')===k?'on':''}"><i style="background:${STCOR[k]}"></i>${v}</button>`).join('')}</span>${STNOTA[a.status]?`<span class="stn"><input id="avStN" value="${esc(a.stNota||'')}" placeholder="${STNOTA[a.status]}" aria-label="Anotação sobre ${STATUS[a.status]}"><button type="button" data-av="stnok" class="pri">Salvar</button></span>`:''}</span><span></span></div>`}</div>
+  ${isB?'':`<div class="avbot"><button type="button" data-av="pay">Adicionar cobrança</button>${wa&&+a.total?`<a href="${waHref(tel,reciboTxt(a))}" target="_blank" rel="noopener">Gerar recibo</a>`:'<span class="mut" style="font-size:13px">Recibo: precisa de telefone e valor</span>'}</div>`}
+  <button class="pri" data-close style="width:100%;min-height:50px;margin-top:6px">Fechar</button>`};
+ const a0=D.agendamentos.get(id);
+ modal(a0&&a0.tipo==='bloqueio'?'Bloqueio':'Atendimento',`<div id="avBox">${view()}</div>`,box=>{const B=box.querySelector('#avBox'),re=()=>{B.innerHTML=view()};
+  B.addEventListener('click',async e=>{const t=e.target.closest('[data-av],[data-st]');if(!t)return;const a=D.agendamentos.get(id);if(!a)return;
+   if(t.dataset.st){const ns=t.dataset.st;await put('agendamentos',Object.assign({},a,{status:ns,autoBaixa:false}));re();if(STNOTA[ns]){const i=B.querySelector('#avStN');if(i)i.focus()}return toast('Situação: '+STATUS[ns]+(STNOTA[ns]?'. Se quiser, escreva o que aconteceu.':''))}
+   if(t.dataset.av==='stnok'){const v=(B.querySelector('#avStN')||{}).value||'';await put('agendamentos',Object.assign({},a,{stNota:v.trim()}));re();return toast('Anotação salva')}
+   const k=t.dataset.av;
+   if(k==='wa'){waOpen=!waOpen;re()}
+   if(k==='obs'){obsEd=true;re();const ta=B.querySelector('#avObs');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
+   if(k==='obsx'){obsEd=false;re()}
+   if(k==='obsok'){const v=(B.querySelector('#avObs')||{}).value||'';obsEd=false;await put('agendamentos',Object.assign({},a,{obs:v.trim()}));re();toast('Observação salva')}
+   if(k==='lem'){await put('agendamentos',Object.assign({},a,{lembrete:today()}));setTimeout(re,300)}
+   if(k==='edit'){closeModal();openAppt(a)}
+   if(k==='cli'){const c=D.clientes.get(a.clienteId);if(c){closeModal();openCliente(c)}}
+   if(k==='pay'){closeModal();openReceber(a,()=>openApptView(id))}
+   if(k==='del'){if(!delC){delC=true;re();setTimeout(()=>{delC=false;if(B.isConnected)re()},4000)}else{closeModal();await del('agendamentos',id);toast('Excluído')}}})})}
+function reciboTxt(o){const com=!!o.itens,fmt=v=>brl(+v||0);
+ const its=com?(o.itens||[]).map(i=>`• ${+i.qtd>1?i.qtd+'× ':''}${i.nome}: ${fmt((+i.preco||0)*(+i.qtd||1))}`):(o.servicos||[]).map(x=>`• ${x.nome}: ${fmt(x.preco)}`);
+ const tot=com?cTot(o):(+o.total||0),pays=o.pagamentos||[],pg=pays.reduce((s,p)=>s+(+p.v||0),0),sd=Math.max(0,tot-pg);
+ const L=[`🧾 *Recibo · ${CFG.empresa||'Marcela Santos'}*`,'',`👤 Cliente: ${o.clienteNome||'-'}`,`📅 Data: ${fmtD(o.data)}${o.ini?' às '+o.ini:''}`,'',`*${com?'Itens':'Serviços'}*`,...(its.length?its:['• Atendimento']),
+  ...(com&&+o.desc?[`• Desconto: −${fmt(o.desc)}`]:[]),'',`💰 *Total: ${fmt(tot)}*`];
+ if(pays.length){L.push('',`*Pagamentos*`,...pays.map(p=>`• ${fmtD(p.d)} · ${p.f}: ${fmt(p.v)}`))}
+ L.push('',sd>0.009?`⏳ Falta pagar: ${fmt(sd)}`:`✅ Pago integralmente`,'','Obrigada pela preferência! 💖',`${CFG.empresa||'Marcela Santos'} · Maquiagem & Sobrancelhas`);
+ if(CFG.endereco)L.push('📍 '+CFG.endereco);return L.join('\n')}
+const PAGE_URL=(window.BJ&&BJ.site)||new URL('../',location.href).href;
+const K={tab:'abertas'},E={tab:'prod'},PC={mes:today().slice(0,7)},PF={mes:today().slice(0,7)},MC={per:'12'};
+const num=v=>+v||0;
+const cTot=c=>Math.max(0,(c.itens||[]).reduce((s,i)=>s+num(i.preco)*(num(i.qtd)||1),0)-num(c.desc));
+const cPago=c=>(c.pagamentos||[]).reduce((s,p)=>s+num(p.v),0);
+function allPays(){const out=[];
+ arr('agendamentos').forEach(a=>(a.pagamentos||[]).forEach(p=>out.push({v:num(p.v),f:p.f,d:p.d,a})));
+ arr('comandas').forEach(c=>(c.pagamentos||[]).forEach(p=>out.push({v:num(p.v),f:p.f,d:p.d,a:c})));
+ arr('movest').forEach(m=>{if(m.tipo==='venda')out.push({v:num(m.valor),f:m.forma||'Dinheiro',d:m.data,a:{clienteNome:m.clienteNome||'Venda avulsa',clienteId:m.clienteId||null}})});
+ return out}
+const ITIPO={s:'serviço',p:'produto',k:'pacote'};
+function cliPick(box,inp,lst,onPick){const I=box.querySelector(inp),L=box.querySelector(lst);
+ I.addEventListener('input',()=>{onPick(null,I.value);const v=norm(I.value),vd=digits(I.value);if(v.length<2){L.hidden=true;return}
+  const m=arr('clientes').filter(c=>norm(c.nome).includes(v)||(vd.length>=4&&digits(c.tel).includes(vd))).sort((a,b)=>(norm(a.nome).startsWith(v)?0:1)-(norm(b.nome).startsWith(v)?0:1)||byNome(a,b)).slice(0,8);
+  L.innerHTML=m.map(c=>`<button type="button" data-pk="${esc(c.id)}"><span>${esc(c.nome)}</span><small class="mut">${esc(c.tel||'')}</small></button>`).join('')||'<p class="mut" style="padding:10px">Nova cliente: será cadastrada ao salvar</p>';L.hidden=false});
+ L.addEventListener('mousedown',e=>{const b=e.target.closest('[data-pk]');if(!b)return;e.preventDefault();const c=D.clientes.get(b.dataset.pk);if(!c)return;I.value=c.nome;L.hidden=true;onPick(c,c.nome)});
+ I.addEventListener('blur',()=>setTimeout(()=>{L.hidden=true},150))}
+async function ensureCli(id,nome){if(id&&D.clientes.has(id))return id;const ex=arr('clientes').find(c=>norm(c.nome)===norm(nome));return ex?ex.id:(await put('clientes',{nome})).id}
+const tabsHtml=(act,cur,list)=>`<div class="tabs">${list.map(([k,v])=>`<button data-act="${act}" data-v="${k}" class="${cur===k?'on':''}">${v}</button>`).join('')}</div>`;
+
+/* ---- comandas ---- */
+V.comandas=()=>{const all=arr('comandas'),l=all.filter(c=>K.tab==='abertas'?c.status!=='fechada':c.status==='fechada').sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+ const rec=all.filter(c=>c.status!=='fechada').reduce((s,c)=>s+Math.max(0,cTot(c)-cPago(c)),0);
+ return`<div class="head"><div><h1>Comandas</h1><p class="mut">Junte serviços, produtos e pacotes de uma cliente numa conta só.</p></div><div class="acts"><button class="pri" data-act="novacom">+ Comanda</button></div></div>
+ <div class="bar">${tabsHtml('ktab',K.tab,[['abertas','Abertas'],['fechadas','Fechadas']]).replace('class="tabs"','class="seg"')}<span class="sum" style="margin:0">Total a receber <b>${brl(rec)}</b></span></div>
+ ${l.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Cliente</th><th>Data</th><th>Itens</th><th class="num">Total</th><th class="num">Pago</th><th class="num">Situação</th></tr></thead><tbody>${l.map(c=>{const f=cTot(c)-cPago(c);
+ return`<tr data-act="com" data-v="${esc(c.id)}"><td><b>${esc(c.clienteNome||'Sem nome')}</b></td><td>${fmtD(c.data)}</td><td>${esc((c.itens||[]).map(i=>(num(i.qtd)>1?i.qtd+'× ':'')+i.nome).join(', '))}</td><td class="num">${brl(cTot(c))}</td><td class="num">${brl(cPago(c))}</td><td class="num">${f>0.009?`<b style="color:#a3523d">falta ${brl(f)}</b>`:'<b class="okc">Pago</b>'}</td></tr>`}).join('')}</tbody></table></div>`
+ :empty(K.tab==='abertas'?'Nenhuma comanda aberta. Use <b>+ Comanda</b> para somar serviços, produtos e pacotes de uma cliente.':'Nenhuma comanda fechada ainda.')}`};
+function openComanda(c0){const isNew=!c0.id,x=JSON.parse(JSON.stringify(c0));x.itens=x.itens||[];x.pagamentos=x.pagamentos||[];x.data=x.data||today();x.status=x.status||'aberta';
+ const fechada=x.status==='fechada',srv=arr('servicos').sort(byNome),prd=arr('produtos').sort(byNome),pac=arr('pacotes').sort(byNome);
+ modal(isNew?'Nova comanda':'Comanda',`<div class="g2"><div class="f"><span>Cliente</span><div class="ac"><input id="kCli" value="${esc(x.clienteNome||'')}" autocomplete="off" placeholder="Buscar nome ou telefone"><div class="acl" id="kAcl" hidden></div></div></div>${fld('Data',`<input id="kData" type="date" value="${esc(x.data)}">`)}</div>
+ <h3>Itens</h3><div id="kIt"></div>
+ <div class="payadd" style="grid-template-columns:minmax(0,1fr) 74px auto"><select id="kAdd" aria-label="Item"><option value="">+ escolher serviço, produto ou pacote…</option>${srv.length?`<optgroup label="Serviços">${srv.map(s=>`<option value="s:${esc(s.id)}">${esc(s.nome)} · ${brl(num(s.preco))}</option>`).join('')}</optgroup>`:''}${prd.length?`<optgroup label="Produtos">${prd.map(p=>`<option value="p:${esc(p.id)}">${esc(p.nome)} · ${brl(num(p.precoVenda))} (${num(p.qtd)} em estoque)</option>`).join('')}</optgroup>`:''}${pac.length?`<optgroup label="Pacotes">${pac.map(p=>`<option value="k:${esc(p.id)}">${esc(p.nome)} · ${brl(num(p.preco))}</option>`).join('')}</optgroup>`:''}</select><input id="kQtd" type="number" min="1" value="1" aria-label="Quantidade"><button type="button" id="kAddB">Adicionar</button></div>
+ <div class="g2">${fld('Desconto (R$)',`<input id="kDesc" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(x.desc||'')}">`)}<div class="saldo" id="kSaldo"></div></div>
+ <h3>Pagamentos</h3><div id="kPays"></div>
+ <div class="payadd"><input id="kpV" type="number" step="0.01" min="0" inputmode="decimal" aria-label="Valor recebido"><select id="kpF" aria-label="Forma">${FORMAS.map(f=>opt(f,f,'PIX / Transferência')).join('')}</select><input id="kpD" type="date" value="${today()}" aria-label="Data do pagamento"><button type="button" id="kpAdd">Lançar</button></div><a id="kRec" class="btn" target="_blank" rel="noopener" style="margin:-4px 0 14px;width:100%">🧾 Enviar recibo no WhatsApp</a>
+ ${fld('Observações',`<textarea id="kObs" rows="2">${esc(x.obs||'')}</textarea>`)}
+ ${fechada?'<p class="mut" style="font-size:13.5px">Comanda fechada: o estoque dos produtos já foi baixado e os pacotes já foram entregues à cliente.</p>':'<p class="mut" style="font-size:13.5px">Ao fechar a comanda, os produtos saem do estoque e os pacotes ficam registrados na ficha da cliente.</p>'}
+ <p class="warn" id="kWarn" hidden></p>
+ <div class="mfoot">${isNew?'':'<button class="ghost danger" id="kDel">Excluir</button>'}<span></span><button class="ghost" data-close>Cancelar</button><button id="kSave">Salvar</button><button class="pri" id="kClose">${fechada?'Reabrir':'Fechar comanda'}</button></div>`,box=>{
+ const q=s=>box.querySelector(s),warn=t=>{const w=q('#kWarn');w.textContent=t;w.hidden=!t};
+ cliPick(box,'#kCli','#kAcl',(c,n)=>{x.clienteId=c?c.id:null;x.clienteNome=n;if(c)setTimeout(()=>paint(),0)});
+ const paint=()=>{q('#kIt').innerHTML=x.itens.map((i,n)=>`<div class="pay" style="grid-template-columns:minmax(0,1fr) auto auto 40px"><span>${esc(i.nome)} <small class="mut">${ITIPO[i.t]||''}</small></span><span>${num(i.qtd)}×</span><b>${brl(num(i.preco)*num(i.qtd))}</b>${i.baixado?'<span></span>':`<button type="button" data-rmi="${n}" aria-label="Remover item">×</button>`}</div>`).join('')||'<small class="mut">Nenhum item</small>';
+  const tmp=Object.assign({},x,{desc:num(g('kDesc'))}),tot=cTot(tmp),pg=cPago(x);
+  q('#kPays').innerHTML=x.pagamentos.map((p,i)=>`<div class="pay"><span>${fmtD(p.d)}</span><span>${esc(p.f)}</span><b>${brl(p.v)}</b><button type="button" data-rmkp="${i}" aria-label="Remover pagamento">×</button></div>`).join('')||'<small class="mut">Nenhum pagamento lançado</small>';
+  q('#kSaldo').innerHTML=`Total <b>${brl(tot)}</b>`+(tot-pg>0.009?` · falta <b>${brl(tot-pg)}</b>`:tot?' · <b class="okc">Pago</b>':'');q('#kpV').placeholder=tot-pg>0.009?(tot-pg).toFixed(2):'Valor';
+  const rc=q('#kRec'),cl=x.clienteId&&D.clientes.get(x.clienteId),h=cl?waHref(cl.tel,reciboTxt(Object.assign({},tmp,{clienteNome:g('kCli').trim(),data:g('kData')}))):'';if(h&&tot){rc.href=h;rc.style.opacity=1}else{rc.removeAttribute('href');rc.style.opacity=.45}rc.title=!cl?'Escolha uma cliente cadastrada com telefone':''};
+ paint();
+ q('#kAddB').onclick=()=>{const v=g('kAdd');if(!v)return toast('Escolha um item');const t=v[0],id=v.slice(2),qt=Math.max(1,Math.round(num(g('kQtd'))||1));
+  const o=t==='s'?D.servicos.get(id):t==='p'?D.produtos.get(id):D.pacotes.get(id);if(!o)return;
+  x.itens.push({t,id,nome:o.nome,qtd:qt,preco:num(t==='p'?o.precoVenda:o.preco)});q('#kAdd').value='';q('#kQtd').value=1;paint()};
+ q('#kDesc').oninput=paint;
+ box.addEventListener('click',e=>{const r=e.target.closest('[data-rmi]'),rp=e.target.closest('[data-rmkp]');if(r){x.itens.splice(+r.dataset.rmi,1);paint()}if(rp){x.pagamentos.splice(+rp.dataset.rmkp,1);paint()}});
+ q('#kpAdd').onclick=()=>{const tmp=Object.assign({},x,{desc:num(g('kDesc'))});const v=num(g('kpV'))||Math.max(0,cTot(tmp)-cPago(x));if(!(v>0))return toast('Informe o valor recebido');x.pagamentos.push({v:+v.toFixed(2),f:g('kpF'),d:g('kpD')||today()});q('#kpV').value='';paint()};
+ const save=async acao=>{const nome=g('kCli').trim();if(!nome)return warn('Informe a cliente.');if(acao==='fechar'&&!x.itens.length)return warn('Adicione pelo menos um item antes de fechar.');
+  x.clienteNome=nome;x.data=g('kData')||today();x.desc=num(g('kDesc'));x.obs=g('kObs').trim();x.clienteId=await ensureCli(x.clienteId,nome);
+  if(acao==='fechar'){x.status='fechada';x.fechadaEm=today();await baixar(x)}else if(acao==='reabrir')x.status='aberta';
+  x.total=+cTot(x).toFixed(2);closeModal();await put('comandas',x);toast(acao==='fechar'?'Comanda fechada':acao==='reabrir'?'Comanda reaberta':'Comanda salva')};
+ q('#kSave').onclick=()=>save();q('#kClose').onclick=()=>save(fechada?'reabrir':'fechar');
+ const dl=q('#kDel');if(dl)confirmBtn(dl,async()=>{closeModal();await del('comandas',x.id);toast('Comanda excluída')})})}
+async function baixar(x){for(const i of x.itens){if(i.baixado)continue;
+  if(i.t==='p'){const p=D.produtos.get(i.id);if(p){await put('produtos',Object.assign({},p,{qtd:num(p.qtd)-num(i.qtd)}));await put('movest',{prodId:p.id,nome:p.nome,tipo:'comanda',qtd:num(i.qtd),valor:+(num(i.preco)*num(i.qtd)).toFixed(2),data:x.data,clienteNome:x.clienteNome})}}
+  if(i.t==='k'){const k=D.pacotes.get(i.id);if(k)for(let n=0;n<num(i.qtd);n++)await put('pacotesCli',{pacoteId:k.id,nome:k.nome,clienteId:x.clienteId,clienteNome:x.clienteNome,data:x.data,validade:num(k.validade)?addDays(x.data,num(k.validade)):'',sessoes:(k.itens||[]).map(s=>({nome:s.nome,total:num(s.qtd)||1,usadas:0}))})}
+  i.baixado=true}}
+
+/* ---- serviços & pacotes ---- */
+const srvTabs=()=>tabsHtml('stab',S2.tab||'srv',[['srv','Serviços'],['pac','Pacotes']]);
+const restam=pc=>(pc.sessoes||[]).reduce((s,x)=>s+Math.max(0,num(x.total)-num(x.usadas)),0);
+V.pacotes=()=>{const l=arr('pacotes').sort(byNome),pc=arr('pacotesCli').sort((a,b)=>String(b.data).localeCompare(String(a.data)));const t=today();
+ return`<div class="head"><div><h1>Serviços &amp; Pacotes</h1><p class="mut">Pacotes juntam várias sessões por um preço fechado. Venda pela comanda e acompanhe as sessões na ficha da cliente.</p></div><div class="acts"><button class="pri" data-act="novopac">+ Pacote</button></div></div>${srvTabs()}
+ ${l.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Pacote</th><th>Inclui</th><th class="num">Preço</th><th>Validade</th><th></th></tr></thead><tbody>${l.map(p=>`<tr data-act="pac" data-v="${esc(p.id)}"><td><b>${esc(p.nome)}</b></td><td>${esc((p.itens||[]).map(i=>i.qtd+'× '+i.nome).join(', '))}</td><td class="num">${brl(num(p.preco))}</td><td>${num(p.validade)?p.validade+' dias':'Sem prazo'}</td><td class="num"><button data-act="vendpac" data-v="${esc(p.id)}">Vender</button></td></tr>`).join('')}</tbody></table></div>`:empty('Nenhum pacote ainda. Exemplo: 4 sessões de Design Personalizado com desconto.')}
+ <h2 style="margin-top:24px">Pacotes das clientes</h2>
+ ${pc.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Cliente</th><th>Pacote</th><th>Comprado em</th><th class="num">Sessões restantes</th><th>Validade</th></tr></thead><tbody>${pc.map(x=>{const r=restam(x),venc=x.validade&&x.validade<t;
+ return`<tr data-act="pccli" data-v="${esc(x.clienteId||'')}"><td><b>${esc(x.clienteNome)}</b></td><td>${esc(x.nome)}</td><td>${fmtD(x.data)}</td><td class="num">${r?r:'<span class="mut">usado</span>'}</td><td>${x.validade?(venc?'<span style="color:#b23a48">vencido em '+fmtD(x.validade)+'</span>':fmtD(x.validade)):'Sem prazo'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Nenhum pacote vendido ainda.</p>'}`};
+function openPacote(p0){const isNew=!p0.id,x=JSON.parse(JSON.stringify(p0));x.itens=x.itens||[];const srv=arr('servicos').sort(byNome);
+ modal(isNew?'Novo pacote':'Pacote',`${fld('Nome do pacote',`<input id="gN" value="${esc(x.nome||'')}" placeholder="Ex.: Pacote 4 sobrancelhas">`)}
+ <div class="g2">${fld('Preço do pacote (R$)',`<input id="gP" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(x.preco??'')}">`)}${fld('Validade (dias, 0 = sem prazo)',`<input id="gV" type="number" min="0" value="${esc(x.validade??90)}">`)}</div>
+ <h3>Sessões incluídas</h3><div id="gIt"></div>
+ <div class="payadd" style="grid-template-columns:minmax(0,1fr) 74px auto"><select id="gS" aria-label="Serviço"><option value="">+ escolher serviço…</option>${srv.map(s=>`<option value="${esc(s.id)}">${esc(s.nome)} · ${brl(num(s.preco))}</option>`).join('')}</select><input id="gQ" type="number" min="1" value="1" aria-label="Quantidade"><button type="button" id="gAdd">Adicionar</button></div>
+ <p class="mut" id="gCmp" style="font-size:14px"></p>
+ <div class="mfoot">${isNew?'':'<button class="ghost danger" id="gDel">Excluir</button>'}<span></span><button class="ghost" data-close>Cancelar</button><button class="pri" id="gSave">Salvar</button></div>`,box=>{
+ const q=s=>box.querySelector(s);
+ const paint=()=>{q('#gIt').innerHTML=x.itens.map((i,n)=>`<div class="pay" style="grid-template-columns:minmax(0,1fr) auto 40px"><span>${esc(i.nome)}</span><span>${i.qtd}×</span><button type="button" data-rmg="${n}" aria-label="Remover">×</button></div>`).join('')||'<small class="mut">Nenhuma sessão</small>';
+  const avulso=x.itens.reduce((s,i)=>s+num(i.preco)*num(i.qtd),0),pr=num(g('gP'));q('#gCmp').innerHTML=avulso?`Avulso sairia por ${brl(avulso)}${pr&&pr<avulso?` · desconto de <b>${brl(avulso-pr)}</b>`:''}`:''};
+ paint();q('#gP').oninput=paint;
+ q('#gAdd').onclick=()=>{const s=D.servicos.get(g('gS'));if(!s)return toast('Escolha um serviço');x.itens.push({servId:s.id,nome:s.nome,qtd:Math.max(1,Math.round(num(g('gQ'))||1)),preco:num(s.preco)});q('#gS').value='';q('#gQ').value=1;paint()};
+ box.addEventListener('click',e=>{const r=e.target.closest('[data-rmg]');if(r){x.itens.splice(+r.dataset.rmg,1);paint()}});
+ q('#gSave').onclick=async()=>{const n=g('gN').trim();if(!n)return toast('Dê um nome ao pacote');if(!x.itens.length)return toast('Adicione pelo menos uma sessão');
+  Object.assign(x,{nome:n,preco:num(g('gP')),validade:num(g('gV'))});closeModal();await put('pacotes',x);toast('Pacote salvo')};
+ const dl=q('#gDel');if(dl)confirmBtn(dl,async()=>{closeModal();await del('pacotes',x.id);toast('Pacote excluído')})})}
+
+/* ---- produtos & estoque ---- */
+const MVT={compra:'Compra',venda:'Venda',comanda:'Saída (comanda)',ajuste:'Ajuste'};
+V.estoque=()=>{const ps=arr('produtos').sort(byNome),mv=arr('movest').sort((a,b)=>String(b.data).localeCompare(String(a.data))||num(b.upd)-num(a.upd));
+ const qt=ps.reduce((s,p)=>s+num(p.qtd),0),pat=ps.reduce((s,p)=>s+num(p.qtd)*num(p.custo),0),low=ps.filter(p=>num(p.min)>0&&num(p.qtd)<=num(p.min));
+ return`<div class="head"><div><h1>Produtos &amp; Estoque</h1><p class="mut">Produtos que você vende ou usa, com compras, vendas e quantidade em estoque.</p></div><div class="acts"><button class="pri" data-act="novoprd">+ Produto</button></div></div>
+ ${tabsHtml('etab',E.tab,[['prod','Produtos'],['mov','Compras e vendas']])}
+ <div class="kpis"><div class="kpi"><small>Itens em estoque</small><b>${qt}</b></div><div class="kpi"><small>Patrimônio (custo)</small><b>${brl(pat)}</b></div><div class="kpi"><small>Abaixo do mínimo</small><b>${low.length}</b></div></div>
+ ${E.tab==='prod'?(ps.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Produto</th><th>Categoria</th><th class="num">Preço de venda</th><th class="num">Estoque</th><th class="num">Patrimônio</th><th></th></tr></thead><tbody>${ps.map(p=>{const lw=num(p.min)>0&&num(p.qtd)<=num(p.min);
+ return`<tr data-act="prd" data-v="${esc(p.id)}"><td><b>${esc(p.nome)}</b></td><td>${esc(p.cat||'')}</td><td class="num">${brl(num(p.precoVenda))}</td><td class="num">${lw?`<b style="color:#b23a48">${num(p.qtd)}</b> <small class="mut">mín. ${num(p.min)}</small>`:num(p.qtd)}</td><td class="num">${brl(num(p.qtd)*num(p.custo))}</td><td class="num"><button data-act="vend" data-v="${esc(p.id)}">Vender</button> <button data-act="comp" data-v="${esc(p.id)}">Comprar</button></td></tr>`}).join('')}</tbody></table></div>`:empty('Nenhum produto ainda. Cadastre os produtos que você vende ou usa nos atendimentos.'))
+ :(mv.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th class="num">Qtd.</th><th class="num">Valor</th><th>Cliente / forma</th></tr></thead><tbody>${mv.map(m=>`<tr><td>${fmtD(m.data)}</td><td><b>${esc(m.nome)}</b></td><td>${esc(MVT[m.tipo]||m.tipo)}</td><td class="num">${m.tipo==='compra'?'+':'−'}${num(m.qtd)}</td><td class="num">${brl(num(m.valor))}</td><td>${esc([m.clienteNome,m.tipo==='venda'?m.forma:''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table></div>`:empty('Nenhuma compra ou venda registrada.'))}`};
+function openProduto(p){const cats=[...new Set(arr('produtos').map(x=>x.cat).filter(Boolean))].sort();
+ formModal(p.id?'Produto':'Novo produto',[{k:'nome',l:'Nome',w:1},{k:'cat',l:'Categoria',list:'pcL'},{k:'precoVenda',l:'Preço de venda (R$)',t:'number',step:'0.01'},{k:'custo',l:'Custo (R$)',t:'number',step:'0.01'},{k:'qtd',l:'Quantidade em estoque',t:'number',def:0},{k:'min',l:'Avisar quando ficar com (mínimo)',t:'number',def:0}],p,'produtos',`<datalist id="pcL">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`)}
+function openMov(p,tipo){const venda=tipo==='venda';
+ modal(venda?'Vender produto':'Comprar para o estoque',`<p style="margin-bottom:12px"><b>${esc(p.nome)}</b> <span class="mut">· ${num(p.qtd)} em estoque</span></p>
+ <div class="g2">${fld('Quantidade',`<input id="mQ" type="number" min="1" value="1">`)}${fld(venda?'Preço unitário (R$)':'Custo unitário (R$)',`<input id="mU" type="number" step="0.01" min="0" inputmode="decimal" value="${num(venda?p.precoVenda:p.custo)||''}">`)}${fld('Data',`<input id="mD" type="date" value="${today()}">`)}
+ ${venda?fld('Forma de pagamento',`<select id="mF">${FORMAS.map(f=>opt(f,f,'PIX / Transferência')).join('')}</select>`):''}</div>
+ ${venda?fld('Cliente (opcional)',`<input id="mC" placeholder="Nome da cliente">`):`<label class="chk"><input type="checkbox" id="mDesp" checked> Lançar o valor em Despesas</label>`}
+ <p class="mut" id="mT" style="margin:6px 0"></p>
+ <div class="mfoot"><span></span><button class="ghost" data-close>Cancelar</button><button class="pri" id="mOk">${venda?'Registrar venda':'Registrar compra'}</button></div>`,box=>{
+ const q=s=>box.querySelector(s),upd=()=>{q('#mT').textContent='Total: '+brl(Math.max(1,num(g('mQ')))*num(g('mU')))};upd();q('#mQ').oninput=upd;q('#mU').oninput=upd;
+ q('#mOk').onclick=async()=>{const qt=Math.max(1,Math.round(num(g('mQ')))),u=num(g('mU')),dt=g('mD')||today(),tot=+(qt*u).toFixed(2);
+  if(venda&&qt>num(p.qtd)&&!q('#mOk').dataset.c){q('#mOk').dataset.c=1;q('#mOk').textContent='Estoque insuficiente. Vender mesmo assim?';return}
+  const cur=D.produtos.get(p.id)||p;const m={prodId:p.id,nome:p.nome,tipo,qtd:qt,valor:tot,data:dt};
+  if(venda){m.forma=g('mF');m.clienteNome=g('mC').trim()}
+  closeModal();await put('produtos',Object.assign({},cur,{qtd:num(cur.qtd)+(venda?-qt:qt)}));await put('movest',m);
+  if(!venda&&q('#mDesp').checked)await put('despesas',{nome:'Compra de estoque: '+p.nome,valor:tot,data:dt,cat:'Estoque',paga:true});
+  toast(venda?'Venda registrada':'Compra registrada')}})}
+
+/* ---- comissões (dentro de Profissionais) ---- */
+function comissoesHtml(){const mk=PC.mes,t=today(),ap=arr('agendamentos').filter(a=>a.tipo!=='bloqueio'&&ativo(a)&&String(a.data).startsWith(mk)&&a.data<=t);
+ const ps=arr('profissionais').sort((a,b)=>(+a.ordem||0)-(+b.ordem||0)||byNome(a,b));
+ const linhas=ps.map(p=>{const l=ap.filter(a=>a.prof===p.id),v=l.reduce((s,a)=>s+num(a.total),0),pg=l.reduce((s,a)=>s+pago(a),0);return{p,n:l.length,v,pg,c:v*num(p.comissao)/100}});
+ const tot=linhas.reduce((s,x)=>s+x.c,0);
+ return`<h2 style="margin-top:28px">Comissões</h2><div class="bar"><input type="month" id="pcMes" value="${mk}" aria-label="Mês" style="width:auto"><span class="sum" style="margin:0">Total a pagar <b>${brl(tot)}</b></span></div>
+ <div class="wrapT"><table class="tbl stack"><thead><tr><th>Profissional</th><th class="num">Atendimentos</th><th class="num">Faturado</th><th class="num">Recebido</th><th class="num">Comissão</th><th class="num">A pagar</th></tr></thead><tbody>${linhas.map(x=>`<tr><td><b>${esc(x.p.nome)}</b></td><td class="num">${x.n}</td><td class="num">${brl(x.v)}</td><td class="num">${brl(x.pg)}</td><td class="num">${num(x.p.comissao)?x.p.comissao+'%':'—'}</td><td class="num"><b>${brl(x.c)}</b></td></tr>`).join('')}</tbody></table></div>
+ <p class="mut" style="font-size:13.5px;margin-top:6px">A comissão é calculada sobre o valor dos atendimentos do mês até hoje (sem cancelados e faltas). Defina o percentual tocando no profissional.</p>`}
+
+/* ---- performance ---- */
+V.performance=()=>{const mk=PF.mes,[y,m]=mk.split('-').map(Number),pm=ymd(new Date(y,m-2,1)).slice(0,7),t=today();
+ const cl=arr('agendamentos').filter(a=>a.tipo!=='bloqueio'),inM=k=>cl.filter(a=>String(a.data).startsWith(k)),done=l=>l.filter(a=>ativo(a)&&a.data<=t);
+ const M=inM(mk),dM=done(M),dP=done(inM(pm)),fat=l=>l.reduce((s,a)=>s+num(a.total),0),fM=fat(dM),fP=fat(dP);
+ const falt=M.filter(a=>a.status==='faltou').length,canc=M.filter(a=>a.status==='cancelado').length,base=M.length||1;
+ const last=new Date(y,m,0).getDate();let cap=0;for(let d=1;d<=last;d++){const e=CFG.exp[new Date(y,m-1,d).getDay()];if(e&&e.on)cap+=Math.max(0,toMin(e.f)-toMin(e.i))}
+ const occ=cap?M.filter(ativo).reduce((s,a)=>s+Math.max(0,toMin(a.fim)-toMin(a.ini)),0)/(cap*Math.max(1,profsAg().length)):0;
+ const first=new Map();cl.filter(ativo).forEach(a=>{if(!a.clienteId)return;const f=first.get(a.clienteId);if(!f||a.data<f)first.set(a.clienteId,a.data)});
+ let novas=0,volt=0;new Set(dM.map(a=>a.clienteId).filter(Boolean)).forEach(id=>{String(first.get(id)).startsWith(mk)?novas++:volt++});
+ const dl=(a,b)=>b?`<small style="display:block;color:${a>=b?'var(--ok)':'#b23a48'}">${a>=b?'+':''}${Math.round((a-b)/b*100)}% vs mês anterior</small>`:'<small style="display:block" class="mut">sem mês anterior</small>';
+ const dow=[0,0,0,0,0,0,0];dM.forEach(a=>dow[parseD(a.data).getDay()]++);
+ const hrs={};dM.forEach(a=>{const h=String(a.ini).slice(0,2)+'h';hrs[h]=(hrs[h]||0)+1});
+ const sv={};dM.forEach(a=>(a.servicos||[]).forEach(s=>{sv[s.nome]=(sv[s.nome]||0)+1}));
+ const n=v=>String(v);
+ return`<div class="head"><div><p class="mut">Relatórios</p><h1>Performance</h1></div></div>
+ <div class="bar"><input type="month" id="pfMes" value="${mk}" aria-label="Mês" style="width:auto"></div>
+ <div class="kpis"><div class="kpi hero"><small>Faturado no mês</small><b>${brl(fM)}</b>${dl(fM,fP).replace('var(--ok)','#fff').replace('#b23a48','#fff')}</div><div class="kpi"><small>Atendimentos</small><b>${dM.length}</b>${dl(dM.length,dP.length)}</div><div class="kpi"><small>Ticket médio</small><b>${brl(dM.length?fM/dM.length:0)}</b></div><div class="kpi"><small>Ocupação da agenda</small><b>${Math.round(occ*100)}%</b></div>
+ <div class="kpi"><small>Clientes novas</small><b>${novas}</b></div><div class="kpi"><small>Clientes que voltaram</small><b>${volt}</b></div><div class="kpi"><small>Faltas</small><b>${falt}</b><small class="mut" style="display:block">${Math.round(falt/base*100)}% dos horários</small></div><div class="kpi"><small>Cancelamentos</small><b>${canc}</b></div></div>
+ <div class="cards2"><div class="card"><h2>Por dia da semana</h2>${rows(DOWL.map((d,i)=>[d,dow[i]]).filter(x=>x[1]),n)}</div>
+ <div class="card"><h2>Horários mais procurados</h2>${rows(Object.entries(hrs).sort((a,b)=>a[0].localeCompare(b[0])),n)}</div>
+ <div class="card"><h2>Serviços mais feitos</h2>${rows(Object.entries(sv).sort((a,b)=>b[1]-a[1]).slice(0,10),n)}</div></div>
+ <p class="mut" style="font-size:13.5px;margin-top:4px">A ocupação compara as horas agendadas com as horas do seu expediente no mês (Configurações).</p>`};
+
+/* ---- melhores clientes ---- */
+V.melhores=()=>{const t=today(),de=MC.per==='tudo'?'0000':addDays(t,-30*+MC.per),by=new Map();
+ const gk=(id,nome)=>{const k=id||'n:'+norm(nome);let o=by.get(k);if(!o){o={id,nome,v:0,n:0,last:''};by.set(k,o)}return o};
+ arr('agendamentos').filter(a=>a.tipo!=='bloqueio'&&ativo(a)&&a.data<=t&&a.data>=de).forEach(a=>{const o=gk(a.clienteId,a.clienteNome);o.n++;if(a.data>o.last)o.last=a.data});
+ allPays().filter(p=>p.d&&p.d>=de&&p.d<=t&&p.f!=='Cortesia').forEach(p=>{gk(p.a.clienteId,p.a.clienteNome).v+=p.v});
+ const l=[...by.values()].filter(o=>o.v>0||o.n>0).sort((a,b)=>b.v-a.v||b.n-a.n).slice(0,50);
+ const pers=[['3','3 meses'],['6','6 meses'],['12','12 meses'],['tudo','Desde o início']];
+ return`<div class="head"><div><p class="mut">Relatórios</p><h1>Melhores Clientes</h1></div></div>
+ <div class="bar"><div class="seg">${pers.map(([k,v])=>`<button data-act="mcper" data-v="${k}" class="${MC.per===k?'on':''}">${v}</button>`).join('')}</div></div>
+ ${l.length?`<div class="wrapT"><table class="tbl stack"><thead><tr><th class="num">#</th><th>Cliente</th><th class="num">Visitas</th><th class="num">Total pago</th><th class="num">Ticket médio</th><th>Último atendimento</th><th></th></tr></thead><tbody>${l.map((o,i)=>{const c=o.id&&D.clientes.get(o.id),w=c?waHref(c.tel):'';
+ return`<tr${c?` data-act="cli" data-v="${esc(c.id)}"`:''}><td class="num">${i+1}</td><td><b>${esc(o.nome||'Sem nome')}</b></td><td class="num">${o.n}</td><td class="num"><b>${brl(o.v)}</b></td><td class="num">${brl(o.n?o.v/o.n:0)}</td><td>${o.last?fmtD(o.last):''}</td><td class="num">${w?`<a class="btn wa" href="${w}" target="_blank" rel="noopener">WhatsApp</a>`:''}</td></tr>`}).join('')}</tbody></table></div>`:empty('Ainda não há atendimentos pagos neste período.')}`};
+
+/* ---- sua página & link ---- */
+V.pagina=()=>{const div=`Agende seu horário comigo pelo link 💖 Escolha o serviço, o dia e o horário e me mande o pedido pelo WhatsApp: ${PAGE_URL}`;
+ return`<div class="head"><div><h1>Sua Página &amp; Link Online</h1><p class="mut">A página onde as clientes escolhem serviço, dia e horário e te mandam o pedido no WhatsApp.</p></div></div>
+ <div class="card"><h2>Seu link</h2><p style="word-break:break-all;font-weight:600;color:var(--deep)">${esc(PAGE_URL)}</p>
+ <div class="mfoot"><button data-act="cplink">Copiar link</button><a class="btn" href="${esc(PAGE_URL)}" target="_blank" rel="noopener">Ver como cliente</a><a class="btn pri" href="${esc(PAGE_URL)}?editar" target="_blank" rel="noopener">Editar horários e página</a></div></div>
+ <div class="card"><h2>Como usar</h2><ol style="margin:0;padding-left:20px;line-height:1.9">
+ <li>Toque em <b>Editar horários e página</b>. A página abre já no modo de edição (só para você).</li>
+ <li>Libere os horários livres de cada dia: todos os serviços, só maquiagem ou só sobrancelha.</li>
+ <li>Em <b>Serviços e valores</b>, ajuste preços e serviços que aparecem para as clientes.</li>
+ <li>Em <b>Página de bio</b> (ou no botão <b>Editar minha página</b>, na primeira tela), coloque sua foto, frase, Instagram, endereço e a cor de fundo.</li>
+ <li>Toque em <b>Publicar alterações</b>.</li>
+ <li>Coloque o link na bio do Instagram. Os horários que você marca aqui na agenda somem sozinhos da página.</li></ol></div>
+ <div class="card"><h2>Mensagem para divulgar</h2><p class="mut" style="white-space:pre-wrap">${esc(div)}</p><div class="mfoot"><button data-act="cpdiv">Copiar mensagem</button></div></div>`};
+
+/* ---- ajuda ---- */
+V.ajuda=()=>{const fq=[
+ ['Como agendo uma cliente?','Na Agenda, toque num horário vazio ou em "+ Agendar". Busque a cliente pelo nome ou telefone (se não existir, ela é cadastrada ao salvar), escolha os serviços e salve. O fim e o valor são calculados pelos serviços.'],
+ ['Como bloqueio um horário para mim?','Ao agendar, escolha a aba "Bloqueio / compromisso" e escreva o que é (Treino, almoço, folga). Ele fica listrado na agenda e não conta como atendimento.'],
+ ['Como repito um horário toda semana?','Ao criar o agendamento ou o bloqueio, escolha em "Repetir" (toda semana, a cada 2 ou 4 semanas, ou todo mês) e quantas vezes. Para mudar ou apagar a série depois, abra um dos horários e use "Aplicar às próximas" ou "Excluir esta e as próximas".'],
+ ['Como mando os lembretes?','Na Agenda, toque em "🔔 Lembretes de amanhã". Aparecem todos os atendimentos do dia seguinte: toque em "Enviar lembrete" em cada um e, quando a cliente responder, em "Confirmado ✓". Dentro de cada agendamento também tem o botão "🔔 Lembrete".'],
+ ['Como mando o recibo?','No agendamento ou na comanda, depois de lançar o pagamento, toque em "Enviar recibo no WhatsApp". Abre a conversa da cliente com o comprovante pronto: serviços, valores, pagamentos e saldo.'],
+ ['Como lanço um pagamento?','Abra o agendamento, escolha a forma e toque em "Lançar". Pode lançar parte agora e o resto depois. O que falta aparece em Cobranças.'],
+ ['Para que serve a Comanda?','Para somar numa conta só os serviços, produtos e pacotes de uma cliente. Ao fechar, os produtos saem do estoque e os pacotes vão para a ficha dela.'],
+ ['Como funcionam os pacotes?','Crie o pacote em Serviços & Pacotes, venda pela comanda (botão Vender) e, a cada sessão feita, abra a ficha da cliente e toque em "Usar 1".'],
+ ['Como mando mensagem pronta?','No agendamento, na ficha da cliente ou nas listas de Clientes, escolha a mensagem e toque em WhatsApp. O nome, o dia e o horário entram sozinhos.'],
+ ['Como trago minhas clientes do MinhaAgenda?','No MinhaAgenda, vá em Clientes, toque em Exportar e salve o arquivo. Aqui, em Clientes, toque em Importar e escolha o arquivo.'],
+ ['Meus dados ficam salvos?','Sim, na nuvem, e aparecem em qualquer aparelho onde você abrir o BelezaJá. Em Configurações você também pode copiar um backup.']];
+ return`<div class="head"><div><h1>Ajuda</h1><p class="mut">Respostas rápidas para o dia a dia.</p></div></div>
+ <div class="faq">${fq.map(([q,a])=>`<details class="card"><summary>${q}</summary><p class="mut" style="margin-top:8px">${a}</p></details>`).join('')}</div>`};
+
+/* ---- ações e campos ---- */
+Object.assign(H,{lembretes:()=>openLembretes(),ktab:v=>{K.tab=v;render()},novacom:()=>openComanda({}),com:v=>{const c=D.comandas.get(v);c&&openComanda(c)},
+ stab:v=>{S2.tab=v;render()},novopac:()=>openPacote({}),pac:v=>{const p=D.pacotes.get(v);p&&openPacote(p)},
+ vendpac:v=>{const p=D.pacotes.get(v);p&&openComanda({itens:[{t:'k',id:p.id,nome:p.nome,qtd:1,preco:num(p.preco)}]})},
+ pccli:v=>{const c=D.clientes.get(v);c&&openCliente(c)},
+ etab:v=>{E.tab=v;render()},novoprd:()=>openProduto({}),prd:v=>{const p=D.produtos.get(v);p&&openProduto(p)},
+ vend:v=>{const p=D.produtos.get(v);p&&openMov(p,'venda')},comp:v=>{const p=D.produtos.get(v);p&&openMov(p,'compra')},
+ mcper:v=>{MC.per=v;render()},cplink:()=>copy(PAGE_URL,'Link copiado'),
+ cpdiv:()=>copy(`Agende seu horário comigo pelo link 💖 Escolha o serviço, o dia e o horário e me mande o pedido pelo WhatsApp: ${PAGE_URL}`,'Mensagem copiada')});
+$('#main').addEventListener('change',e=>{const t=e.target,v=t.value;if(t.id==='pcMes'&&v){PC.mes=v;render()}if(t.id==='pfMes'&&v){PF.mes=v;render()}});
+
+addEventListener('hashchange',()=>{view=location.hash.slice(1)||'agenda';render();window.scrollTo(0,0)});
+setInterval(()=>{if(view==='agenda'&&$('#modal').hidden)sched()},60000);
+
+{const sh=$('#sheet');$('#sheetNav').innerHTML=document.querySelector('aside nav').innerHTML;
+ const fecha=()=>{sh.hidden=true};$('#maisBtn').onclick=()=>{sh.hidden=false};$('#sheetX').onclick=fecha;
+ sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('#sheetNav a'))fecha()});}
+render();init();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
