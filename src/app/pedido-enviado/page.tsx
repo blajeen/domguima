@@ -29,7 +29,7 @@ export default async function OrderSentPage({ searchParams }: { searchParams: Pr
       </h1>
       <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-ink-600">
         {siteOrder
-          ? `Recebemos sua solicitação${params.numero ? ` ${params.numero}` : ""} pelo site. O dono da Dom Guima vai conferir os dados e entrar em contato para confirmar o pedido.`
+          ? `Recebemos sua solicitação${params.numero ? ` ${params.numero}` : ""} pelo site. A equipe da Dom Guima vai conferir os dados e entrar em contato para confirmar o pedido.`
           : "Abrimos uma conversa no WhatsApp com o resumo do seu pedido. Se a janela não abriu, é só clicar no botão abaixo: o resumo continua lá."}
       </p>
       <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-600">

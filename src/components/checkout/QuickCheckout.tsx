@@ -193,7 +193,7 @@ export function QuickCheckout() {
                     checked={sellerId === contact.id}
                     onChange={() => setSellerId(contact.id)}
                     title={contact.name}
-                    text={`${contact.role} · ${contact.display}`}
+                    text={contact.display}
                   />
                 ))}
               </div>

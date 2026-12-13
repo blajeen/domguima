@@ -494,7 +494,7 @@ export function Checkout() {
             <div className="mt-5 rounded-card border border-fio bg-papel p-4">
               <p className="text-sm font-bold text-grafite-900">Pedido pelo site</p>
               <p className="mt-1 text-xs leading-relaxed text-ink-700">
-                Enviamos sua solicitação para a Dom Guima. O dono entra em contato pelo WhatsApp para confirmar o pedido, o frete, o pagamento e avisar quando ele for enviado.
+                Enviamos sua solicitação para a Dom Guima. A equipe entra em contato pelo WhatsApp para confirmar o pedido, o frete, o pagamento e avisar quando ele for enviado.
               </p>
             </div>
 

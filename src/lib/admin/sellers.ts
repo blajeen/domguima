@@ -43,7 +43,7 @@ export const UNLINKED_LOGIN_HINT = "Este login ainda não está vinculado a um a
  */
 export function defaultSellers(): SellerRecord[] {
   return [
-    { id: OWNER_SELLER_ID, name: "Juliano", role_label: "Dono da loja", whatsapp_number: null, whatsapp_display: "", receives_leads: true, active: true, sort_order: 0 },
+    { id: OWNER_SELLER_ID, name: "Juliano", role_label: "Vendedor", whatsapp_number: null, whatsapp_display: "", receives_leads: true, active: true, sort_order: 0 },
     { id: "gabriel", name: "Gabriel", role_label: "Vendedor", whatsapp_number: "5534998648425", whatsapp_display: "(34) 99864-8425", receives_leads: true, active: true, sort_order: 1 },
   ];
 }

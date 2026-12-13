@@ -87,7 +87,7 @@ export interface WhatsappContact {
  * (que o painel pode trocar); o segundo foi informado pelo lojista em 11/09/2026.
  */
 export const whatsappContacts: readonly WhatsappContact[] = [
-  { id: "juliano", name: "Juliano", role: "Dono da loja", number: whatsapp.number, display: whatsapp.display },
+  { id: "juliano", name: "Juliano", role: "Vendedor", number: whatsapp.number, display: whatsapp.display },
   { id: "gabriel", name: "Gabriel", role: "Vendedor", number: "5534998648425", display: "(34) 99864-8425" },
 ];
 

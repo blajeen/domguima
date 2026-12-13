@@ -161,7 +161,8 @@ function ContactDialog({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-base font-semibold leading-snug text-grafite-900">{contact.name}</span>
-                    <span className="block text-sm leading-snug text-ink-600">{contact.role}</span>
+                    {/* Sem o cargo (dono, 13/12/2026): "Dono da loja" fazia todo
+                        cliente querer fechar só com ele. Só nome e número. */}
                     <span className="block text-sm leading-snug tabular-nums text-ink-600">{contact.display}</span>
                   </span>
                   {/* O verde marca a ação: a linha inteira é o link. Mesma marca
