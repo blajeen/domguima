@@ -29,8 +29,12 @@ export function contactsFor(primary: { whatsappNumber?: string; whatsappDisplay?
   }));
 }
 
-/** "5534998648425" → "(34) 99864-8425"; numero fora do padrao brasileiro volta como esta. */
-function internationalDisplay(number: string): string {
+/**
+ * "5534998648425" → "(34) 99864-8425"; numero fora do padrao brasileiro volta
+ * como esta. O cliente ve todos os atendentes no mesmo formato (dono,
+ * 13/12/2026), seja qual for o texto gravado no painel.
+ */
+export function internationalDisplay(number: string): string {
   const digits = onlyDigits(number);
   const nacional = digits.startsWith("55") && (digits.length === 12 || digits.length === 13) ? digits.slice(2) : digits;
   return nacional.length === 10 || nacional.length === 11 ? formatPhone(nacional) : digits;

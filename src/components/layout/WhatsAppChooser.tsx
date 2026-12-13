@@ -10,7 +10,7 @@ import { useDialogoModal } from "@/components/ui/useDialogoModal";
 import { useVidroParado } from "@/components/ui/useVidroParado";
 import type { WhatsappContact } from "@/config/site";
 import type { LeadKind } from "@/lib/admin/types";
-import { atendimentoLink } from "@/lib/services/whatsapp";
+import { atendimentoLink, internationalDisplay } from "@/lib/services/whatsapp";
 import { useAttendants } from "@/lib/store/attendants";
 
 interface WhatsAppChooserProps {
@@ -163,7 +163,7 @@ function ContactDialog({
                     <span className="block text-base font-semibold leading-snug text-grafite-900">{contact.name}</span>
                     {/* Sem o cargo (dono, 13/12/2026): "Dono da loja" fazia todo
                         cliente querer fechar só com ele. Só nome e número. */}
-                    <span className="block text-sm leading-snug tabular-nums text-ink-600">{contact.display}</span>
+                    <span className="block text-sm leading-snug tabular-nums text-ink-600">{internationalDisplay(contact.number)}</span>
                   </span>
                   {/* O verde marca a ação: a linha inteira é o link. Mesma marca
                       da linha de contato da página de produto. */}

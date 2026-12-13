@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
-import { ATENDIMENTO_ROUTE, atendimentoFields, quickCartMessage } from "@/lib/services/whatsapp";
+import { ATENDIMENTO_ROUTE, atendimentoFields, internationalDisplay, quickCartMessage } from "@/lib/services/whatsapp";
 import { useAttendants } from "@/lib/store/attendants";
 import { useParcelamento } from "@/lib/store/parcelamento";
 import { lineKey, useCart } from "@/lib/store/cart";
@@ -193,7 +193,7 @@ export function QuickCheckout() {
                     checked={sellerId === contact.id}
                     onChange={() => setSellerId(contact.id)}
                     title={contact.name}
-                    text={contact.display}
+                    text={internationalDisplay(contact.number)}
                   />
                 ))}
               </div>
