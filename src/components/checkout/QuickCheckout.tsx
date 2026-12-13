@@ -1,22 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
 import { ATENDIMENTO_ROUTE, atendimentoFields, quickCartMessage } from "@/lib/services/whatsapp";
 import { useAttendants } from "@/lib/store/attendants";
+import { useParcelamento } from "@/lib/store/parcelamento";
 import { lineKey, useCart } from "@/lib/store/cart";
 import { CartTotals } from "@/components/cart/CartTotals";
 import { TabelaDeParcelas } from "@/components/product/TabelaDeParcelas";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Button, textLinkStyles } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { campoStyles } from "@/components/ui/campo";
 import { Icon } from "@/components/ui/Icon";
 import { PriceTag } from "@/components/ui/PriceTag";
 
-type DeliveryChoice = "local" | "combinar";
+type DeliveryChoice = "local" | "retirada" | "outra";
+type PaymentChoice = "" | "pix" | "dinheiro" | "cartao";
+
+const RECEBIMENTO: Record<DeliveryChoice, string> = {
+  local: "Entrega em Uberlândia",
+  retirada: "Retirada no Santa Mônica",
+  outra: "Outra cidade (frete a combinar)",
+};
 
 export function QuickCheckout() {
   const router = useRouter();
@@ -30,6 +37,13 @@ export function QuickCheckout() {
   const [delivery, setDelivery] = useState<DeliveryChoice>("local");
   const [sellerId, setSellerId] = useState(sellers[0]?.id ?? "");
   const [neighborhood, setNeighborhood] = useState("");
+  const [payment, setPayment] = useState<PaymentChoice>("");
+  const { anunciarAte } = useParcelamento();
+  const PAGAMENTO: Record<Exclude<PaymentChoice, "">, string> = {
+    pix: "Pix",
+    dinheiro: "Dinheiro",
+    cartao: `Cartão (até ${anunciarAte}x, com taxa)`,
+  };
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -58,8 +72,9 @@ export function QuickCheckout() {
     subtotal,
     {
       name: name.trim(),
-      delivery: delivery === "local" ? "Entrega em Uberlândia" : "Retirada ou entrega a combinar",
-      neighborhood: neighborhood.trim(),
+      delivery: RECEBIMENTO[delivery],
+      neighborhood: delivery === "local" ? neighborhood.trim() : "",
+      payment: payment ? PAGAMENTO[payment] : "",
       notes: notes.trim(),
     },
   );
@@ -86,7 +101,7 @@ export function QuickCheckout() {
         items={[
           { label: "Início", href: "/" },
           { label: "Carrinho", href: "/carrinho" },
-          { label: "Pedido rápido" },
+          { label: "Finalizar no WhatsApp" },
         ]}
         siteUrl={site.url}
       />
@@ -95,10 +110,10 @@ export function QuickCheckout() {
           vendedor combina o resto. */}
       <div className="mt-4 max-w-2xl">
         <h1 className="text-balance text-titulo-lg font-bold text-grafite-900 sm:text-4xl">
-          Finalização rápida
+          Finalizar no WhatsApp
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-600">
-          Ideal para quem está em Uberlândia. Informe apenas seu nome e envie o carrinho; entrega, pagamento e demais detalhes são combinados diretamente com o vendedor.
+          Informe seu nome e como quer receber. O WhatsApp abre com o seu pedido já escrito: é só enviar para a Dom Guima confirmar.
         </p>
       </div>
 
@@ -124,7 +139,7 @@ export function QuickCheckout() {
         ))}
         <div className="rounded-card border border-fio bg-white p-5 sm:p-6">
           <h2 className="text-lg font-bold text-grafite-900">Só o essencial</h2>
-          <p className="mt-1 text-sm text-ink-500">Sem cadastro, CPF, endereço completo ou dados de cartão.</p>
+          <p className="mt-1 text-sm text-ink-500">Sem cadastro, sem CPF e sem dados de cartão.</p>
 
           <label className="mt-5 block text-sm font-semibold text-ink-700">
             Seu nome <span className="text-promo">*</span>
@@ -142,20 +157,27 @@ export function QuickCheckout() {
 
           <fieldset className="mt-5">
             <legend className="text-sm font-semibold text-ink-700">Como prefere receber?</legend>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
               <Choice
                 name="delivery"
                 checked={delivery === "local"}
                 onChange={() => setDelivery("local")}
                 title="Entrega em Uberlândia"
-                text="Informe só o bairro, se quiser."
+                text="Pronta entrega. Informe o bairro."
               />
               <Choice
                 name="delivery"
-                checked={delivery === "combinar"}
-                onChange={() => setDelivery("combinar")}
-                title="Combinar com o vendedor"
-                text="Retirada ou outra forma."
+                checked={delivery === "retirada"}
+                onChange={() => setDelivery("retirada")}
+                title="Retirada no Santa Mônica"
+                text="Combinamos o horário."
+              />
+              <Choice
+                name="delivery"
+                checked={delivery === "outra"}
+                onChange={() => setDelivery("outra")}
+                title="Outra cidade"
+                text="Frete e prazo pelo WhatsApp."
               />
             </div>
           </fieldset>
@@ -178,15 +200,36 @@ export function QuickCheckout() {
             </fieldset>
           )}
 
-          <label className="mt-5 block text-sm font-semibold text-ink-700">
-            Bairro <span className="font-normal text-ink-500">(opcional)</span>
-            <input
-              value={neighborhood}
-              onChange={(event) => setNeighborhood(event.target.value)}
-              placeholder="Ex.: Santa Mônica"
-              className={`mt-2 ${campoStyles}`}
-            />
-          </label>
+          {delivery === "local" && (
+            <label className="mt-5 block text-sm font-semibold text-ink-700">
+              Bairro <span className="font-normal text-ink-500">(opcional)</span>
+              <input
+                value={neighborhood}
+                onChange={(event) => setNeighborhood(event.target.value)}
+                placeholder="Ex.: Santa Mônica"
+                autoComplete="address-level3"
+                className={`mt-2 ${campoStyles}`}
+              />
+            </label>
+          )}
+
+          <fieldset className="mt-5">
+            <legend className="text-sm font-semibold text-ink-700">
+              Forma de pagamento <span className="font-normal text-ink-500">(opcional)</span>
+            </legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {(Object.keys(PAGAMENTO) as Array<Exclude<PaymentChoice, "">>).map((opcao) => (
+                <Choice
+                  key={opcao}
+                  name="payment"
+                  checked={payment === opcao}
+                  onChange={() => setPayment(opcao)}
+                  title={opcao === "cartao" ? "Cartão" : PAGAMENTO[opcao]}
+                  text={opcao === "cartao" ? `Até ${anunciarAte}x, com taxa.` : "À vista, sem taxa."}
+                />
+              ))}
+            </div>
+          </fieldset>
 
           <label className="mt-5 block text-sm font-semibold text-ink-700">
             Observação <span className="font-normal text-ink-500">(opcional)</span>
@@ -203,10 +246,10 @@ export function QuickCheckout() {
 
           <Button type="submit" variant="whatsapp" size="lg" fullWidth className="mt-5">
             <Icon name="whatsapp" />
-            Enviar pedido ao vendedor
+            Finalizar no WhatsApp
           </Button>
           <p className="mt-3 text-center text-xs leading-relaxed text-ink-500">
-            O WhatsApp abrirá com os produtos e valores já preenchidos. Nenhuma cobrança é feita pelo site.
+            O WhatsApp abre com os produtos e valores já preenchidos. Nenhuma cobrança é feita pelo site.
           </p>
         </div>
 
@@ -239,17 +282,12 @@ export function QuickCheckout() {
             <CartTotals
               subtotal={subtotal}
               savings={savings}
-              shipping="Combinado com o vendedor"
+              shipping="Combinado no WhatsApp"
               showSubtotal={false}
             />
             {/* Aqui não há escolha de pagamento: as parcelas ficam à mão,
                 recolhidas, para o cliente já chegar ao vendedor sabendo. */}
             <TabelaDeParcelas cents={subtotal} rotulo="Parcelas no cartão (sem o frete)" className="mt-3" />
-          </div>
-          <div className="mt-3 text-center">
-            <Link href="/checkout" className={textLinkStyles}>
-              Prefiro o checkout completo
-            </Link>
           </div>
         </aside>
       </form>

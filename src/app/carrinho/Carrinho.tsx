@@ -74,18 +74,14 @@ export function Carrinho() {
               <CartTotals
                 subtotal={subtotal}
                 savings={savings}
-                shipping="Calculado na próxima etapa"
+                shipping="Combinado no WhatsApp"
               />
 
               {/* O pedido rápido termina no WhatsApp do vendedor: por isso o verde. */}
               <ButtonLink href="/checkout/rapido" variant="whatsapp" size="lg" fullWidth className="mt-5">
-                Finalizar rápido com vendedor
+                Finalizar no WhatsApp
               </ButtonLink>
-              <p className="mt-2 text-center text-xs leading-relaxed text-ink-500">Só seu nome. Ideal para entrega em Uberlândia.</p>
-
-              <ButtonLink href="/checkout" variant="secundario" fullWidth className="mt-3">
-                Checkout completo
-              </ButtonLink>
+              <p className="mt-2 text-center text-xs leading-relaxed text-ink-500">Só seu nome. Entrega em Uberlândia ou retirada no Santa Mônica.</p>
 
               <ButtonLink href="/" variant="fantasma" size="sm" fullWidth className="mt-2">
                 Continuar comprando

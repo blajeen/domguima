@@ -19,7 +19,6 @@ import {
   lookupCep,
 } from "@/lib/services/shipping";
 import { lineKey, useCart } from "@/lib/store/cart";
-import type { TaxasDoCartao } from "@/lib/catalog/parcelamento";
 import { useParcelamento } from "@/lib/store/parcelamento";
 import { lerOrigem } from "@/lib/store/origem-storage";
 import {
@@ -76,7 +75,7 @@ type Errors = Partial<Record<keyof FormState, string>>;
 export function Checkout() {
   const router = useRouter();
   const { items, ready, subtotal, savings, clear } = useCart();
-  const { taxas } = useParcelamento();
+  const { anunciarAte } = useParcelamento();
 
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -379,12 +378,12 @@ export function Checkout() {
             <div className="rounded-card border border-fio bg-papel p-4">
               <p className="flex items-center gap-2 text-sm font-semibold text-grafite-900">
                 <Icon name="caminhao" size={18} className="text-ink-500" />
-                Frete a combinar
+                Pronta entrega em Uberlândia
               </p>
               <p className="mt-1 text-sm leading-relaxed text-ink-600">
-                O cálculo automático de frete ainda não está ativo. Assim que
-                recebermos o pedido, confirmamos o valor e o prazo pelo WhatsApp,
-                antes de qualquer cobrança.
+                Em Uberlândia combinamos o dia da entrega pelo WhatsApp, ou a
+                retirada no bairro Santa Mônica. Para outras cidades, informamos
+                o frete e o prazo pelo WhatsApp.
               </p>
             </div>
 
@@ -396,7 +395,7 @@ export function Checkout() {
                 Escolha uma preferência. A Dom Guima confirma o valor final e a forma de pagamento pelo WhatsApp antes de qualquer cobrança.
               </p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {paymentOptions(isUberlandia(form.city), taxas).map((option) => (
+                {paymentOptions(isUberlandia(form.city), anunciarAte).map((option) => (
                   <label
                     key={option.value}
                     className={`flex cursor-pointer items-start gap-3 rounded-control border p-3 text-sm transition-colors duration-(--duracao-toque) ${form.paymentMethod === option.value ? "border-grafite-900 bg-papel text-grafite-900" : "border-ink-200 hover:border-grafite-700"}`}
@@ -528,25 +527,19 @@ export function Checkout() {
   );
 }
 
-function paymentOptions(isLocal: boolean, taxas: TaxasDoCartao): Array<{ value: OrderPaymentMethod; label: string; description: string }> {
+/**
+ * Só as formas que a loja aceita: Pix, dinheiro ou cartão (dono, 06/12/2026).
+ * Sem boleto: a loja não trabalha com boleto. Fora de Uberlândia o pagamento
+ * fica a combinar, junto com o frete.
+ */
+function paymentOptions(isLocal: boolean, anunciarAte: number): Array<{ value: OrderPaymentMethod; label: string; description: string }> {
   const options: Array<{ value: OrderPaymentMethod; label: string; description: string }> = [
-    { value: "pix", label: ORDER_PAYMENT_METHOD_LABELS.pix, description: "A loja envia os dados pelo WhatsApp." },
-    { value: "credit_card", label: ORDER_PAYMENT_METHOD_LABELS.credit_card, description: descricaoDoCredito(taxas) },
-    { value: "debit_card", label: ORDER_PAYMENT_METHOD_LABELS.debit_card, description: "Disponibilidade confirmada pela loja." },
-    { value: "boleto", label: ORDER_PAYMENT_METHOD_LABELS.boleto, description: "A combinar com a Dom Guima." },
-    { value: "to_confirm", label: ORDER_PAYMENT_METHOD_LABELS.to_confirm, description: "Decidimos junto com frete e prazo." },
+    { value: "pix", label: ORDER_PAYMENT_METHOD_LABELS.pix, description: "À vista, sem taxa." },
+    { value: "credit_card", label: ORDER_PAYMENT_METHOD_LABELS.credit_card, description: `Em até ${anunciarAte}x, com a taxa da maquininha.` },
   ];
-  if (isLocal) options.splice(4, 0, { value: "cash_on_delivery", label: ORDER_PAYMENT_METHOD_LABELS.cash_on_delivery, description: "Exclusivo para entregas em Uberlândia." });
+  if (isLocal) options.push({ value: "cash_on_delivery", label: "Dinheiro", description: "À vista, sem taxa." });
+  else options.push({ value: "to_confirm", label: ORDER_PAYMENT_METHOD_LABELS.to_confirm, description: "Combinamos junto com o frete." });
   return options;
-}
-
-/** A opção de crédito diz até quantas vezes a tabela vai, e se a última tem taxa. */
-function descricaoDoCredito(taxas: TaxasDoCartao): string {
-  if (taxas.length < 2) return "Combinamos a cobrança com você.";
-  const ultima = taxas[taxas.length - 1];
-  return ultima === 0
-    ? `Em até ${taxas.length}x sem juros.`
-    : `Em até ${taxas.length}x, com a taxa da maquininha.`;
 }
 
 function isUberlandia(city: string): boolean {

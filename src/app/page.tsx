@@ -75,7 +75,7 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* Cidade, CNPJ e as notas com data, numa linha, logo abaixo do topo. */}
+      {/* Pronta entrega, retirada, produto novo e as notas, logo abaixo do topo. */}
       <TrustBar />
 
       {/* O ritmo varia entre as seções: cartazes de preço grande (ofertas),
@@ -83,9 +83,11 @@ export default async function HomePage() {
           curtos e específicos, sem rótulo acima nem subtítulo. Nenhuma foto
           daqui tem prioridade: a única da home é o 1º slide do banner. */}
       <div className="site-shell space-y-12 py-9 sm:space-y-14 sm:py-12">
-        <CategoryStrip />
-
+        {/* Ofertas antes das categorias: no celular a lista de categorias
+            ocupava duas telas antes do primeiro produto. */}
         {mostraOfertas && <VitrineGrade products={offers} title={temporada ? TEMPORADAS[temporada].titulo : "Ofertas da semana"} href="/ofertas" repetidos={repetidos} />}
+
+        <CategoryStrip />
 
         {/* Sem o selo "Só na Dom Guima" em cada card: o título da seção já diz isso. */}
         <ProductCarousel products={exclusiveProducts.map(product => ({ ...product, isExclusive: false }))} title="Exclusivos Dom Guima" repetidos={repetidos} />

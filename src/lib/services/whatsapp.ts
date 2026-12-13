@@ -137,6 +137,8 @@ export interface QuickOrderDetails {
   name: string;
   delivery: string;
   neighborhood?: string;
+  /** Forma de pagamento que o cliente prefere (Pix, dinheiro ou cartão). */
+  payment?: string;
   notes?: string;
 }
 
@@ -145,7 +147,7 @@ export function quickCartMessage(lines: CartLine[], total: number, details: Quic
     .map((line) => `• ${line.quantity}x ${line.name} — ${formatPrice(line.price * line.quantity)}`)
     .join("\n");
   return [
-    "*PEDIDO RÁPIDO — SITE DOM GUIMA*",
+    "*PEDIDO PELO SITE — DOM GUIMA*",
     "",
     `Cliente: ${details.name}`,
     `Recebimento: ${details.delivery}`,
@@ -155,9 +157,10 @@ export function quickCartMessage(lines: CartLine[], total: number, details: Quic
     items,
     "",
     `*Total dos produtos: ${formatPrice(total)}*`,
+    details.payment ? `Pagamento: ${details.payment}` : "",
     details.notes ? `Observação: ${details.notes}` : "",
     "",
-    "Aguardo a confirmação da disponibilidade, entrega e forma de pagamento.",
+    "Pode confirmar meu pedido?",
   ].filter(Boolean).join("\n");
 }
 

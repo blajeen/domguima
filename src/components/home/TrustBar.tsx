@@ -1,32 +1,23 @@
-import { company } from "@/config/site";
-import { loadPublicStoreSettings } from "@/lib/catalog/database";
 import { reputacaoDaLoja, type CanalReputacao } from "@/lib/catalog/reputacao";
-import { formatDate, formatNota } from "@/lib/utils/format";
+import { formatNota } from "@/lib/utils/format";
 
 /**
- * Faixa de confiança: uma linha de texto com dados que dá para conferir
- * (cidade e CNPJ de config/site, notas do Google e da Shopee com a data da
- * consulta). Sem ícone em quadrado nem selo genérico ("Atendimento próximo",
- * "Dados protegidos"), que serviam para qualquer loja.
+ * Faixa de confiança, logo abaixo do banner: primeiro o que faz o cliente
+ * comprar da Dom Guima (pronta entrega, retirada, produto novo com nota),
+ * depois as notas do Google e da Shopee. A data da consulta das notas fica na
+ * seção de avaliações, mais abaixo; aqui ela fazia a faixa parecer velha.
+ * Cidade e CNPJ continuam no rodapé.
  */
 export async function TrustBar() {
-  const [settings, { google, shopee }] = await Promise.all([loadPublicStoreSettings(), reputacaoDaLoja()]);
-  const cnpj = settings.cnpj || company.cnpj;
-  // A data de abertura é a do CNPJ de config/site. Se o painel trocar o CNPJ,
-  // a data deixa de valer para ele e sai da frase.
-  const mesmoCnpj = soDigitos(cnpj) === soDigitos(company.cnpj);
+  const { google, shopee } = await reputacaoDaLoja();
 
   return (
-    <section aria-label="Dados da loja" className="border-y border-fio bg-white">
-      {/* Uma linha só, com "·" entre os dados, a partir do sm. No celular a
-          linha não cabe: cada dado vai numa linha, sem o ponto, que cairia no
-          começo das linhas quebradas. */}
-      <ul className="site-shell grid gap-1 py-3 text-apoio text-ink-600 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:[&>li+li]:before:mr-3 sm:[&>li+li]:before:text-ink-400 sm:[&>li+li]:before:content-['·']">
-        <li>{company.cityState}</li>
-        <li>
-          CNPJ <span className="tabular-nums">{cnpj}</span>
-          {mesmoCnpj && `, aberto em ${mesAno(company.openedAt)}`}
-        </li>
+    <section aria-label="Por que comprar na Dom Guima" className="border-y border-fio bg-white">
+      {/* No celular, duas colunas curtas; a partir do sm, uma linha com "·". */}
+      <ul className="site-shell grid grid-cols-2 gap-x-3 gap-y-1.5 py-3 text-apoio text-ink-600 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:[&>li+li]:before:mr-3 sm:[&>li+li]:before:text-ink-400 sm:[&>li+li]:before:content-['·']">
+        <li><strong className="font-semibold text-grafite-900">Pronta entrega</strong> em Uberlândia</li>
+        <li>Retirada no <strong className="font-semibold text-grafite-900">Santa Mônica</strong></li>
+        <li className="col-span-2 sm:col-span-1"><strong className="font-semibold text-grafite-900">Novo e lacrado</strong>, com nota e garantia</li>
         <Nota canal={google} />
         <Nota canal={shopee} />
       </ul>
@@ -38,18 +29,7 @@ function Nota({ canal }: { canal: CanalReputacao }) {
   return (
     <li>
       <strong className="font-semibold text-grafite-900">{formatNota(canal.nota)}</strong> {canal.preposicao}{" "}
-      {canal.canal} ({canal.avaliacoes.toLocaleString("pt-BR")} avaliações, consulta em{" "}
-      {formatDate(canal.consultadoEm)})
+      {canal.canal} ({canal.avaliacoes.toLocaleString("pt-BR")})
     </li>
   );
-}
-
-function soDigitos(valor: string): string {
-  return valor.replace(/\D/g, "");
-}
-
-/** "18/03/2020" → "março de 2020". */
-function mesAno(data: string): string {
-  const [, mes, ano] = data.split("/").map(Number);
-  return new Date(ano, mes - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
 }

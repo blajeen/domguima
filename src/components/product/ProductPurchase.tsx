@@ -88,7 +88,8 @@ export function ProductPurchase({
   function buyNow() {
     if (outOfStock) return;
     addItem(product, quantity, variant, variantId);
-    router.push("/checkout");
+    // Catálogo: a compra termina no WhatsApp, pela finalização rápida.
+    router.push("/checkout/rapido");
   }
 
   return (
@@ -205,7 +206,13 @@ export function ProductPurchase({
       )}
 
       {/* Ações: um principal e, abaixo, o carrinho em contorno. */}
-      <p className="rounded-control border border-fio bg-ink-50 p-3 text-xs leading-relaxed text-ink-600">Enviamos para todo o Brasil. Valor do frete e prazo são confirmados pela equipe antes de qualquer cobrança. <Link href="/institucional/frete-e-entrega" className="font-bold underline">Ver entrega e retirada</Link>.</p>
+      {/* Os motivos para comprar da Dom Guima, logo antes do botão. */}
+      <ul className="space-y-1.5 rounded-control border border-fio bg-ink-50 p-3 text-sm text-grafite-900">
+        <li className="flex items-center gap-2"><Icon name="caminhao" size={18} className="shrink-0 text-ouro-texto" /><span><strong className="font-semibold">Pronta entrega</strong> em Uberlândia</span></li>
+        <li className="flex items-center gap-2"><Icon name="localizacao" size={18} className="shrink-0 text-ouro-texto" /><span>Retirada no bairro <strong className="font-semibold">Santa Mônica</strong></span></li>
+        <li className="flex items-center gap-2"><Icon name="caixa" size={18} className="shrink-0 text-ouro-texto" /><span><strong className="font-semibold">Novo e lacrado</strong>, com nota e garantia</span></li>
+        <li className="pl-[26px] text-xs text-ink-600"><Link href="/institucional/frete-e-entrega" className="font-semibold underline">Ver entrega e retirada</Link></li>
+      </ul>
       <div ref={acoesRef} className="space-y-2.5">
         <Button onClick={buyNow} disabled={outOfStock} size="lg" fullWidth>
           {outOfStock ? "Indisponível" : "Comprar agora"}

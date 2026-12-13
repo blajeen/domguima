@@ -24,21 +24,17 @@ export function CartDrawer() {
             <CartTotals
               subtotal={subtotal}
               savings={savings}
-              shipping="Calculado na próxima etapa"
+              shipping="Combinado no WhatsApp"
               showSubtotal={false}
             />
 
             <div className="space-y-1.5">
               {/* O pedido rápido termina no WhatsApp do vendedor: por isso o verde. */}
               <ButtonLink href="/checkout/rapido" onClick={closeCart} variant="whatsapp" fullWidth>
-                Finalizar rápido com vendedor
+                Finalizar no WhatsApp
               </ButtonLink>
-              <p className="text-center text-xs text-ink-600">Só seu nome. Ideal para Uberlândia.</p>
+              <p className="text-center text-xs text-ink-600">Só seu nome. Entrega em Uberlândia ou retirada no Santa Mônica.</p>
             </div>
-
-            <ButtonLink href="/checkout" onClick={closeCart} variant="secundario" fullWidth>
-              Checkout completo
-            </ButtonLink>
 
             <Button onClick={closeCart} variant="fantasma" size="sm" fullWidth>
               Continuar comprando
