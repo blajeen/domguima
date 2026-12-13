@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
     ],
   },
   poweredByHeader: false,
+  // Link curto da bio do Instagram (dono, 13/12/2026: "reduz esse link pra não
+  // ficar poluído"). Leva à home com a origem marcada, e o painel mostra que a
+  // visita veio do Instagram. Temporário (307): o destino pode mudar.
+  async redirects() {
+    return [
+      { source: "/ig", destination: "/?utm_source=instagram&utm_medium=bio", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
