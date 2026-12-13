@@ -10,7 +10,7 @@ export const defaultStoreSettings: StoreSettings = {
   supportHours: "",
   cnpj: "36.720.898/0001-10",
   fiscalAddress: "",
-  whatsappDisplay: "+55 34 9874-8425",
+  whatsappDisplay: "(34) 99874-8425",
   // Enquanto o painel nao gravar um numero proprio, vale NEXT_PUBLIC_WHATSAPP_NUMBER
   // (config/site.ts). Todos os botoes de WhatsApp do site passaram a sair daqui;
   // repetir a constante deixaria a variavel de ambiente sem efeito nenhum.

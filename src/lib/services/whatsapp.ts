@@ -3,7 +3,7 @@ import { resolveAttendantNumber } from "@/lib/admin/distribution";
 import type { CustomerSummary, LeadKind, SellerRecord } from "@/lib/admin/types";
 import type { Product } from "@/lib/catalog/types";
 import { formatPrice } from "@/lib/utils/format";
-import { formatPhone, onlyDigits } from "@/lib/utils/validators";
+import { comNonoDigito, formatPhone } from "@/lib/utils/validators";
 
 /**
  * Lista de quem atende, como o cliente ve no dialogo do WhatsApp: cada
@@ -35,14 +35,14 @@ export function contactsFor(primary: { whatsappNumber?: string; whatsappDisplay?
  * 13/12/2026), seja qual for o texto gravado no painel.
  */
 export function internationalDisplay(number: string): string {
-  const digits = onlyDigits(number);
+  const digits = comNonoDigito(number);
   const nacional = digits.startsWith("55") && (digits.length === 12 || digits.length === 13) ? digits.slice(2) : digits;
   return nacional.length === 10 || nacional.length === 11 ? formatPhone(nacional) : digits;
 }
 
 /** Monta o link wa.me com a mensagem já preenchida. */
 export function whatsappLink(message?: string, number = whatsapp.number): string {
-  const base = `https://wa.me/${number.replace(/\D/g, "")}`;
+  const base = `https://wa.me/${comNonoDigito(number)}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { company, site, social, support, whatsapp } from "@/config/site";
 import { getCatalogCategories } from "@/lib/catalog/queries";
 import { loadPublicStoreSettings } from "@/lib/catalog/database";
-import { genericMessage } from "@/lib/services/whatsapp";
+import { genericMessage, internationalDisplay } from "@/lib/services/whatsapp";
 import { WhatsAppChooser } from "./WhatsAppChooser";
 import { Logo } from "./Logo";
 
@@ -60,7 +60,7 @@ export async function Footer() {
                   links, e o número não quebra no meio. */}
               <WhatsAppChooser message={genericMessage} className={`${LINK} flex-wrap gap-x-1 text-left`}>
                 WhatsApp
-                <span className="whitespace-nowrap tabular-nums">{settings.whatsappDisplay || whatsapp.display}</span>
+                <span className="whitespace-nowrap tabular-nums">{internationalDisplay(settings.whatsappNumber || whatsapp.number)}</span>
               </WhatsAppChooser>
             </li>
             <FooterExternal href={settings.instagramUrl || social.instagram}>

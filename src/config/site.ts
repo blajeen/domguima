@@ -67,8 +67,8 @@ export const company = {
  */
 export const whatsapp = {
   /** Formato internacional, somente dígitos. */
-  number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "553498748425",
-  display: "(34) 9874-8425",
+  number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "5534998748425",
+  display: "(34) 99874-8425",
 } as const;
 
 export interface WhatsappContact {

@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { social, whatsapp } from "@/config/site";
 import { getCatalogCategories } from "@/lib/catalog/queries";
 import { loadPublicStoreSettings } from "@/lib/catalog/database";
-import { genericMessage } from "@/lib/services/whatsapp";
+import { genericMessage, internationalDisplay } from "@/lib/services/whatsapp";
 import { WhatsAppChooser } from "./WhatsAppChooser";
 import { CartButton } from "./CartButton";
 import { CategoryMenu } from "./CategoryMenu";
@@ -78,7 +78,7 @@ export async function Header() {
                 message={genericMessage}
                 className={`${avisoLink} font-semibold text-ouro-claro hover:text-papel`}
               >
-                WhatsApp {settings.whatsappDisplay || whatsapp.display}
+                WhatsApp {internationalDisplay(settings.whatsappNumber || whatsapp.number)}
               </WhatsAppChooser>
             </div>
           </div>

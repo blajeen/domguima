@@ -1,5 +1,5 @@
 import { whatsapp } from "@/config/site";
-import { onlyDigits } from "@/lib/utils/validators";
+import { comNonoDigito, onlyDigits } from "@/lib/utils/validators";
 import { attendantsFrom, sortSellers } from "./sellers";
 import type { SellerRecord } from "./types";
 
@@ -25,7 +25,7 @@ export interface StoreWhatsappSource {
  * a mesma cascata de `contactsFor`, escrita uma vez so.
  */
 export function resolveAttendantNumber(seller: Pick<SellerRecord, "whatsapp_number">, settings: StoreWhatsappSource): string {
-  return onlyDigits(seller.whatsapp_number ?? "") || onlyDigits(settings.whatsappNumber ?? "") || whatsapp.number;
+  return comNonoDigito(onlyDigits(seller.whatsapp_number ?? "") || onlyDigits(settings.whatsappNumber ?? "") || whatsapp.number);
 }
 
 /**

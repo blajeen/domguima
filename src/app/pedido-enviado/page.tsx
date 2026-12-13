@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buttonStyles, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { whatsapp } from "@/config/site";
-import { genericMessage } from "@/lib/services/whatsapp";
+import { genericMessage, internationalDisplay } from "@/lib/services/whatsapp";
 import { loadPublicStoreSettings } from "@/lib/catalog/database";
 import { WhatsAppChooser } from "@/components/layout/WhatsAppChooser";
 
@@ -45,7 +45,7 @@ export default async function OrderSentPage({ searchParams }: { searchParams: Pr
           className={buttonStyles({ variant: "whatsapp", size: "lg" })}
         >
           <Icon name="whatsapp" />
-          {siteOrder ? "Falar com a Dom Guima" : `Abrir WhatsApp ${settings.whatsappDisplay || whatsapp.display}`}
+          {siteOrder ? "Falar com a Dom Guima" : `Abrir WhatsApp ${internationalDisplay(settings.whatsappNumber || whatsapp.number)}`}
         </WhatsAppChooser>
         <ButtonLink href="/" variant="secundario" size="lg">
           Continuar comprando

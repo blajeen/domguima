@@ -96,3 +96,16 @@ export function isValidPhone(value: string): boolean {
 export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 }
+
+/**
+ * Celular brasileiro gravado sem o 9 da frente ("553498748425") ganha o 9
+ * ("5534998748425"). Desde 2016 todo celular no Brasil tem 9 dígitos; o
+ * número do dono estava cadastrado sem ele (dono, 13/12/2026). Fixo (começa
+ * com 2 a 5) e número de fora do Brasil voltam como estão.
+ */
+export function comNonoDigito(numero: string): string {
+  const d = onlyDigits(numero);
+  if (d.startsWith("55") && d.length === 12 && /[6-9]/.test(d[4])) return `${d.slice(0, 4)}9${d.slice(4)}`;
+  if (d.length === 10 && /[6-9]/.test(d[2])) return `${d.slice(0, 2)}9${d.slice(2)}`;
+  return d;
+}

@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/Icon";
 import { whatsapp } from "@/config/site";
-import { genericMessage } from "@/lib/services/whatsapp";
+import { genericMessage, internationalDisplay } from "@/lib/services/whatsapp";
 import { loadPublicStoreSettings } from "@/lib/catalog/database";
 import { WhatsAppChooser } from "./WhatsAppChooser";
 
@@ -23,7 +23,7 @@ export async function WhatsAppFloat() {
     >
       <WhatsAppChooser
         message={genericMessage}
-        aria-label={`Falar com a Dom Guima no WhatsApp ${settings.whatsappDisplay || whatsapp.display}`}
+        aria-label={`Falar com a Dom Guima no WhatsApp ${internationalDisplay(settings.whatsappNumber || whatsapp.number)}`}
         className="group relative flex size-14 items-center justify-center rounded-pill bg-whatsapp text-grafite-900 shadow-float transition-[background-color,translate] duration-(--duracao-toque) ease-out hover:bg-whatsapp-escuro active:translate-y-px"
       >
         <Icon name="whatsapp" size={28} />
