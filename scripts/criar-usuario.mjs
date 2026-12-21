@@ -46,7 +46,10 @@ if (!url || !key) {
   console.error("\n✗ Faltam SUPABASE_URL e SUPABASE_SECRET_KEY no .env.local.\n");
   process.exit(1);
 }
-const db = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+const db = createClient(url, key, {
+  db: { schema: process.env.SUPABASE_DB_SCHEMA?.trim() || "public" },
+  auth: { autoRefreshToken: false, persistSession: false },
+});
 
 /** Mesmos ids de src/lib/admin/sellers.ts: o dono era "dom-guima" antes de virar "juliano". */
 const ID_LEGADO_DO_DONO = "dom-guima";
