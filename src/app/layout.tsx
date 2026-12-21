@@ -110,7 +110,8 @@ export default async function RootLayout({
   // Uma leitura so para todos os botoes de WhatsApp do site e para a tabela da
   // maquininha da gaveta do carrinho (produto, carrinho e checkouts leem a
   // tabela no proprio segmento; ver loadParcelamento). Header, rodape e
-  // flutuante ja leem o catalogo; readCatalogState deduplica no cache de 5s.
+  // flutuante ja leem o catalogo; readPublicCatalogState deduplica (cache de
+  // dados de ate 5 min, expirado quando o painel salva).
   const [attendants, parcelamento] = await Promise.all([loadPublicAttendants(), loadParcelamento()]);
   return (
     <html

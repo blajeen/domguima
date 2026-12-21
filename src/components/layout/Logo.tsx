@@ -8,8 +8,12 @@ import { site } from "@/config/site";
  * leitura em tamanho pequeno, onde o dourado da arte sozinho não se sustenta.
  * Embaixo, "Empório das Ofertas" pequeno, na fonte da interface.
  *
- * Para trocar por uma logo nova, basta substituir
- * /public/brand/logo-dom-guima.png mantendo o formato quadrado.
+ * Para trocar por uma logo nova, substitua /public/brand/logo-dom-guima.png
+ * (original, 1024 px, usado no Google) mantendo o formato quadrado, e gere de
+ * novo /public/brand/logo-dom-guima-256.webp (256x256, a que o site mostra).
+ * Com as fotos sem o otimizador da Vercel (`unoptimized` no next.config), o
+ * navegador baixava o PNG original de 628 KB em toda pagina; a versao de
+ * 256 px tem ~20 KB e cobre o maior uso (96 px) com folga para tela retina.
  */
 export function Logo({
   variant = "dark",
@@ -30,10 +34,10 @@ export function Logo({
       className={`flex min-h-11 shrink-0 items-center gap-2.5 ${className}`}
     >
       <Image
-        src="/brand/logo-dom-guima.png"
+        src="/brand/logo-dom-guima-256.webp"
         alt=""
-        // Pedido no maior tamanho exibido (44 px, a partir de lg): o srcset sai
-        // com 48 e 96 px, e não com o PNG de 1024 px.
+        // Maior tamanho exibido aqui: 44 px (a partir de lg). Sem o otimizador
+        // (`unoptimized`), o arquivo vai como está: por isso a versão de 256 px.
         width={44}
         height={44}
         // Sem preload. O React põe um <link rel="preload"> no <head> para toda

@@ -2,7 +2,8 @@ import "server-only";
 import { offerIsScheduledNow, readOfferSchedule } from "./offer-schedule";
 
 import { whatsappContacts, type WhatsappContact } from "@/config/site";
-import { readCatalogState } from "@/lib/admin/catalog-store";
+import { readPublicCatalogState } from "@/lib/admin/catalog-store";
+import { hasSupabaseConfig } from "@/lib/admin/config";
 import { defaultStoreSettings } from "@/lib/admin/defaults";
 import { contactableAttendants } from "@/lib/admin/distribution";
 import { normalizeLeadDistributionMode } from "@/lib/admin/sellers";
@@ -21,7 +22,7 @@ export interface PublicAttendants {
 
 export async function loadCatalogProducts(): Promise<Product[]> {
   try {
-    const state = await readCatalogState();
+    const state = await readPublicCatalogState();
     const parcelamento = lerParcelamento(state.settings);
     if (!state.catalogEnabled) return fallbackProducts.map((product) => comParcelamento(product, parcelamento));
     const products = state.products.filter((product) => product.status === "active");
@@ -32,7 +33,15 @@ export async function loadCatalogProducts(): Promise<Product[]> {
         if (scheduled && product.isOffer && meta?.flash_offer) product = { ...product, isFlash: true };
         return comParcelamento(scheduled ? product : { ...product, isOffer: false, oldPrice: undefined, variantOptions: product.variantOptions?.map(option => ({ ...option, oldPrice: undefined })) }, parcelamento);
       });
-  } catch { return fallbackProducts.map((product) => comParcelamento(product, PARCELAMENTO_PADRAO)); }
+  } catch (error) {
+    // Com o banco configurado, falha de leitura NAO vira o catalogo reserva do
+    // codigo (incidente 20/12/2026: 30 produtos sumiram e os precos voltaram
+    // aos de 14/11). `readPublicCatalogState` ja tentou a ultima leitura boa;
+    // sem ela, o erro sobe: a pagina com ISR continua servindo a versao
+    // anterior, e a dinamica mostra "Algo deu errado" com o WhatsApp.
+    if (hasSupabaseConfig()) throw error;
+    return fallbackProducts.map((product) => comParcelamento(product, PARCELAMENTO_PADRAO));
+  }
 }
 
 /**
@@ -58,7 +67,7 @@ function comParcelamento(product: Product, parcelamento: ParcelamentoDaLoja): Pr
 
 export async function loadCatalogCategories(): Promise<Category[]> {
   try {
-    const state = await readCatalogState();
+    const state = await readPublicCatalogState();
     if (!state.catalogEnabled) return fallbackCategories;
     const categories = state.categories.filter((category) => category.active).sort((a, b) => a.sort_order - b.sort_order);
     return categories.length ? categories.map((row) => ({ id: row.id, name: row.name, slug: row.slug, description: row.description, icon: row.icon, order: row.sort_order, inMainMenu: row.in_main_menu })) : fallbackCategories;
@@ -77,7 +86,7 @@ export async function loadParcelamento(): Promise<ParcelamentoDaLoja> {
 
 export async function loadPublicStoreSettings(): Promise<StoreSettings> {
   try {
-    return { ...defaultStoreSettings, ...(await readCatalogState()).settings };
+    return { ...defaultStoreSettings, ...(await readPublicCatalogState()).settings };
   } catch { return defaultStoreSettings; }
 }
 
@@ -90,7 +99,7 @@ export async function loadPublicStoreSettings(): Promise<StoreSettings> {
 export async function loadPublicAttendants(): Promise<PublicAttendants> {
   const fallback: PublicAttendants = { contacts: [...whatsappContacts], mode: "customer_choice" };
   try {
-    const state = await readCatalogState();
+    const state = await readPublicCatalogState();
     const settings = { ...defaultStoreSettings, ...state.settings };
     const sellers = state.operations.sellers;
     const visiveis = contactableAttendants(sellers, settings);

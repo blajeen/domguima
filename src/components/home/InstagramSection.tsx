@@ -49,7 +49,7 @@ export async function InstagramSection() {
         // algo que flutua.
         <div className="flex flex-col items-center gap-5 rounded-card bg-grafite-950 p-6 text-center sm:flex-row sm:p-7 sm:text-left">
           <Image
-            src="/brand/logo-dom-guima.png"
+            src="/brand/logo-dom-guima-256.webp"
             alt=""
             width={96}
             height={96}

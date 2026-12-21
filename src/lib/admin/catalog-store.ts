@@ -3,6 +3,7 @@ import "server-only";
 import { copyFile, mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import { randomUUID } from "node:crypto";
+import { revalidateTag, unstable_cache } from "next/cache";
 import { normalizeOrderOrigin } from "@/lib/services/origem";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { hasSupabaseConfig } from "./config";
@@ -112,6 +113,189 @@ export async function readCatalogState(fresh = false): Promise<CatalogState> {
   }
 }
 
+// ===========================================================================
+// LEITURA DA VITRINE (paginas publicas)
+// ===========================================================================
+//
+// Incidente 20/12/2026: o projeto Supabase estourou a cota de trafego (egress)
+// do plano gratis. Toda pagina publica usava `readCatalogState()` — oito
+// consultas, entre elas ate 5.000 pedidos, 1.000 linhas de auditoria e 200
+// movimentos de estoque, que a vitrine nunca mostra — e o cache era de 5 s por
+// instancia. Quando o banco parou de responder, a vitrine caiu para o catalogo
+// reserva do codigo (14/11): 30 produtos sumiram e os precos ficaram velhos.
+//
+// Agora a vitrine le so o que mostra (produtos ATIVOS, fotos, variacoes,
+// categorias e configuracoes), guarda o resultado no cache de dados do Next
+// por ate 5 min e o painel invalida esse cache ao salvar (tag "catalog", ver
+// refreshCatalog em src/app/painel/actions.ts). Se o banco falhar, vale a
+// ultima leitura boa — nunca o catalogo de 14/11.
+
+/** Mesma tag que o painel ja expira em `refreshCatalog` (updateTag("catalog")). */
+export const CATALOG_CACHE_TAG = "catalog";
+/** Validade do retrato publico no cache de dados (compartilhado entre instancias). */
+const PUBLIC_CACHE_SECONDS = 300;
+/**
+ * Memoria curta da instancia, so para nao consultar o cache de dados varias
+ * vezes na mesma pagina (layout, header, rodape e pagina leem juntos). Curta
+ * de proposito: uma instancia que nao viu o salvamento do painel so pode
+ * atrasar a vitrine por estes segundos.
+ */
+const PUBLIC_MEMO_MS = 15_000;
+
+let publicMemo: { promise: Promise<CatalogState>; expiresAt: number } | null = null;
+/** Ultimo retrato publico lido com sucesso nesta instancia. */
+let lastGoodPublicState: CatalogState | null = null;
+
+const readPublicFromDataCache = unstable_cache(readSupabasePublicCatalogState, ["catalogo-publico-v1"], {
+  revalidate: PUBLIC_CACHE_SECONDS,
+  tags: [CATALOG_CACHE_TAG],
+});
+
+/**
+ * Retrato da loja para as paginas publicas: so o que a vitrine mostra.
+ *
+ * Nao use para escrever nem no painel: aqui nao ha pedidos, auditoria nem
+ * movimentos de estoque, e os produtos em rascunho/arquivados ficam de fora.
+ *
+ * Se o banco falhar, devolve a ultima leitura boa desta instancia. Sem
+ * nenhuma, lanca o erro: a pagina com ISR continua servindo a versao anterior
+ * em vez de ser refeita com o catalogo reserva de precos velhos.
+ */
+export async function readPublicCatalogState(): Promise<CatalogState> {
+  // Sem Supabase o estado inteiro e um arquivo local: nao ha trafego a poupar.
+  if (!hasSupabaseConfig()) return readCatalogState();
+
+  let memo = publicMemo;
+  if (!memo || Date.now() >= memo.expiresAt) {
+    const leitura = readPublicFromDataCache().then((state) => {
+      lastGoodPublicState = state;
+      return state;
+    });
+    memo = { promise: leitura, expiresAt: Date.now() + PUBLIC_MEMO_MS };
+    publicMemo = memo;
+    // Falha nao fica guardada: a proxima chamada tenta de novo.
+    leitura.catch(() => {
+      if (publicMemo?.promise === leitura) publicMemo = null;
+    });
+  }
+
+  try {
+    return await memo.promise;
+  } catch (error) {
+    if (lastGoodPublicState) {
+      console.warn("Catalogo indisponivel no Supabase; a vitrine usa a ultima leitura boa.", error);
+      return lastGoodPublicState;
+    }
+    throw error;
+  }
+}
+
+async function readSupabasePublicCatalogState(): Promise<CatalogState> {
+  const supabase = createSupabaseAdminClient();
+  const [settingsResult, categoriesResult, productsResult, imagesResult, variantsResult] = await Promise.all([
+    supabase.from("store_settings").select("catalog_enabled,settings,updated_at").eq("id", "store").maybeSingle(),
+    supabase.from("categories").select("*").order("sort_order", { ascending: true }),
+    // `*` e nao uma lista de colunas: `variant_axis` so existe depois da
+    // migracao de variacoes, e pedir coluna inexistente derrubaria a leitura.
+    supabase.from("products").select("*").eq("status", "active").order("updated_at", { ascending: false }),
+    supabase.from("product_images").select("product_id,src,alt,sort_order,is_primary").order("sort_order", { ascending: true }),
+    supabase.from("product_variants").select("*").order("sort_order", { ascending: true }),
+  ]);
+  const variantesOk = !ehTabelaAusente(variantsResult.error);
+  const firstError = [settingsResult, categoriesResult, productsResult, imagesResult].find((result) => result.error)?.error
+    ?? (variantesOk ? variantsResult.error : null);
+  if (firstError) throw new Error(`Nao foi possivel ler o catalogo publico no Supabase: ${firstError.message}`);
+
+  if (!settingsResult.data && !categoriesResult.data?.length && !productsResult.data?.length) return createInitialState();
+
+  const categories = (categoriesResult.data ?? []) as AdminCategoryRow[];
+  const categoryNames = new Map(categories.map((category) => [category.id, category.name]));
+  const productRows = (productsResult.data ?? []) as AdminProductRow[];
+  const ativos = new Set(productRows.map((product) => product.id));
+
+  // Fotos e variacoes de produto inativo nao entram no retrato guardado.
+  const imagesByProduct = new Map<string, AdminProductRow["product_images"]>();
+  for (const image of (imagesResult.data ?? []) as AdminProductImage[]) {
+    if (!ativos.has(image.product_id)) continue;
+    const images = imagesByProduct.get(image.product_id) ?? [];
+    images.push(image);
+    imagesByProduct.set(image.product_id, images);
+  }
+  const variantsByProduct = new Map<string, AdminProductVariant[]>();
+  for (const variant of (variantsResult.error ? [] : variantsResult.data ?? []) as AdminProductVariant[]) {
+    if (!ativos.has(variant.product_id)) continue;
+    const lista = variantsByProduct.get(variant.product_id) ?? [];
+    lista.push(variant);
+    variantsByProduct.set(variant.product_id, lista);
+  }
+  const products = productRows.map((product) => ({
+    ...product,
+    product_images: imagesByProduct.get(product.id) ?? [],
+    product_variants: variantsByProduct.get(product.id) ?? [],
+    categories: { name: categoryNames.get(product.category_id) ?? product.category_id },
+  }));
+
+  const settingsRow = settingsResult.data as { catalog_enabled?: boolean; settings?: Partial<StoreSettings> & { __operations?: AdminOperationsState }; updated_at?: string } | null;
+  const { __operations, ...publicSettings } = settingsRow?.settings ?? {};
+  const completo = normalizeOperations(__operations);
+  // A vitrine so usa os atendentes e o product_meta (oferta programada, preco
+  // "de" das opcoes). O resto (CRM, metas, postagens, lojistas) e do painel e
+  // nao vai para o cache publico.
+  const operations: AdminOperationsState = { ...defaultOperationsState(), sellers: completo.sellers, product_meta: completo.product_meta };
+
+  return {
+    version: 2,
+    catalogEnabled: Boolean(settingsRow?.catalog_enabled),
+    products,
+    categories,
+    settings: { ...defaultStoreSettings, ...publicSettings },
+    operations,
+    inventoryMovements: [],
+    auditLogs: [],
+    updatedAt: settingsRow?.updated_at ?? new Date().toISOString(),
+  };
+}
+
+/** O que o ranking de "mais vendidos" precisa de cada pedido. */
+export type RankingOrder = Pick<SalesOrderRecord, "status" | "created_at" | "items">;
+
+const readRecentCompletedOrdersCached = unstable_cache(readSupabaseRecentCompletedOrders, ["pedidos-ranking-v1"], {
+  revalidate: 900,
+  tags: [CATALOG_CACHE_TAG],
+});
+let lastGoodRanking: RankingOrder[] = [];
+
+/**
+ * Pedidos concluidos dos ultimos ~31 dias, so com data, status e itens — o
+ * suficiente para `recentUnits` montar o ranking de "mais vendidos". Antes a
+ * vitrine baixava ate 5.000 pedidos completos (cliente, endereco, notas...).
+ * Em falha devolve a ultima lista boa (ou vazia: a pagina cai para o selo
+ * "mais vendido" do produto, que nao mexe em preco).
+ */
+export async function readRecentCompletedOrders(): Promise<RankingOrder[]> {
+  if (!hasSupabaseConfig()) return (await readCatalogState()).operations.orders;
+  try {
+    lastGoodRanking = await readRecentCompletedOrdersCached();
+  } catch (error) {
+    console.warn("Pedidos para o ranking indisponiveis; usando a ultima lista boa.", error);
+  }
+  return lastGoodRanking;
+}
+
+async function readSupabaseRecentCompletedOrders(): Promise<RankingOrder[]> {
+  // 32 dias: `recentUnits` olha 30 dias no fuso de Sao Paulo; a folga cobre o fuso.
+  const desde = new Date(Date.now() - 32 * 24 * 60 * 60 * 1000).toISOString();
+  const { data, error } = await createSupabaseAdminClient()
+    .from("sales_orders")
+    .select("status,created_at,items")
+    .eq("status", "completed")
+    .gte("created_at", desde)
+    .order("created_at", { ascending: false })
+    .limit(5_000);
+  if (error) throw new Error(`Nao foi possivel ler os pedidos do ranking: ${error.message}`);
+  return (data ?? []) as RankingOrder[];
+}
+
 /**
  * Retrato minimo para a rota publica do WhatsApp: quem atende e as
  * configuracoes da loja, nada mais.
@@ -182,6 +366,9 @@ export async function writeCatalogState(state: CatalogState): Promise<void> {
     if (error) throw new Error(`Nao foi possivel salvar o catalogo no Supabase: ${error.message}`);
     remoteStateExpiresAt = Date.now() + 5_000;
     remoteStatePromise = Promise.resolve(structuredClone(state));
+    // A vitrine desta instancia rele no proximo acesso; nas outras, o cache de
+    // dados e expirado pelo `updateTag("catalog")` de quem salvou.
+    publicMemo = null;
     return;
   }
 
@@ -700,6 +887,16 @@ function traduzirErroDeEstoque(message: string, prefixo: string): Error {
 function invalidarCacheRemoto() {
   remoteStatePromise = null;
   remoteStateExpiresAt = 0;
+  publicMemo = null;
+  // Pedido mexe no estoque que a vitrine mostra. "max" = a proxima visita ainda
+  // ve o retrato anterior e o novo e lido em segundo plano (uma leitura so).
+  // Fora de Server Action/Route Handler o Next recusa a chamada: nesse caso o
+  // retrato publico vence sozinho em ate 5 min, como as paginas com ISR.
+  try {
+    revalidateTag(CATALOG_CACHE_TAG, "max");
+  } catch {
+    // sem contexto de revalidacao: segue com a validade normal do cache
+  }
 }
 
 /** Caminho de desenvolvimento: mesma semantica, gravada no arquivo pela fila. */

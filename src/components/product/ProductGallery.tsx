@@ -85,7 +85,7 @@ export function ProductGallery({
       <div className="flex aspect-square items-center justify-center rounded-card border border-fio bg-white p-8 text-center">
         <div>
           <Image
-            src="/brand/logo-dom-guima.png"
+            src="/brand/logo-dom-guima-256.webp"
             alt=""
             width={72}
             height={72}

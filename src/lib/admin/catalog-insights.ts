@@ -10,7 +10,7 @@ export function missingProductCost(product: AdminProductRow, meta?: ProductOpera
 }
 
 /** Rolling 30 local calendar days, including today. Pending/cancelled never count. */
-export function recentUnits(orders: readonly SalesOrderRecord[], now = new Date()): Map<string, number> {
+export function recentUnits(orders: readonly Pick<SalesOrderRecord, "status" | "created_at" | "items">[], now = new Date()): Map<string, number> {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
   const end = new Date(`${today}T12:00:00-03:00`);
   const start = new Date(end); start.setUTCDate(start.getUTCDate() - 29);

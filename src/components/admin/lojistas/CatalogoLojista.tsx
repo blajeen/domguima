@@ -43,7 +43,7 @@ export function CatalogoLojista({ linhas, descontoPercent, condicoes, mostrarPre
   return <article aria-label="Catálogo para lojistas" className="catalogo-lojista mx-auto max-w-[210mm] bg-white px-6 py-7 text-ink-900 shadow-card sm:px-10 sm:py-9 print:max-w-none print:p-0 print:shadow-none">
     <header className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-gold-400 pb-4">
       <div className="flex items-center gap-3">
-        <img src="/brand/logo-dom-guima.png" alt="" width={56} height={56} className="size-14 object-contain" />
+        <img src="/brand/logo-dom-guima-256.webp" alt="" width={56} height={56} className="size-14 object-contain" />
         <div>
           <p className="font-brand text-[26px] leading-none text-ink-950">Dom Guima</p>
           <p className="mt-1 text-[10px] text-gold-800">Empório das Ofertas</p>

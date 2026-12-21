@@ -82,7 +82,7 @@ export function ProductCard({
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 p-5 text-center">
               <Image
-                src="/brand/logo-dom-guima.png"
+                src="/brand/logo-dom-guima-256.webp"
                 alt=""
                 width={48}
                 height={48}
