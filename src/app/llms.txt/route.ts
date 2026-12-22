@@ -1,4 +1,4 @@
-import { company, site, social, whatsappContacts } from "@/config/site";
+import { site, social, whatsappContacts } from "@/config/site";
 import { getCatalogCategories } from "@/lib/catalog/queries";
 
 /** Resumo da loja para assistentes de IA (llmstxt.org). Só fatos que o site já publica. */
@@ -10,8 +10,8 @@ export async function GET() {
 
 > ${site.shortDescription}
 
-- Loja em Uberlândia-MG: ${company.address}, ${company.district}, CEP ${company.postalCode}
-- Entrega em Uberlândia e região, ou retirada no bairro ${company.district}
+- Loja de Uberlândia-MG
+- Entrega em Uberlândia e região, ou retirada no bairro Santa Mônica
 - Pagamento: Pix, dinheiro ou cartão
 - A compra é fechada pelo WhatsApp: ${whatsappContacts.map((contact) => contact.display).join(" ou ")}
 - Instagram: ${social.instagram}

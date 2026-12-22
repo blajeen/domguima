@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, site, social, whatsapp } from "@/config/site";
+import { site, social, whatsapp } from "@/config/site";
 
 export function absoluteUrl(path = "/"): string {
   return new URL(path, site.url).toString();
@@ -91,10 +91,9 @@ export function organizationJsonLd() {
     areaServed: { "@type": "City", name: "Uberlândia" },
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${company.address}, ${company.district}`,
+      // Sem rua nem CEP: o dono não quer o endereço da empresa aqui (22/12/2026).
       addressLocality: "Uberlândia",
       addressRegion: "MG",
-      postalCode: company.postalCode,
       addressCountry: "BR",
     },
     telephone: `+${whatsapp.number}`,
