@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { CarregandoLista } from "@/components/catalog/CarregandoLista";
 import { CatalogView } from "@/components/catalog/CatalogView";
 import { parseFilterState, parseSort, priceRangesFor, toProductFilters } from "@/lib/catalog/filters";
-import { getBrands, getCatalogCategories, getProductsByCategory, queryProducts } from "@/lib/catalog/queries";
+import { getAllProducts, getBrands, getCatalogCategories, getProductsByCategory, queryProducts } from "@/lib/catalog/queries";
+import type { Category } from "@/lib/catalog/types";
+import { descricaoComCidade, metadadosDaPagina, metadadosNaoEncontrado } from "@/lib/utils/seo";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -29,25 +33,36 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = (await getCatalogCategories()).find((item) => item.slug === slug);
-  if (!category) return { title: "Categoria não encontrada" };
+  if (!category) return metadadosNaoEncontrado("Categoria não encontrada");
 
-  return {
-    title: category.name,
-    description: category.description,
-    alternates: { canonical: `/categoria/${category.slug}` },
-    openGraph: {
-      title: `${category.name} | Dom Guima`,
-      description: category.description,
-      url: `/categoria/${category.slug}`,
-    },
-  };
+  return metadadosDaPagina({
+    title: `${category.name} em Uberlândia`,
+    description: descricaoComCidade(category.description, "Pronta entrega em Uberlândia-MG."),
+    path: `/categoria/${category.slug}`,
+  });
 }
 
 export default async function CategoryPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const category = (await getCatalogCategories()).find((item) => item.slug === slug);
-  if (!category) notFound();
+  if (!category) {
+    // Com o banco fora do ar as categorias caem para a lista reserva. Esta
+    // leitura lança o erro nesse caso: melhor um erro passageiro do que dizer
+    // ao Google (404) que uma categoria de verdade deixou de existir.
+    await getAllProducts();
+    notFound();
+  }
 
+  // A checagem acima fica FORA do Suspense: depois que o esqueleto começa a ser
+  // enviado, a resposta já saiu como 200 e não dá mais para responder 404.
+  return (
+    <Suspense fallback={<CarregandoLista />}>
+      <ProdutosDaCategoria category={category} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ProdutosDaCategoria({ category, searchParams }: { category: Category; searchParams: PageProps["searchParams"] }) {
   const query = await searchParams;
   const filters = parseFilterState(query);
   const sort = parseSort(query.ordem);

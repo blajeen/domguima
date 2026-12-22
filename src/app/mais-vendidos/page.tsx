@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { CatalogView } from "@/components/catalog/CatalogView";
 import { parseFilterState, parseSort, priceRangesFor, toProductFilters } from "@/lib/catalog/filters";
 import { getBestSellers, getBrands, queryProducts } from "@/lib/catalog/queries";
+import { metadadosDaPagina } from "@/lib/utils/seo";
 
 // Refresh time-based selections and offer periods within five minutes.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Mais vendidos",
+export const metadata: Metadata = metadadosDaPagina({
+  title: "Mais vendidos em Uberlândia",
   description:
-    "Os produtos que mais saem na Dom Guima: Smart TVs, eletrodomésticos, climatização, acessórios e mais.",
-  alternates: { canonical: "/mais-vendidos" },
-};
+    "Os produtos que mais saem na Dom Guima: Smart TVs, eletrodomésticos, climatização e mais. Pronta entrega em Uberlândia-MG.",
+  path: "/mais-vendidos",
+});
 
 export default async function BestSellersPage({
   searchParams,

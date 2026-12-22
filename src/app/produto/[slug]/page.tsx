@@ -24,7 +24,7 @@ import { reputacaoDaLoja, type CanalReputacao } from "@/lib/catalog/reputacao";
 import type { Product, Specification } from "@/lib/catalog/types";
 import { ParcelamentoProvider } from "@/lib/store/parcelamento";
 import { formatDate, formatNota, formatWeight } from "@/lib/utils/format";
-import { absoluteUrl, JsonLd } from "@/lib/utils/seo";
+import { absoluteUrl, descricaoComCidade, JsonLd, metadadosNaoEncontrado, tituloDaPagina } from "@/lib/utils/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -47,14 +47,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return { title: "Produto não encontrado" };
+  if (!product) return metadadosNaoEncontrado("Produto não encontrado");
 
-  // Meta description a partir da descrição real, cortada em limite de frase.
-  const description = product.description.slice(0, 155).trimEnd();
+  // Descrição real do produto, cortada em limite de frase, com a cidade no fim.
+  const description = descricaoComCidade(
+    product.description.trim() || `${product.name}.`,
+    product.stock > 0 ? "Pronta entrega em Uberlândia-MG." : "Dom Guima, Uberlândia-MG.",
+  );
   const image = product.images[0]?.src;
 
   return {
-    title: product.name,
+    title: tituloDaPagina(product.name),
     description,
     alternates: { canonical: `/produto/${product.slug}` },
     openGraph: {

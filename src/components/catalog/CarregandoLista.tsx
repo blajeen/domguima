@@ -1,7 +1,13 @@
 import { ProductCardSkeleton } from "@/components/ui/Skeleton";
 
-/** Esqueleto exibido durante a navegação entre páginas. */
-export default function Loading() {
+/**
+ * Esqueleto exibido durante a navegação entre páginas.
+ *
+ * Não volte a pôr um loading.tsx na raiz de src/app: ele faz o servidor
+ * responder 200 antes de a página saber se o produto existe, e o endereço
+ * inexistente deixa de ser 404 para o Google.
+ */
+export function CarregandoLista() {
   return (
     <div className="site-shell py-8">
       <div className="skeleton h-4 w-48 rounded-card" />

@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { CatalogView } from "@/components/catalog/CatalogView";
 import { parseFilterState, parseSort, priceRangesFor, toProductFilters } from "@/lib/catalog/filters";
 import { getBrands, getOffers, queryProducts } from "@/lib/catalog/queries";
+import { metadadosDaPagina } from "@/lib/utils/seo";
 
 // Refresh time-based selections and offer periods within five minutes.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Ofertas",
+export const metadata: Metadata = metadadosDaPagina({
+  title: "Ofertas em Uberlândia",
   description:
-    "Produtos selecionados com desconto na Dom Guima. Eletrônicos, eletrodomésticos, climatização e mais com preço especial.",
-  alternates: { canonical: "/ofertas" },
-};
+    "Produtos selecionados com desconto na Dom Guima: eletrônicos, eletrodomésticos, climatização e mais. Pronta entrega em Uberlândia-MG.",
+  path: "/ofertas",
+});
 
 export default async function OffersPage({
   searchParams,

@@ -22,7 +22,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
+  title: `${site.name} | Eletrodomésticos e Eletrônicos em Uberlândia`,
   description: site.shortDescription,
   alternates: { canonical: "/" },
 };

@@ -10,6 +10,7 @@ import {
   institutionalPages,
 } from "@/lib/content/institucional";
 import { genericMessage } from "@/lib/services/whatsapp";
+import { metadadosDaPagina, metadadosNaoEncontrado } from "@/lib/utils/seo";
 import { WhatsAppChooser } from "@/components/layout/WhatsAppChooser";
 
 interface PageProps {
@@ -23,18 +24,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = getInstitutionalPage(slug);
-  if (!page) return { title: "Página não encontrada" };
+  if (!page) return metadadosNaoEncontrado("Página não encontrada");
 
-  return {
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: `/institucional/${page.slug}` },
-    openGraph: {
-      title: `${page.title} | ${site.name}`,
-      description: page.description,
-      url: `/institucional/${page.slug}`,
-    },
-  };
+  return metadadosDaPagina({ title: page.title, description: page.description, path: `/institucional/${page.slug}` });
 }
 
 export default async function InstitutionalPage({ params }: PageProps) {
