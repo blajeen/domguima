@@ -32,7 +32,10 @@ if (!url || !key) {
 
 console.log(`→ Projeto: ${url.replace(/https:\/\/([^.]+)\..*/, "$1")} (chave presente, ${key.length} chars)\n`);
 
-const db = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+const db = createClient(url, key, {
+  db: { schema: process.env.SUPABASE_DB_SCHEMA?.trim() || "public" },
+  auth: { autoRefreshToken: false, persistSession: false },
+});
 
 async function contar(tabela) {
   const { count, error } = await db.from(tabela).select("*", { count: "exact", head: true });

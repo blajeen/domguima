@@ -33,7 +33,10 @@ if (!url || !key) {
   process.exit(1);
 }
 
-const db = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+const db = createClient(url, key, {
+  db: { schema: process.env.SUPABASE_DB_SCHEMA?.trim() || "public" },
+  auth: { autoRefreshToken: false, persistSession: false },
+});
 
 const MARCA = "zz-teste-livro-razao";
 const PRODUTO = `${MARCA}-produto`;

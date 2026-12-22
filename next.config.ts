@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const supabaseUrl = process.env.SUPABASE_URL?.trim();
+
 const nextConfig: NextConfig = {
   experimental: {
     // Permite enviar um lote de imagens do painel (cada arquivo continua
@@ -26,6 +28,7 @@ const nextConfig: NextConfig = {
       // Fotos enviadas pelo painel administrativo e armazenadas no Supabase Storage.
       { protocol: "https", hostname: "**.public.blob.vercel-storage.com" },
       { protocol: "https", hostname: "usiwdhadqfrqigbvvlsw.supabase.co" },
+      ...(supabaseUrl ? [{ protocol: "https" as const, hostname: new URL(supabaseUrl).hostname }] : []),
     ],
   },
   poweredByHeader: false,
