@@ -13,7 +13,7 @@ const LINK =
   "inline-flex min-h-7 items-center text-sm text-ink-300 transition-colors duration-(--duracao-toque) hover:text-ouro-claro pointer-coarse:min-h-11";
 
 /**
- * Rodapé: grafite-950, com o letreiro da marca, o endereço de Uberlândia e o
+ * Rodapé: grafite-950, com o letreiro da marca, a cidade e o
  * CNPJ (dados cadastrais de site.ts) e os canais da loja. Títulos das colunas
  * pelo peso, sem caixa alta. Foco em ouro-claro: o ouro padrão some no grafite.
  */
@@ -37,13 +37,8 @@ export async function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.shortDescription}</p>
-            <address className="mt-4 text-sm not-italic leading-relaxed">
-              {company.address}
-              <br />
-              {company.district}, {company.cityState}
-              <br />
-              CEP {company.postalCode}
-            </address>
+            {/* Só a cidade: o dono pediu para não mostrar rua, bairro e CEP (22/12/2026). */}
+            <p className="mt-4 text-sm leading-relaxed">{company.cityState}</p>
             <p className="mt-2 text-sm tabular-nums">CNPJ {settings.cnpj || company.cnpj}</p>
           </div>
 
