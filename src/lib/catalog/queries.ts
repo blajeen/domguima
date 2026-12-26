@@ -1,6 +1,7 @@
 import { readRecentCompletedOrders } from "@/lib/admin/catalog-store";
 import { recentUnits } from "@/lib/admin/catalog-insights";
 import { normalize } from "@/lib/utils/format";
+import { singular, sinonimos, temSinonimo } from "@/lib/utils/sinonimos";
 import { loadCatalogCategories, loadCatalogProducts } from "./database";
 import type { Category, Product, ProductFilters, SortKey } from "./types";
 import { matchesVoltage, parseVoltageSearch } from "./voltage-search";
@@ -87,13 +88,17 @@ export function getPriceRange(list: Product[]): { min: number; max: number } { r
 function scoreProduct(product: Product, terms: string[], categoryMap: Map<string, Category>): number {
   const name = normalize(product.name), category = normalize(categoryMap.get(product.categoryId)?.name ?? ""), brand = normalize(product.brand ?? ""), tags = product.tags.map(normalize), description = normalize(product.description);
   let score = 0;
-  for (const term of terms) {
+  for (const typed of terms) {
+    const term = singular(typed);
     let termScore = 0;
     if (name.startsWith(term)) termScore += 12; else if (name.includes(term)) termScore += 8;
     if (tags.some((tag) => tag === term)) termScore += 6; else if (tags.some((tag) => tag.includes(term))) termScore += 3;
     if (brand.includes(term)) termScore += 5;
     if (category.includes(term)) termScore += 4;
-    if (description.includes(term)) termScore += 1;
+    // "Refrigerador" responde a "geladeira". Citação solta na descrição ("tampa
+    // para guardar na geladeira") não vale quando o termo é o nome de um produto.
+    if (temSinonimo(name, term)) termScore = Math.max(termScore, 12);
+    else if (!sinonimos(term).length && description.includes(term)) termScore += 1;
     if (!termScore) return 0;
     score += termScore;
   }
@@ -118,7 +123,7 @@ export async function getSuggestions(query: string, limit = 6): Promise<Suggesti
   const { terms, voltages } = parseVoltageSearch(query);
   if (!terms.length && !voltages.size) return [];
   const categories = voltages.size ? [] : await loadCatalogCategories();
-  const categoryHits: Suggestion[] = categories.filter((category) => terms.every((term) => normalize(category.name).includes(term))).slice(0, 2).map((category) => ({ type: "categoria", label: category.name, href: `/categoria/${category.slug}` }));
+  const categoryHits: Suggestion[] = categories.filter((category) => terms.every((term) => normalize(category.name).includes(singular(term)))).slice(0, 2).map((category) => ({ type: "categoria", label: category.name, href: `/categoria/${category.slug}` }));
   const productHits = (await searchProducts(query)).slice(0, limit - categoryHits.length).map((product) => ({ type: "produto" as const, label: product.name, href: `/produto/${product.slug}`, image: product.images[0]?.src, price: product.price }));
   return [...categoryHits, ...productHits];
 }

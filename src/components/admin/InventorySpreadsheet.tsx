@@ -7,6 +7,7 @@ import { registerDailySalesAction, saveInventoryCountsAction } from "@/app/paine
 import type { ActionState, InventorySheetMovement, InventorySheetProduct } from "@/lib/admin/types";
 import { parcelamentoMaximo, type ParcelamentoDaLoja } from "@/lib/catalog/parcelamento";
 import { formatPrice, normalize } from "@/lib/utils/format";
+import { contemBusca } from "@/lib/utils/sinonimos";
 import { isValidGTIN, onlyDigits } from "@/lib/utils/validators";
 
 type ViewMode = "count" | "sales";
@@ -51,11 +52,9 @@ export function InventorySpreadsheet({ products, movements, todayUnits, parcelam
 
   const categories = useMemo(() => [...new Set(sheetProducts.map((product) => product.category_name))].sort((a, b) => a.localeCompare(b, "pt-BR")), [sheetProducts]);
   const filteredProducts = useMemo(() => {
-    const normalizedQuery = normalize(query);
     const filtered = sheetProducts.filter((product) => {
       const draft = drafts[product.id];
-      const searchable = normalize(`${product.name} ${product.sku} ${product.category_name}`);
-      const matchesQuery = !normalizedQuery || searchable.includes(normalizedQuery);
+      const matchesQuery = contemBusca(`${product.name} ${product.sku} ${product.category_name}`, query);
       const matchesCategory = category === "all" || product.category_name === category;
       // Linha com alteracao ainda nao salva fica na tela: zerar um item com o
       // filtro "Com estoque" nao pode fazer a linha sumir antes de conferir.

@@ -17,6 +17,7 @@ import {
   type TrafficSource,
 } from "@/lib/admin/types";
 import { formatPrice, normalize } from "@/lib/utils/format";
+import { contemBusca } from "@/lib/utils/sinonimos";
 import { formatDocument, formatPhone, onlyDigits } from "@/lib/utils/validators";
 
 export interface OrderProductOption {
@@ -157,7 +158,7 @@ export function OrderComposer({ products, sellers, taxas, lead = null, returnTo 
   const matches = useMemo(() => {
     const term = normalize(query);
     if (!term) return [];
-    return vendaveis.filter((item) => item.stock > 0 && normalize(`${item.name} ${item.sku} ${item.category_name}`).includes(term) && !lines.some((line) => line.key === item.key)).slice(0, 8);
+    return vendaveis.filter((item) => item.stock > 0 && contemBusca(`${item.name} ${item.sku} ${item.category_name}`, term) && !lines.some((line) => line.key === item.key)).slice(0, 8);
   }, [lines, vendaveis, query]);
 
   const gross = lines.reduce((sum, line) => sum + line.price_cents * line.quantity, 0);

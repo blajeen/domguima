@@ -2,6 +2,7 @@
 import { AdminPageHeader, PanelCard } from "@/components/admin/AdminShell";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { getAdminCategories, getAdminProducts, getVendaLojistas } from "@/lib/admin/data";
+import { contemBusca } from "@/lib/utils/sinonimos";
 import { mostraPrecoSite, precoComDesconto } from "@/lib/admin/lojistas";
 import { formatPrice } from "@/lib/utils/format";
 import QRCode from "qrcode";
@@ -21,8 +22,6 @@ export default async function CatalogPdfPage({ searchParams }: { searchParams: P
   // Para lojista, esgotado nunca aparece (mesma regra da tabela de lojistas).
   const availability = lojista || params.disponibilidade === "estoque" ? "estoque" : "todos";
   const search = typeof params.busca === "string" ? params.busca.trim() : "";
-  const normalize = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const terms = normalize(search).split(/\s+/).filter(Boolean);
   const products = allProducts.filter((product) => product.status === "active" && (!category || product.category_id === category) && (!onlyOffers || product.is_offer));
   // Com "Mostrar variacoes", cada opcao (cor, voltagem) vira um card proprio com foto, preco, estoque e SKU dela.
   const cards = products.flatMap((product) => {
@@ -30,7 +29,7 @@ export default async function CatalogPdfPage({ searchParams }: { searchParams: P
     const variants = showVariants ? (product.product_variants ?? []).filter((variant) => variant.active) : [];
     const base = { key: product.id, chave: product.id, product, name: product.name, image, price: product.price_cents, stock: product.stock, sku: product.sku, label: "" };
     return variants.length === 0 ? [base] : variants.map((variant) => ({ ...base, key: variant.id, chave: `${product.id}::${variant.id}`, name: `${product.name} - ${variant.label}`, image: variant.image_src || image, price: variant.price_cents, stock: variant.stock, sku: variant.sku, label: variant.label }));
-  }).filter((card) => (availability !== "estoque" || card.stock > 0) && (!lojista || card.price > 0) && terms.every((term) => normalize(`${card.name} ${card.product.brand ?? ""} ${card.sku} ${card.product.sku}`).includes(term)));
+  }).filter((card) => (availability !== "estoque" || card.stock > 0) && (!lojista || card.price > 0) && contemBusca(`${card.name} ${card.product.brand ?? ""} ${card.sku} ${card.product.sku}`, search));
   const qrCodes = new Map(await Promise.all([...new Set(cards.map(card => card.product.slug))].map(async slug => [slug, await QRCode.toDataURL(new URL(`/produto/${slug}`, site.url).toString(), { width: 192, margin: 4, errorCorrectionLevel: "M" })] as const)));
   const version = createHash("sha256").update(JSON.stringify({ cards: cards.map(card => [card.key, card.price, card.stock, card.name]), lojista, venda: lojista ? venda : null })).digest("hex").slice(0, 8).toUpperCase();
   return <>

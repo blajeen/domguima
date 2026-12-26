@@ -5,7 +5,8 @@ import { useFormStatus } from "react-dom";
 import { salvarPrecoLojistaAction, salvarPrecosLojistaEmLoteAction, type ResultadoLoteLojistas } from "@/app/painel/actions";
 import { descontoEquivalente, lerDinheiroDigitado, validarPrecoEspecial, type EspecialForaDaTabela, type ItemDoLote, type LinhaLojista } from "@/lib/admin/lojistas";
 import type { ActionState } from "@/lib/admin/types";
-import { formatPrice, normalize } from "@/lib/utils/format";
+import { formatPrice } from "@/lib/utils/format";
+import { contemBusca } from "@/lib/utils/sinonimos";
 import { SubmitButton } from "../FormControls";
 
 /**
@@ -33,9 +34,8 @@ export function PrecosEspeciais({ linhas, descontoRotulo, mostrarPrecoSite, cost
   // continua presa com ele até a próxima digitação.
   const [loteNaoVisto, setLoteNaoVisto] = useState(false);
   const visiveis = useMemo(() => {
-    const termo = normalize(busca);
     return new Set(linhas.filter((linha) => (!soEspeciais || linha.especialCents !== null)
-      && (!termo || normalize(`${linha.nome} ${linha.opcao ?? ""} ${linha.sku} ${linha.categoria}`).includes(termo))).map((linha) => linha.chave));
+      && contemBusca(`${linha.nome} ${linha.opcao ?? ""} ${linha.sku} ${linha.categoria}`, busca)).map((linha) => linha.chave));
   }, [busca, linhas, soEspeciais]);
   const especiais = linhas.filter((linha) => linha.especialCents !== null).length;
 
